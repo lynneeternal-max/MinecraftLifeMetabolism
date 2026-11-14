@@ -1,0 +1,449 @@
+package com.metabolism.metabolismmod;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.neoforged.neoforge.registries.*;
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.nbt.Tag;
+
+import net.minecraft.commands.Commands;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.minecraft.commands.arguments.EntityArgument;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
+import java.util.Set;
+import java.util.HashSet;
+import java.util.UUID;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+
+// The value here should match an entry in the META-INF/neoforge.mods.toml file
+@Mod(MetabolismMod.MODID)
+public class MetabolismMod {
+    // Define mod id in a common place for everything to reference
+    public static final String MODID = "mlmetabolism";
+    // Directly reference a slf4j logger
+    public static final Logger LOGGER = LogUtils.getLogger();
+    // Create a Deferred Register to hold Blocks which will all be registered under the "MetabolismMod" namespace
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
+    // Create a Deferred Register to hold Items which will all be registered under the "MetabolismMod" namespace
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "MetabolismMod" namespace
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    // Creates a new Block with the id "MetabolismMod:example_block", combining the namespace and path
+    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
+    // Creates a new BlockItem with the id "MetabolismMod:example_block", combining the namespace and path
+    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
+
+    // Creates a new food item with the id "MetabolismMod:example_id", nutrition 1 and saturation 2
+    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
+            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+
+    //Custom scripts
+    private final Set<UUID> loadedPlayerIds = new HashSet<>();
+    private static final ResourceLocation HEALTH_MODIFIER_ID =
+            ResourceLocation.fromNamespaceAndPath(MODID, "metabolism_health");
+    private static final ResourceLocation GROWTH_MODIFIER_ID =
+            ResourceLocation.fromNamespaceAndPath(MODID, "metabolism_growth");
+
+    // Creates a creative tab with the id "MetabolismMod:example_tab" for the example item, that is placed after the combat tab
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.MetabolismMod")) //The language key for the title of your CreativeModeTab
+            .withTabsBefore(CreativeModeTabs.COMBAT)
+            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+            }).build());
+
+    // The constructor for the mod class is the first code that is run when your mod is loaded.
+    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
+    public MetabolismMod(IEventBus modEventBus, ModContainer modContainer) {
+        // Register the commonSetup method for modloading
+        modEventBus.addListener(this::commonSetup);
+
+        // Register the Deferred Register to the mod event bus so blocks get registered
+        BLOCKS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so items get registered
+        ITEMS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so tabs get registered
+        CREATIVE_MODE_TABS.register(modEventBus);
+
+        // Register ourselves for server and other game events we are interested in.
+        // Note that this is necessary if and only if we want *this* class (MetabolismMod) to respond directly to events.
+        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
+        NeoForge.EVENT_BUS.register(this);
+
+        // Register the item to a creative tab
+        modEventBus.addListener(this::addCreative);
+
+        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        // Some common setup code
+        LOGGER.info("Ello Minecraft Life!!");
+
+        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
+            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
+        }
+
+        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
+
+        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
+    }
+
+    // Add the example block item to the building blocks tab
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(EXAMPLE_BLOCK_ITEM);
+        }
+    }
+
+    // You can use SubscribeEvent and let the Event Bus discover methods to call
+    @SubscribeEvent
+    public void onServerStarting(ServerStartingEvent event) {
+        // Do something when the server starts
+        loadedPlayerIds.clear();
+        // Read once at world startup so worldRestart values remain stable throughout the session.
+        LOGGER.info("Growth curve parameters: A={}, K={}", ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
+    }
+
+    @SubscribeEvent
+    public void onPlayerDataLoaded(PlayerEvent.LoadFromFile event) {
+        LOGGER.info("Player data loaded: {}", event.getEntity().getUUID());
+        loadedPlayerIds.add(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        LOGGER.info("Player logged in: {}", event.getEntity().getUUID());
+        MinecraftServer server = event.getEntity().getServer();
+        if (server == null) {
+            return;
+        }
+        boolean loadedThisLogin = loadedPlayerIds.remove(event.getEntity().getUUID());
+        Path playerDirectory = server.getWorldPath(LevelResource.PLAYER_DATA_DIR);
+        Path playerFile = playerDirectory.resolve(event.getEntity().getUUID() + ".dat");
+        Path backupFile = playerDirectory.resolve(event.getEntity().getUUID() + ".dat_old");
+
+        PlayerIdentityStatus identityStatus;
+        if(loadedThisLogin) {
+            identityStatus = PlayerIdentityStatus.EXISTED;
+        }
+        else if(Files.notExists(playerFile) && Files.notExists(backupFile)) {
+            identityStatus = PlayerIdentityStatus.NEW_CANDIDATE;
+        }
+        else {
+            identityStatus = PlayerIdentityStatus.UNKNOWN;
+        }
+
+        CompoundTag playerTag = event.getEntity().getPersistentData();
+        CompoundTag metabolismTag = playerTag.getCompound(MODID);
+        boolean hasModKey = playerTag.contains(MODID);
+        boolean hasModCompound = playerTag.contains(MODID, Tag.TAG_COMPOUND);
+        boolean initialized = metabolismTag.getBoolean("health_initialized");
+
+        // Logs
+        LOGGER.info("Before initialization: player={}, hasModKey={}, hasModCompound={}, health_initialized={}"
+                , event.getEntity().getUUID(), hasModKey, hasModCompound, initialized);
+
+        if(identityStatus == PlayerIdentityStatus.NEW_CANDIDATE && !hasModKey) {
+            double initialMaxHealth = ServerConfig.getInitialMaxHealth();
+            if(!Double.isFinite(initialMaxHealth) || initialMaxHealth < 1.0 || initialMaxHealth > 1024.0){
+                return;
+            }
+            CompoundTag newMetabolismTag = createNewMetabolismTag(initialMaxHealth);
+            playerTag.put(MODID, newMetabolismTag);
+        }
+
+        metabolismTag = playerTag.getCompound(MODID);
+        if(isValidHealthData(metabolismTag)){
+            applyManagedHealth(event.getEntity(), metabolismTag);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerClone(PlayerEvent.Clone event) {
+        CompoundTag oldPlayerTag = event.getOriginal().getPersistentData();
+        CompoundTag newPlayerTag = event.getEntity().getPersistentData();
+        if(oldPlayerTag.contains(MODID, Tag.TAG_COMPOUND)) {
+            CompoundTag oldMetabolismTag = oldPlayerTag.getCompound(MODID);
+            newPlayerTag.put(MODID, oldMetabolismTag.copy());
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        CompoundTag playerTag = event.getEntity().getPersistentData();
+        CompoundTag metabolismTag = playerTag.getCompound(MODID);
+        if(isValidHealthData(metabolismTag)){
+            applyManagedHealth(event.getEntity(), metabolismTag);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        CompoundTag metabolismTag = event.getEntity().getPersistentData().getCompound(MODID);
+        if (isValidHealthData(metabolismTag)) {
+            applyManagedHealth(event.getEntity(), metabolismTag);
+        }
+    }
+
+    /** Adds a final XP award on the server thread; consumption rules belong to the caller. */
+    public static boolean addGrowthXp(ServerPlayer player, double amount) {
+        if (!player.server.isSameThread() || !Double.isFinite(amount) || amount <= 0.0) {
+            return false;
+        }
+        CompoundTag playerTag = player.getPersistentData();
+        if (!playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
+            return false;
+        }
+        CompoundTag metabolismTag = playerTag.getCompound(MODID);
+        if (!isValidHealthData(metabolismTag)) {
+            return false;
+        }
+
+        double oldGrowthXp = metabolismTag.getDouble("total_growth_xp");
+        double newGrowthXp = oldGrowthXp + amount;
+        if (!Double.isFinite(newGrowthXp) || newGrowthXp <= oldGrowthXp) {
+            return false;
+        }
+
+        CompoundTag updatedTag = metabolismTag.copy();
+        updatedTag.putDouble("total_growth_xp", newGrowthXp);
+        if (!isValidHealthData(updatedTag) || !applyManagedHealth(player, updatedTag)) {
+            return false;
+        }
+        playerTag.put(MODID, updatedTag);
+        return true;
+    }
+
+    @SubscribeEvent
+    public void onRegisterEvent(RegisterCommandsEvent event) {
+        var root = Commands.literal("mlmetabolism")
+                .requires(source -> source.hasPermission(2));
+        var healthNode = Commands.literal("health")
+                .requires(source -> source.hasPermission(2));
+        var setNode = Commands.literal("set")
+                .requires(source -> source.hasPermission(2));
+
+        var playerNode = Commands.argument("player", EntityArgument.player());
+        var valueNode = Commands.argument("value", DoubleArgumentType.doubleArg(1.0, 1024.0));
+
+        valueNode.executes(context -> {
+            var target = EntityArgument.getPlayer(context, "player");
+            double requestHealth = DoubleArgumentType.getDouble(context, "value");
+            return setManagedHealth(context.getSource(), target, requestHealth);
+        });
+        playerNode.then(valueNode);
+        setNode.then(playerNode);
+        healthNode.then(setNode);
+        root.then(healthNode);
+        root.then(Commands.literal("growth")
+                .then(Commands.literal("add")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("amount", DoubleArgumentType.doubleArg(Double.MIN_VALUE))
+                                        .executes(context -> addGrowthXpCommand(context.getSource(),
+                                                EntityArgument.getPlayer(context, "player"),
+                                                DoubleArgumentType.getDouble(context, "amount")))))));
+        event.getDispatcher().register(root);
+    }
+
+    private int addGrowthXpCommand(CommandSourceStack source, ServerPlayer target, double amount) {
+        if (!addGrowthXp(target, amount)) {
+            source.sendFailure(Component.literal("无法增加成长经验：请检查玩家数据、正数经验值及数值范围。"));
+            return 0;
+        }
+        CompoundTag metabolismTag = target.getPersistentData().getCompound(MODID);
+        source.sendSuccess(() -> Component.literal("已为 " + target.getName().getString()
+                + " 增加成长经验 " + amount
+                + "，累计 " + metabolismTag.getDouble("total_growth_xp")
+                + "；基础上限 " + calculateBaseHealth(metabolismTag)
+                + " HP，成长加成 " + calculateGrowthBonus(metabolismTag)
+                + " HP，模组总上限 " + calculateManagedHealth(metabolismTag)
+                + " HP，实际总上限 " + target.getMaxHealth() + " HP。"), false);
+        return 1;
+    }
+
+    private int setManagedHealth(CommandSourceStack source, ServerPlayer target, double requestHealth) {
+        if(!isValidBaseHealthNumber(requestHealth)) {
+            source.sendFailure(Component.literal("Invalid health number!"));
+            return 0;
+        }
+        CompoundTag playerTag = target.getPersistentData();
+        CompoundTag metabolismTag = playerTag.getCompound(MODID);
+        if(!isValidHealthData(metabolismTag) || target.getAttribute(Attributes.MAX_HEALTH) == null) {
+            source.sendFailure(Component.literal("Invalid health attribute!"));
+            return 0;
+        }
+
+        CompoundTag updatedTag = metabolismTag.copy();
+        double oldValue = updatedTag.getDouble("initial_max_health");
+        double adjustedValue = requestHealth - oldValue;
+        updatedTag.putDouble("admin_health_adjustment", adjustedValue);
+        if(!isValidHealthData(updatedTag)) {
+            source.sendFailure(Component.literal("Invalid updated health attribute!"));
+            return 0;
+        }
+        double managedValue = calculateManagedHealth(updatedTag);
+        if (!applyManagedHealth(target, updatedTag)) {
+            source.sendFailure(Component.literal("无法更新生命值属性。"));
+            return 0;
+        }
+        playerTag.put(MODID, updatedTag);
+        source.sendSuccess(
+                () -> Component.literal("已设置 " + target.getName().getString()
+                        + " 的基础生命上限为 " + calculateBaseHealth(updatedTag)
+                        + " HP；成长加成 " + calculateGrowthBonus(updatedTag)
+                        + " HP，模组总上限 " + managedValue
+                        + " HP，实际总上限 " + target.getMaxHealth() + " HP。"),
+                false
+        );
+        return 1;
+    }
+
+    private CompoundTag createNewMetabolismTag(double initialMaxHealth) {
+        CompoundTag newMetabolismTag = new CompoundTag();
+        newMetabolismTag.putInt("health_data_version", 1);
+        newMetabolismTag.putDouble("initial_max_health", initialMaxHealth);
+        newMetabolismTag.putBoolean("health_initialized", true);
+        newMetabolismTag.putDouble("admin_health_adjustment", 0.0);
+
+        newMetabolismTag.putDouble("total_growth_xp", 0.0);
+        newMetabolismTag.putInt("consumption_data_version", 1);
+        newMetabolismTag.put("lifetime_consumption_counts", new CompoundTag());
+        newMetabolismTag.put("food_history", new ListTag());
+        newMetabolismTag.put("daily_nutrition", new CompoundTag());
+
+        CompoundTag nutritionTag = newMetabolismTag.getCompound("daily_nutrition");
+        nutritionTag.putDouble("carbohydrates_g", 0.0);
+        nutritionTag.putDouble("protein_g", 0.0);
+        nutritionTag.putDouble("fat_g", 0.0);
+        nutritionTag.putDouble("vitamins", 0.0);
+        nutritionTag.putDouble("other_kcal", 0.0);
+        nutritionTag.putBoolean("day_initialized", false);
+
+        return newMetabolismTag;
+    }
+
+    private static double calculateBaseHealth(CompoundTag metabolismTag) {
+        return metabolismTag.getDouble("initial_max_health") + metabolismTag.getDouble("admin_health_adjustment");
+    }
+
+    private static double calculateGrowthBonus(CompoundTag metabolismTag) {
+        return GrowthCurve.calculateBonus(metabolismTag.getDouble("total_growth_xp"),
+                ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
+    }
+
+    private static double calculateManagedHealth(CompoundTag metabolismTag) {
+        return calculateBaseHealth(metabolismTag) + calculateGrowthBonus(metabolismTag);
+    }
+
+    private static boolean applyManagedHealth(Player player, CompoundTag metabolismTag) {
+        AttributeInstance maxHealth = player.getAttribute(Attributes.MAX_HEALTH);
+        if (maxHealth == null) {
+            LOGGER.error("{}: Max health attribute is null!", MODID);
+            return false;
+        }
+        double baseHealth = calculateBaseHealth(metabolismTag);
+        double growthBonus = calculateGrowthBonus(metabolismTag);
+        AttributeModifier healthModifier = new AttributeModifier(
+                HEALTH_MODIFIER_ID,
+                baseHealth - 20.0,
+                AttributeModifier.Operation.ADD_VALUE
+        );
+        AttributeModifier growthModifier = new AttributeModifier(
+                GROWTH_MODIFIER_ID,
+                growthBonus,
+                AttributeModifier.Operation.ADD_VALUE
+        );
+        maxHealth.addOrUpdateTransientModifier(healthModifier);
+        maxHealth.addOrUpdateTransientModifier(growthModifier);
+
+        boolean isCurrentHealthHigher = (player.getHealth() > player.getMaxHealth());
+        if(isCurrentHealthHigher) {
+            player.setHealth(player.getMaxHealth());
+        }
+        return true;
+    }
+
+    private static boolean isValidHealthData(CompoundTag metabolismTag) {
+        if(!metabolismTag.contains("health_data_version", Tag.TAG_INT) ||
+            !metabolismTag.contains("initial_max_health", Tag.TAG_DOUBLE) ||
+            !metabolismTag.contains("health_initialized", Tag.TAG_BYTE) ||
+            !metabolismTag.contains("admin_health_adjustment", Tag.TAG_DOUBLE) ||
+            !metabolismTag.contains("total_growth_xp", Tag.TAG_DOUBLE)) {
+            return false;
+        }
+        double initialHealth = metabolismTag.getDouble("initial_max_health");
+        if(!isValidBaseHealthNumber(initialHealth)) {
+            LOGGER.warn("Invalid initial health: {}", initialHealth);
+            return false;
+        }
+        double adminAdjustment = metabolismTag.getDouble("admin_health_adjustment");
+        if (!Double.isFinite(adminAdjustment)) {
+            LOGGER.warn("Invalid admin health adjustment: {}", adminAdjustment);
+            return false;
+        }
+        if (!isValidBaseHealthNumber(calculateBaseHealth(metabolismTag))) {
+            return false;
+        }
+        double managedHealth;
+        try {
+            managedHealth = calculateManagedHealth(metabolismTag);
+        } catch (IllegalArgumentException | ArithmeticException exception) {
+            LOGGER.warn("Invalid growth data: {}", exception.getMessage());
+            return false;
+        }
+        if (!Double.isFinite(managedHealth) || managedHealth < 1.0) {
+            LOGGER.warn("Invalid managed health: {}", managedHealth);
+            return false;
+        }
+        return (metabolismTag.getInt("health_data_version") == 1 &&
+                metabolismTag.getBoolean("health_initialized"));
+    }
+
+    private static boolean isValidBaseHealthNumber(double value)
+    {
+        return (Double.isFinite(value) && value >= 1.0 && value <= 1024.0);
+    }
+}

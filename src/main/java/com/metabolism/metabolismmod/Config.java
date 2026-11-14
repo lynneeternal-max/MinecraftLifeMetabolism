@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package com.metabolism.metabolismmod;
 
 import java.util.List;
 import java.util.Set;

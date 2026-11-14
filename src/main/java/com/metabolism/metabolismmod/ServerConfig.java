@@ -1,0 +1,32 @@
+package com.metabolism.metabolismmod;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public class ServerConfig {
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+
+    private static final ModConfigSpec.DoubleValue INITIAL_MAX_HEALTH =
+            BUILDER.defineInRange("health.initial_max_health", 6.0, 1.0, 1024.0);
+    private static final ModConfigSpec.DoubleValue GROWTH_A = BUILDER
+            .comment("Growth health amplitude A. After a world restart, existing XP is recalculated with this value.")
+            .worldRestart()
+            .defineInRange("health.growth_a", 5.0, Double.MIN_VALUE, Double.MAX_VALUE);
+    private static final ModConfigSpec.DoubleValue GROWTH_K = BUILDER
+            .comment("Growth XP scale K. After a world restart, existing XP is recalculated with this value.")
+            .worldRestart()
+            .defineInRange("health.growth_k", 300.0, Double.MIN_VALUE, Double.MAX_VALUE);
+    public static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static double getInitialMaxHealth() {
+        return INITIAL_MAX_HEALTH.get();
+    }
+
+    public static double getGrowthA() {
+        return GROWTH_A.get();
+    }
+
+    public static double getGrowthK() {
+        return GROWTH_K.get();
+    }
+
+}
