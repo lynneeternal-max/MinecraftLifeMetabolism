@@ -19,8 +19,7 @@ public final class FoodBookItems {
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
-        bus.addListener(FoodBookNetwork::register);
-        bus.addListener(FoodTooltipNetwork::register);
+        bus.addListener(FoodInfoNetwork::register);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(BOOK);
         });
@@ -38,6 +37,8 @@ public final class FoodBookItems {
             dropped.setTarget(player.getUUID());
             dropped.setNoPickUpDelay();
         }
-        data.putBoolean("food_book_received", true);
+        CompoundTag candidate = data.copy();
+        candidate.putBoolean("food_book_received", true);
+        com.metabolism.metabolismmod.PlayerState.commit(player, candidate);
     }
 }

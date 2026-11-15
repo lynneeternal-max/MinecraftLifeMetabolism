@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Locale;
 
 /** Formats only server-authored values; ordinary item tooltips never call this helper. */
-public final class FoodTooltipText {
-    private FoodTooltipText() {}
+public final class FoodInfoText {
+    private FoodInfoText() {}
 
     public static void loading(List<Component> lines) {
         lines.add(text("loading").withStyle(ChatFormatting.DARK_GRAY));
@@ -61,14 +61,14 @@ public final class FoodTooltipText {
                 number(data.getDouble("time_multiplier"))).withStyle(ChatFormatting.GRAY));
         if (data.contains("nutrition", Tag.TAG_COMPOUND)) {
             CompoundTag nutrition = data.getCompound("nutrition");
-            double carbs = nutrition.getDouble("carbohydrates_g") * portion;
-            double protein = nutrition.getDouble("protein_g") * portion;
-            double fat = nutrition.getDouble("fat_g") * portion;
+            double carbs = nutrition.getDouble("carbohydrates_g");
+            double protein = nutrition.getDouble("protein_g");
+            double fat = nutrition.getDouble("fat_g");
             // Compact rows keep the advanced tooltip readable alongside third-party effects.
             lines.add(text("macros", number(carbs), number(protein), number(fat)).withStyle(ChatFormatting.GRAY));
-            lines.add(text("vitamins_energy", number(nutrition.getDouble("vitamins") * portion),
-                    number(4 * carbs + 4 * protein + 9 * fat)).withStyle(ChatFormatting.GRAY));
-            lines.add(book("tooltip_other", number(nutrition.getDouble("other_kcal") * portion)).withStyle(ChatFormatting.GRAY));
+            lines.add(text("vitamins_energy", number(nutrition.getDouble("vitamins")),
+                    number(data.getDouble("nutrition_kcal"))).withStyle(ChatFormatting.GRAY));
+            lines.add(book("tooltip_other", number(nutrition.getDouble("other_kcal"))).withStyle(ChatFormatting.GRAY));
         } else {
             lines.add(book("nutrition_unknown").withStyle(ChatFormatting.GOLD));
         }

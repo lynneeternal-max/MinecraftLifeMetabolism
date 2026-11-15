@@ -62,12 +62,14 @@ public final class FoodDatabase {
     /** Explicit nonfood exclusions bypass all metabolism, including fatigue and discovery records. */
     public static boolean isIgnoredConsumable(MinecraftServer server, ResourceLocation id) {
         return isGrowthExcluded(server, id) && findNutrition(server, id)
-                .map(entry -> entry.value().equals(FoodProfile.Nutrition.ZERO)).orElse(false);
+                .map(entry -> entry.value().equals(com.metabolism.metabolismmod.nutrition.Nutrition.ZERO)).orElse(false);
     }
 
     public static Optional<NutritionResolver.Entry> findNutrition(MinecraftServer server, ResourceLocation id) {
         return Optional.ofNullable(FoodDatabaseSavedData.get(server).nutritionProfiles().get(id));
     }
+
+    public static String version(MinecraftServer server) { return FoodDatabaseSavedData.get(server).buildId(); }
 
     public static List<String> audit(MinecraftServer server) {
         return FoodDatabaseSavedData.get(server).issues();
@@ -144,11 +146,7 @@ public final class FoodDatabase {
             Map<ResourceLocation, FoodProfile> registeredProfiles = new TreeMap<>();
             result.profiles().forEach((id, profile) -> {
                 if (BuiltInRegistries.ITEM.containsKey(id)) {
-                    var nutrient = registeredNutrition.get(id);
-                    registeredProfiles.put(id, new FoodProfile(profile.score(), profile.weight(), profile.growthXp(),
-                            profile.source(), profile.status(), nutrient == null ? "unresolved" : "resolved",
-                            profile.recipeId(), profile.multiplier(), profile.dependencies(), profile.issues(),
-                            nutrient == null ? Optional.empty() : Optional.of(nutrient.value()), profile.automaticCandidate()));
+                    registeredProfiles.put(id, profile);
                 }
             });
             String fingerprint = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
@@ -159,6 +157,7 @@ public final class FoodDatabase {
                 return separator < 0 || BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(issue.substring(0, separator)));
             }).toList());
             saved.publish(registeredProfiles, registeredNutrition, builder.excluded, issues, UUID.randomUUID().toString(), fingerprint, result.unresolved());
+            com.metabolism.metabolismmod.book.FoodInfoNetwork.invalidateAll(server);
             int provisional = (int) registeredProfiles.values().stream().filter(p -> p.status().equals("provisional")).count();
             int resolved = registeredProfiles.size() - provisional;
             MetabolismMod.LOGGER.info("Food database published: {} resolved, {} provisional, {} unresolved; {} audit issues",
@@ -206,57 +205,37 @@ public final class FoodDatabase {
     record MissingRecipe(Set<String> outputs, String issue) {}
     record Build(Map<ResourceLocation, FoodProfile> profiles, List<String> issues, int unresolved) {}
 
-    /** Package visibility permits regression tests without a running game server. */
     static final class Builder {
+        final RecipeParser parser = new RecipeParser();
         final Map<String, Values> seeds = new TreeMap<>();
         final Map<String, Values> overrides = new TreeMap<>();
         final Map<String, Values> tagDefaults = new TreeMap<>();
         final Map<String, String> tagAliases = new TreeMap<>();
-        final Map<String, Double> recipeMultipliers = new TreeMap<>();
+        final Map<String, Double> recipeMultipliers = parser.policy.recipeMultipliers;
         final Map<String, Set<String>> preferred = new TreeMap<>();
         final Map<String, Double> xpOverrides = new TreeMap<>();
         final Map<String, String> inputSources = new TreeMap<>();
-        final Map<String, FoodProfile.Nutrition> nutrition = new TreeMap<>();
+        final Map<String, com.metabolism.metabolismmod.nutrition.Nutrition> nutrition = new TreeMap<>();
         final Map<String, JsonObject> manualRecipes = new TreeMap<>();
         // Preserve the server recipe snapshot before growth overrides and exclusions.
         final Map<String, JsonObject> recipeInputs = new TreeMap<>();
         final Map<String, MissingRecipe> unsupported = new TreeMap<>();
-        final Map<String, Route> routes = new TreeMap<>();
-        final Set<String> excluded = new HashSet<>();
-        final Set<String> excludedByproducts = new HashSet<>();
+        final Map<String, Route> routes = parser.routes;
+        final Set<String> excluded = parser.policy.excluded;
+        final Set<String> excludedByproducts = parser.policy.excludedByproducts;
         final Set<String> targets = new TreeSet<>();
-        boolean expectedChanceOutputs;
-        boolean preserveFixedOutputs;
-        double breweryBatchPortions;
-        boolean bakeryNormalOutputs;
-        final Set<String> fixedOutputItems = new HashSet<>();
-        final Map<String, String> allocationNotes = new TreeMap<>();
-        final Map<String, String> excludedRecipes = new TreeMap<>();
-        final Set<String> conversionNotes = new TreeSet<>();
+        final Map<String, String> allocationNotes = parser.allocationNotes;
+        final Map<String, String> excludedRecipes = parser.policy.excludedRecipes;
+        final Set<String> conversionNotes = parser.conversionNotes;
         final StringBuilder fingerprintInput = new StringBuilder();
 
         void readConfig(JsonObject root, String source) {
             if (!root.has("format_version") || root.get("format_version").getAsInt() != 1)
                 throw new IllegalArgumentException(source + ": expected format_version 1");
             fingerprintInput.append(source).append(root);
-            if (root.has("chance_output_policy")) {
-                String policy = root.get("chance_output_policy").getAsString();
-                if (!Set.of("reject", "expected").contains(policy)) throw new IllegalArgumentException("Invalid chance output policy");
-                expectedChanceOutputs = policy.equals("expected");
-            }
-            if (root.has("preserve_fixed_outputs")) preserveFixedOutputs = root.get("preserve_fixed_outputs").getAsBoolean();
-            if (root.has("bakery_normal_output_baseline")) bakeryNormalOutputs = root.get("bakery_normal_output_baseline").getAsBoolean();
-            if (root.has("brewery_batch_portions")) {
-                breweryBatchPortions = root.get("brewery_batch_portions").getAsDouble();
-                FoodProfile.requirePositive(breweryBatchPortions, "Brewery baseline portions");
-            }
+            parser.policy.read(root);
             readValues(root, "ingredients", seeds, source);
             readValues(root, "overrides", overrides, source);
-            if (root.has("excluded_recipes")) for (var entry : root.getAsJsonObject("excluded_recipes").entrySet()) {
-                String reason = entry.getValue().getAsString();
-                if (reason.isBlank()) throw new IllegalArgumentException("Recipe exclusion needs a reason: " + entry.getKey());
-                excludedRecipes.put(id(entry.getKey()), reason);
-            }
             if (root.has("required_items")) for (JsonElement element : root.getAsJsonArray("required_items"))
                 targets.add(id(element.getAsString()));
             if (root.has("consumption_mappings")) for (var entry : root.getAsJsonObject("consumption_mappings").entrySet()) {
@@ -320,7 +299,7 @@ public final class FoodDatabase {
                 }
                 if (json.has("nutrition")) {
                     JsonObject n = json.getAsJsonObject("nutrition");
-                    nutrition.put(item, new FoodProfile.Nutrition(n.get("carbohydrates_g").getAsDouble(),
+                    nutrition.put(item, new com.metabolism.metabolismmod.nutrition.Nutrition(n.get("carbohydrates_g").getAsDouble(),
                             n.get("protein_g").getAsDouble(), n.get("fat_g").getAsDouble(),
                             n.get("vitamins").getAsDouble(), n.has("other_kcal") ? n.get("other_kcal").getAsDouble() : 0.0));
                 }
@@ -335,95 +314,14 @@ public final class FoodDatabase {
         }
 
         void readRecipe(String recipeId, JsonObject json, boolean manual) {
-            // These EMI recipes have matches() == false and describe native interactions.
-            // Their display quantities must not compete with the verified native routes.
-            if (!manual && Set.of("emi_letsdo_compat:cake_cut", "emi_letsdo_compat:fondue_use")
-                    .contains(json.get("type").getAsString())) return;
-            if (!manual) recipeInputs.put(recipeId, json.deepCopy());
-            if (!manual && excludedRecipes.containsKey(recipeId)) {
-                conversionNotes.add(recipeId + ": excluded scoring route: " + excludedRecipes.get(recipeId));
-                return;
-            }
-            if (!manual) {
-                String originalType = json.get("type").getAsString();
-                json = ModRecipeShapes.normalize(json, breweryBatchPortions, bakeryNormalOutputs);
-                if (originalType.equals("brewery:brewing")) allocationNotes.put(recipeId,
-                        "approved Brewery batch baseline=" + breweryBatchPortions + "; actual bonus outputs retain the same per-item profile");
-                if (originalType.equals("bakery:blank_cake_interaction")) allocationNotes.put(recipeId,
-                        "approved normal Bakery yield; PERFECT_JAM extra serving retains the same per-item profile");
-            }
-            String type = manual ? "manual" : json.get("type").getAsString();
-            JsonElement result = recipeResult(json);
-            if (result == null) throw new IllegalArgumentException("No fixed output");
-            if (result.isJsonArray() || (result.isJsonObject() && result.getAsJsonObject().has("chance"))) {
-                Map<String, Double> quantities = new TreeMap<>();
-                List<JsonElement> outputs = result.isJsonArray() ? result.getAsJsonArray().asList() : List.of(result);
-                boolean probabilistic = false;
-                for (JsonElement element : outputs) {
-                    JsonObject output = element.getAsJsonObject();
-                    String item = outputItem(output);
-                    if (excluded.contains(item) || excludedByproducts.contains(item)) continue;
-                    double chance = number(output, "chance", 1);
-                    if (!Double.isFinite(chance) || chance < 0 || chance > 1) throw new IllegalArgumentException("Invalid output chance");
-                    if (chance == 0) continue;
-                    if (chance != 1 && !expectedChanceOutputs) throw new IllegalArgumentException("Chance food output requires explicit allocation");
-                    probabilistic |= chance != 1;
-                    JsonObject stack = output.has("item") && output.get("item").isJsonObject() ? output.getAsJsonObject("item") : output;
-                    double quantity = stack.has("amount") ? stack.get("amount").getAsDouble() / 1000 : number(stack, "count", 1);
-                    FoodProfile.requirePositive(quantity, "output count");
-                    quantities.merge(item, quantity * chance, Double::sum);
-                }
-                if (quantities.size() > 1 && preserveFixedOutputs) {
-                    Set<String> retained = new TreeSet<>(quantities.keySet());
-                    retained.removeIf(item -> !seeds.containsKey(item) && !overrides.containsKey(item) && !fixedOutputItems.contains(item));
-                    retained.forEach(quantities::remove);
-                    if (!retained.isEmpty()) allocationNotes.put(recipeId,
-                            "fixed output baselines retained: " + retained + "; input budget used only to fill missing outputs; not a conservation claim for fixed outputs");
-                }
-                if (quantities.isEmpty()) return;
-                if (quantities.size() != 1) throw new IllegalArgumentException("Multiple outputs require explicit allocation");
-                var chosen = quantities.entrySet().iterator().next();
-                JsonObject combined = new JsonObject();
-                combined.addProperty("id", chosen.getKey());
-                combined.addProperty("count", chosen.getValue());
-                result = combined;
-                if (probabilistic) allocationNotes.merge(recipeId, "expected output count=" + chosen.getValue(), (a, b) -> a + "; " + b);
-            }
-            if (result.isJsonObject() && result.getAsJsonObject().has("item")
-                    && result.getAsJsonObject().get("item").isJsonObject()) result = result.getAsJsonObject().get("item");
-            String output = result.isJsonPrimitive() ? id(result.getAsString()) : outputItem(result.getAsJsonObject());
-            if (excluded.contains(output)) return;
-            double count = result.isJsonObject() && result.getAsJsonObject().has("amount")
-                    ? result.getAsJsonObject().get("amount").getAsDouble() / 1000.0
-                    : result.isJsonObject() && result.getAsJsonObject().has("count")
-                    ? result.getAsJsonObject().get("count").getAsDouble() : number(json, "count", 1.0);
-            FoodProfile.requirePositive(count, "output count");
-            double multiplier = manual ? number(json, "multiplier", number(json, "factor", 1.0))
-                    : recipeMultipliers.getOrDefault(recipeId, recipeMultipliers.getOrDefault(type, 1.0));
-            if (!Double.isFinite(multiplier) || multiplier < 1.0) throw new IllegalArgumentException("Invalid recipe multiplier");
-            List<Input> inputs = new ArrayList<>();
-            if (json.has("pattern")) {
-                JsonObject keys = json.getAsJsonObject("key");
-                for (JsonElement row : json.getAsJsonArray("pattern")) for (char key : row.getAsString().toCharArray()) {
-                    if (key != ' ') inputs.add(input(keys.get(Character.toString(key))));
-                }
-            } else if (json.has("ingredients")) {
-                for (JsonElement ingredient : json.getAsJsonArray("ingredients")) inputs.add(input(ingredient));
-            } else if (json.has("ingredient")) inputs.add(input(json.get("ingredient")));
-            else throw new IllegalArgumentException("No readable ingredients");
-            if (Set.of("farmersdelight:cooking", "dungeonsdelight:monster_cooking",
-                    "farm_and_charm:pot_cooking", "farm_and_charm:roaster").contains(type)
-                    && json.has("container")) {
-                JsonObject container = json.getAsJsonObject("container");
-                String containerId = outputItem(container);
-                if ((!container.has("consume") || container.get("consume").getAsBoolean()) && !excluded.contains(containerId))
-                    inputs.add(new Input(containerId, "", List.of(), number(container, "count", 1.0)));
-            }
-            if (inputs.isEmpty()) throw new IllegalArgumentException("Empty ingredient budget");
-            routes.put(recipeId, new Route(recipeId, output, count, multiplier, List.copyOf(inputs), manual));
-            if (manual) {
-                targets.add(output);
-                inputs.forEach(input -> collectDependencies(input, targets));
+            if (!manual) recipeInputs.put(recipeId, json); // Owned build input, never mutated by parsing.
+            parser.policy.fixedOutputItems.addAll(seeds.keySet());
+            parser.policy.fixedOutputItems.addAll(overrides.keySet());
+            parser.readRecipe(recipeId, json, manual);
+            Route route = routes.get(recipeId);
+            if (manual && route != null) {
+                targets.add(route.output());
+                route.inputs().forEach(input -> collectDependencies(input, targets));
             }
         }
 
@@ -519,13 +417,12 @@ public final class FoodDatabase {
                 Values values = candidate.values();
                 double xp = xpOverrides.getOrDefault(item, values.points() * xpScale);
                 FoodProfile.requirePositive(xp, "XP for " + item);
-                Optional<FoodProfile.Nutrition> nutrients = Optional.ofNullable(nutrition.get(item));
                 Candidate auto = automatic.get(item);
                 profiles.put(ResourceLocation.parse(item), new FoodProfile(values.score(), values.weight(), xp,
                         candidate.source() + (xpOverrides.containsKey(item) ? ";manual_growth_xp" : ""),
-                        provisional.contains(item) ? "provisional" : "resolved", nutrients.isPresent() ? "resolved" : "unresolved",
+                        provisional.contains(item) ? "provisional" : "resolved",
                         candidate.recipe(), candidate.multiplier(), candidate.dependencies(),
-                        itemIssues.getOrDefault(item, List.of()), nutrients, auto == null ? Optional.empty()
+                        itemIssues.getOrDefault(item, List.of()), auto == null ? Optional.empty()
                         : Optional.of(new FoodProfile.AutomaticCandidate(auto.values().score(), auto.values().weight(), auto.source()))));
             }
             int unresolved = 0;
@@ -619,12 +516,6 @@ public final class FoodDatabase {
         }
 
         private static Values values(JsonObject json) { return new Values(json.get("score").getAsDouble(), json.get("weight").getAsDouble()); }
-        private static String outputItem(JsonObject json) {
-            JsonElement name = json.has("id") ? json.get("id") : json.get("item");
-            if (name == null) throw new IllegalArgumentException("Missing output item ID");
-            if (name.isJsonObject()) return outputItem(name.getAsJsonObject());
-            return json.has("amount") ? ModRecipeShapes.node("fluid", name.getAsString()) : id(name.getAsString());
-        }
         private static String id(String value) {
             ResourceLocation parsed = ResourceLocation.parse(value);
             if (!parsed.toString().equals(value)) throw new IllegalArgumentException("Expected namespaced ID: " + value);
@@ -632,39 +523,6 @@ public final class FoodDatabase {
         }
         private static double number(JsonObject json, String field, double fallback) {
             return json.has(field) ? json.get(field).getAsDouble() : fallback;
-        }
-        private static Input input(JsonElement element) {
-            if (element == null || element.isJsonNull()) throw new IllegalArgumentException("Missing ingredient");
-            if (element.isJsonArray()) {
-                List<Input> alternatives = new ArrayList<>();
-                element.getAsJsonArray().forEach(value -> alternatives.add(input(value)));
-                if (alternatives.isEmpty()) throw new IllegalArgumentException("Empty ingredient alternatives");
-                return new Input("", "", List.copyOf(alternatives), 1.0);
-            }
-            JsonObject json = element.getAsJsonObject();
-            if (json.has("type")) {
-                String type = json.get("type").getAsString();
-                if (json.has("amount") && Set.of("neoforge:single", "neoforge:tag").contains(type)) {
-                    double units = json.get("amount").getAsDouble() / 1000.0;
-                    FoodProfile.requirePositive(units, "fluid amount in buckets (1000 mB)");
-                    if (type.equals("neoforge:single")) return new Input(
-                            ModRecipeShapes.node("fluid", json.get("fluid").getAsString()), "", List.of(), units);
-                    return new Input("", ModRecipeShapes.node("fluid_tag", json.get("tag").getAsString()), List.of(), units);
-                }
-                // A Tag slot keeps its configured value even when its accepted members exclude melon, etc.
-                if (type.equals("neoforge:difference")) return input(json.get("base"));
-                if (type.equals("neoforge:compound")) return input(json.get("children"));
-                throw new IllegalArgumentException("Unsupported custom ingredient " + type);
-            }
-            double count = number(json, "count", 1.0);
-            FoodProfile.requirePositive(count, "ingredient count");
-            if (json.has("alternatives")) {
-                Input alternatives = input(json.get("alternatives"));
-                return new Input("", "", alternatives.alternatives(), count);
-            }
-            if (json.has("item")) return new Input(id(json.get("item").getAsString()), "", List.of(), count);
-            if (json.has("tag")) return new Input("", id(json.get("tag").getAsString()), List.of(), count);
-            throw new IllegalArgumentException("Unsupported ingredient: " + json);
         }
     }
 }

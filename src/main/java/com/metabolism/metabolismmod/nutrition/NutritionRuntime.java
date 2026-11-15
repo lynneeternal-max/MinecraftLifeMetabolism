@@ -26,7 +26,11 @@ public final class NutritionRuntime {
             // No migration or silent zeroing. /mlmetabolism nutrition reports the problem.
             return;
         }
-        if (!daily.equals(root.getCompound("daily_nutrition"))) root.put("daily_nutrition", daily);
+        if (!daily.equals(root.getCompound("daily_nutrition"))) {
+            CompoundTag candidate = root.copy();
+            candidate.put("daily_nutrition", daily);
+            com.metabolism.metabolismmod.PlayerState.commit(player, candidate);
+        }
         long remaining = daily.getLong("reward_until_tick") - now;
         if (remaining <= 0 || !ServerConfig.balancedDietEnabled() || player.isSpectator() || player.isCreative()) return;
         // Effect durations use entity ticks, while eligibility uses daylight ticks.
@@ -41,13 +45,13 @@ public final class NutritionRuntime {
     public static Component describe(ServerPlayer player) {
         CompoundTag daily = DailyNutrition.advance(player.getPersistentData().getCompound(MetabolismMod.MODID)
                 .getCompound("daily_nutrition"), clock(player), ServerConfig.nutritionRules());
-        var value = com.metabolism.metabolismmod.food.FoodProfile.Nutrition.load(daily);
+        var value = com.metabolism.metabolismmod.nutrition.Nutrition.load(daily);
         double kcal = value.macroKcal();
         return Component.translatable("message.mlmetabolism.nutrition", daily.getLong("game_day"),
                 String.format(java.util.Locale.ROOT, "%.1f", kcal),
-                String.format(java.util.Locale.ROOT, "%.1f", kcal > 0 ? 400 * value.carbohydrates() / kcal : 0),
-                String.format(java.util.Locale.ROOT, "%.1f", kcal > 0 ? 400 * value.protein() / kcal : 0),
-                String.format(java.util.Locale.ROOT, "%.1f", kcal > 0 ? 900 * value.fat() / kcal : 0),
+                String.format(java.util.Locale.ROOT, "%.1f", kcal > 0 ? 100 * NutritionRules.Macro.CARBOHYDRATES.kcalPerGram * value.carbohydrates() / kcal : 0),
+                String.format(java.util.Locale.ROOT, "%.1f", kcal > 0 ? 100 * NutritionRules.Macro.PROTEIN.kcalPerGram * value.protein() / kcal : 0),
+                String.format(java.util.Locale.ROOT, "%.1f", kcal > 0 ? 100 * NutritionRules.Macro.FAT.kcalPerGram * value.fat() / kcal : 0),
                 String.format(java.util.Locale.ROOT, "%.1f", value.vitamins()), daily.getLong("unknown_consumptions"),
                 Math.max(0, daily.getLong("reward_until_tick") - clock(player)));
     }

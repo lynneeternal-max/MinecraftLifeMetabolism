@@ -13,7 +13,7 @@ import java.util.TreeMap;
 
 /** Owned by the overworld's storage, never by a cross-world static cache. */
 final class FoodDatabaseSavedData extends SavedData {
-    private static final int FORMAT_VERSION = 1;
+    private static final int FORMAT_VERSION = 2;
     private static final Factory<FoodDatabaseSavedData> FACTORY =
             new Factory<>(FoodDatabaseSavedData::new, FoodDatabaseSavedData::load);
     private Map<ResourceLocation, FoodProfile> profiles = Map.of();
@@ -53,7 +53,7 @@ final class FoodDatabaseSavedData extends SavedData {
     }
 
     private static FoodDatabaseSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
-        if (tag.getInt("format_version") != FORMAT_VERSION) {
+        if (tag.getInt("format_version") != 1 && tag.getInt("format_version") != FORMAT_VERSION) {
             throw new IllegalArgumentException("Unsupported food database cache version; rebuild required");
         }
         FoodDatabaseSavedData data = new FoodDatabaseSavedData();

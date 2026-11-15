@@ -69,13 +69,21 @@ public class ServerConfig {
     private static final ModConfigSpec.IntValue RESISTANCE_LEVEL = BUILDER.defineInRange("balanced_diet.resistance_amplifier", 1, 0, 10);
     public static final ModConfigSpec SPEC = BUILDER.build();
 
+    private record SessionRules(double growthA, double growthK, int dayLength, int dayOffset) {}
+    private static SessionRules sessionRules;
+    public static void beginSession() {
+        sessionRules = new SessionRules(GROWTH_A.get(), GROWTH_K.get(), NUTRITION_DAY_LENGTH.get(),
+                NUTRITION_DAY_OFFSET.get() % NUTRITION_DAY_LENGTH.get());
+    }
+    public static void endSession() { sessionRules = null; }
+
     public static int historyCapacity() { return HISTORY_CAPACITY.get(); }
     public static java.util.List<? extends Number> timeMultipliers() { return TIME_MULTIPLIERS.get(); }
     public static java.util.List<? extends String> timeFatigueBlacklist() { return TIME_BLACKLIST.get(); }
 
     public static com.metabolism.metabolismmod.nutrition.DailyNutrition.Rules nutritionRules() {
-        return new com.metabolism.metabolismmod.nutrition.DailyNutrition.Rules(NUTRITION_DAY_LENGTH.get(),
-                NUTRITION_DAY_OFFSET.get() % NUTRITION_DAY_LENGTH.get(), MINIMUM_KCAL.get(), VITAMIN_TARGET.get(),
+        return new com.metabolism.metabolismmod.nutrition.DailyNutrition.Rules(sessionRules == null ? NUTRITION_DAY_LENGTH.get() : sessionRules.dayLength(),
+                sessionRules == null ? NUTRITION_DAY_OFFSET.get() % NUTRITION_DAY_LENGTH.get() : sessionRules.dayOffset(), MINIMUM_KCAL.get(), VITAMIN_TARGET.get(),
                 INCLUDE_OTHER_KCAL.get(), REWARD_DURATION.get());
     }
     public static boolean balancedDietEnabled() { return BALANCED_ENABLED.get(); }
@@ -88,11 +96,11 @@ public class ServerConfig {
     }
 
     public static double getGrowthA() {
-        return GROWTH_A.get();
+        return sessionRules == null ? GROWTH_A.get() : sessionRules.growthA();
     }
 
     public static double getGrowthK() {
-        return GROWTH_K.get();
+        return sessionRules == null ? GROWTH_K.get() : sessionRules.growthK();
     }
 
     public static double getGrowthFloorRatio() {

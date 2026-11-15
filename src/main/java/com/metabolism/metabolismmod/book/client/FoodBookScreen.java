@@ -1,7 +1,7 @@
 package com.metabolism.metabolismmod.book.client;
 
 import com.metabolism.metabolismmod.MetabolismMod;
-import com.metabolism.metabolismmod.book.FoodBookNetwork;
+import com.metabolism.metabolismmod.book.FoodInfoNetwork;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -46,6 +46,7 @@ public final class FoodBookScreen extends Screen {
     /** Delayed refresh packets must never reopen a book the player has closed. */
     public static void receive(CompoundTag data) {
         Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || minecraft.player == null || minecraft.getConnection() == null) return;
         if (minecraft.screen instanceof FoodBookScreen screen) {
             if (!data.getBoolean("open") && screen.pendingPage >= 0
                     && data.getInt("page") != Math.min(screen.pendingPage, Math.max(0, data.getInt("pages") - 1))) return;
@@ -56,6 +57,14 @@ public final class FoodBookScreen extends Screen {
         }
     }
 
+    public static void invalidate() {
+        if (Minecraft.getInstance().screen instanceof FoodBookScreen screen) {
+            screen.data.putBoolean("valid", false);
+            screen.data.putString("error", "tooltip.mlmetabolism.food.loading");
+            screen.refreshTicks = 39;
+        }
+    }
+    @Override public void removed() { FoodInfoNetwork.closePage(); }
     @Override
     protected void init() {
         scale = Math.min(1.0F, Math.min((width - 12.0F) / BOOK_WIDTH, (height - 12.0F) / BOOK_HEIGHT));
@@ -69,7 +78,7 @@ public final class FoodBookScreen extends Screen {
     public void tick() {
         if (++refreshTicks >= 40) {
             refreshTicks = 0;
-            FoodBookNetwork.requestPage(pendingPage >= 0 ? pendingPage : page());
+            FoodInfoNetwork.requestPage(pendingPage >= 0 ? pendingPage : page());
         }
     }
 
@@ -124,14 +133,14 @@ public final class FoodBookScreen extends Screen {
         double carb = daily.getDouble("carbohydrates_g");
         double protein = daily.getDouble("protein_g");
         double fat = daily.getDouble("fat_g");
-        double kcal = 4 * carb + 4 * protein + 9 * fat;
+        double kcal = data.getDouble("macro_kcal");
         line(graphics, text("today", daily.getLong("game_day")), 25, 48, INK);
-        nutrient(graphics, "carbohydrates", carb, kcal > 0 ? 4 * carb / kcal : 0, .50, .65, 68, 0xFFB79049);
-        nutrient(graphics, "protein", protein, kcal > 0 ? 4 * protein / kcal : 0, .10, .35, 98, 0xFFB36A58);
-        nutrient(graphics, "fat", fat, kcal > 0 ? 9 * fat / kcal : 0, .20, .35, 128, 0xFFC1A741);
+        nutrient(graphics, "carbohydrates", carb, data.getCompound("carbohydrates_range"), 68, 0xFFB79049);
+        nutrient(graphics, "protein", protein, data.getCompound("protein_range"), 98, 0xFFB36A58);
+        nutrient(graphics, "fat", fat, data.getCompound("fat_range"), 128, 0xFFC1A741);
         line(graphics, text("vitamins_value", number(daily.getDouble("vitamins")), number(data.getDouble("vitamin_target"))), 25, 161, INK);
         progress(graphics, 25, 174, 169, daily.getDouble("vitamins") / data.getDouble("vitamin_target"), GREEN);
-        double countedKcal = kcal + (data.getBoolean("include_other_kcal") ? daily.getDouble("other_kcal") : 0);
+        double countedKcal = data.getDouble("counted_kcal");
         line(graphics, text("energy_value", number(countedKcal), number(data.getDouble("minimum_kcal"))), 25, 188, INK);
         progress(graphics, 25, 201, 169, countedKcal / data.getDouble("minimum_kcal"), GREEN);
         line(graphics, text("other_energy", number(daily.getDouble("other_kcal"))), 25, 214, MUTED);
@@ -158,7 +167,7 @@ public final class FoodBookScreen extends Screen {
             status = text("rewards_disabled");
         } else if (!data.getBoolean("reward_eligible")) {
             status = text("mode_ineligible");
-        } else if (data.getBoolean("balanced")) {
+        } else if (data.getBoolean("intake_balanced")) {
             status = text("balanced");
             statusColor = GREEN;
         } else {
@@ -169,15 +178,15 @@ public final class FoodBookScreen extends Screen {
                 data.getInt("resistance_level")), 226, 220, 169, MUTED);
     }
 
-    private void nutrient(GuiGraphics graphics, String name, double grams, double ratio,
-                          double low, double high, int y, int color) {
+    private void nutrient(GuiGraphics graphics, String name, double grams, CompoundTag range, int y, int color) {
+        double ratio = range.getDouble("ratio"), low = range.getDouble("low"), high = range.getDouble("high");
         line(graphics, text("macro_value", text(name), number(grams), number(ratio * 100)), 25, y, INK);
         int x = 25, w = 90;
         progress(graphics, x, y + 14, w, ratio, color);
         graphics.fill(x + (int)(w * low), y + 12, x + (int)(w * low) + 1, y + 20, GREEN);
         graphics.fill(x + (int)(w * high), y + 12, x + (int)(w * high) + 1, y + 20, GREEN);
         line(graphics, text("ratio_range", (int)(low * 100), (int)(high * 100)), 122, y + 12,
-                ratio >= low - 1e-12 && ratio <= high + 1e-12 ? GREEN : RED);
+                range.getBoolean("within") ? GREEN : RED);
     }
 
     private void renderMilestones(GuiGraphics graphics) {
@@ -235,40 +244,11 @@ public final class FoodBookScreen extends Screen {
     private List<Component> tooltip(CompoundTag food, ItemStack stack) {
         List<Component> lines = new ArrayList<>();
         lines.add(stack.getHoverName());
-        // Never call the item's default tooltip: unknown foods reveal only their translated name.
         if (!food.getBoolean("unlocked")) return lines;
-        lines.add(text("eaten", food.getLong("count")).withStyle(ChatFormatting.GRAY));
         if (food.getBoolean("content_dependent")) {
-            lines.add(text("content_dependent").withStyle(ChatFormatting.GOLD));
-            return lines;
+            lines.add(text("content_dependent").withStyle(ChatFormatting.GOLD)); return lines;
         }
-        double portion = food.getDouble("portion");
-        if (food.getBoolean("growth_known")) {
-            lines.add(text("next_xp", precise(food.getDouble("next_xp"))).withStyle(ChatFormatting.DARK_GREEN));
-            lines.add(text("base_xp", precise(food.getDouble("base_xp"))).withStyle(ChatFormatting.GRAY));
-            lines.add(text("lifetime", number(food.getDouble("lifetime_multiplier") * 100)).withStyle(ChatFormatting.GRAY));
-            if (food.getString("status").equals("provisional")) lines.add(text("provisional").withStyle(ChatFormatting.GOLD));
-        } else {
-            lines.add(text("growth_unknown").withStyle(ChatFormatting.GOLD));
-        }
-        lines.add(text("portion", precise(portion)).withStyle(ChatFormatting.GRAY));
-        lines.add(text(food.getBoolean("time_exempt") ? "time_exempt" : "time_multiplier",
-                precise(food.getDouble("time_multiplier"))).withStyle(ChatFormatting.GRAY));
-        if (food.contains("nutrition", Tag.TAG_COMPOUND)) {
-            CompoundTag nutrition = food.getCompound("nutrition");
-            double carbs = nutrition.getDouble("carbohydrates_g") * portion;
-            double protein = nutrition.getDouble("protein_g") * portion;
-            double fat = nutrition.getDouble("fat_g") * portion;
-            lines.add(text("portion_nutrition").withStyle(ChatFormatting.YELLOW));
-            lines.add(text("tooltip_carbohydrates", precise(carbs)));
-            lines.add(text("tooltip_protein", precise(protein)));
-            lines.add(text("tooltip_fat", precise(fat)));
-            lines.add(text("tooltip_vitamins", precise(nutrition.getDouble("vitamins") * portion)));
-            lines.add(text("tooltip_energy", precise(4 * carbs + 4 * protein + 9 * fat)));
-            lines.add(text("tooltip_other", precise(nutrition.getDouble("other_kcal") * portion)));
-        } else {
-            lines.add(text("nutrition_unknown").withStyle(ChatFormatting.GOLD));
-        }
+        FoodInfoText.append(lines, food);
         if (food.getBoolean("catalog_preview")) lines.add(text("catalog_preview").withStyle(ChatFormatting.DARK_GRAY));
         return lines;
     }
@@ -326,7 +306,7 @@ public final class FoodBookScreen extends Screen {
         if (target != page() && pendingPage < 0) {
             pendingPage = target;
             refreshTicks = 0;
-            FoodBookNetwork.requestPage(target);
+            FoodInfoNetwork.requestPage(target);
         }
     }
 
@@ -404,9 +384,5 @@ public final class FoodBookScreen extends Screen {
         return Component.translatable("screen.mlmetabolism.food_book." + key, values);
     }
     private static String number(double value) { return String.format(Locale.ROOT, "%.1f", value); }
-    /** Keep small positive XP/nutrition visible instead of rounding it to zero. */
-    private static String precise(double value) {
-        return value > 0 && value < .01 ? String.format(Locale.ROOT, "%.3g", value)
-                : String.format(Locale.ROOT, "%.2f", value);
-    }
+
 }

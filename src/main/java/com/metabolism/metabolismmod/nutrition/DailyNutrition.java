@@ -1,6 +1,5 @@
 package com.metabolism.metabolismmod.nutrition;
 
-import com.metabolism.metabolismmod.food.FoodProfile.Nutrition;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 
@@ -52,23 +51,6 @@ public final class DailyNutrition {
             throw new IllegalArgumentException("Bound nutrition data has no daylight timestamp");
     }
 
-    public static boolean balanced(Nutrition value, Rules rules) {
-        double kcal = value.macroKcal();
-        if (!Double.isFinite(kcal) || kcal <= 0 || !atLeast(value.vitamins(), rules.vitaminTarget())
-                || !atLeast(kcal + (rules.includeOtherKcal() ? value.otherKcal() : 0), rules.minimumKcal())) return false;
-        return within(4 * value.carbohydrates() / kcal, .50, .65)
-                && within(4 * value.protein() / kcal, .10, .35)
-                && within(9 * value.fat() / kcal, .20, .35);
-    }
-
-    private static boolean within(double value, double low, double high) {
-        return value >= low - 1e-12 && value <= high + 1e-12;
-    }
-
-    private static boolean atLeast(double value, double minimum) {
-        return value >= minimum || minimum - value <= 16 * Math.ulp(minimum);
-    }
-
     public static CompoundTag advance(CompoundTag current, long tick, Rules rules) {
         validate(current);
         long today = rules.day(tick);
@@ -87,7 +69,7 @@ public final class DailyNutrition {
         } else if (today > current.getLong("game_day")) {
             long oldDay = current.getLong("game_day");
             long expiry = current.getLong("reward_until_tick");
-            if (current.getLong("unknown_consumptions") == 0 && balanced(Nutrition.load(current), rules)) {
+            if (current.getLong("unknown_consumptions") == 0 && NutritionRules.balanced(Nutrition.load(current), rules)) {
                 long boundary = Math.addExact(Math.multiplyExact(Math.addExact(oldDay, 1), rules.dayLength()), rules.offset());
                 expiry = Math.max(expiry, Math.addExact(boundary, rules.rewardDuration()));
             }

@@ -177,6 +177,7 @@ public class MetabolismMod {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         loadedPlayerIds.clear();
+        ServerConfig.beginSession();
         // Read once at world startup so worldRestart values remain stable throughout the session.
         LOGGER.info("Growth curve parameters: A={}, K={}", ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
     }
@@ -246,7 +247,8 @@ public class MetabolismMod {
                 return;
             }
             CompoundTag newMetabolismTag = createNewMetabolismTag(initialMaxHealth);
-            playerTag.put(MODID, newMetabolismTag);
+            if (!applyManagedHealth(event.getEntity(), newMetabolismTag)) return;
+            PlayerState.commit(event.getEntity(), newMetabolismTag);
             if (event.getEntity() instanceof ServerPlayer newPlayer) {
                 com.metabolism.metabolismmod.book.FoodBookItems.giveStarterBook(newPlayer);
             }
@@ -263,12 +265,25 @@ public class MetabolismMod {
     }
 
     @SubscribeEvent
+    public void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) activeConsumptions.remove(player);
+        loadedPlayerIds.remove(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        activeConsumptions.clear();
+        loadedPlayerIds.clear();
+    }
+
+    @SubscribeEvent
     public void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.getOriginal() instanceof ServerPlayer original) activeConsumptions.remove(original);
         CompoundTag oldPlayerTag = event.getOriginal().getPersistentData();
         CompoundTag newPlayerTag = event.getEntity().getPersistentData();
         if(oldPlayerTag.contains(MODID, Tag.TAG_COMPOUND)) {
             CompoundTag oldMetabolismTag = oldPlayerTag.getCompound(MODID);
-            newPlayerTag.put(MODID, oldMetabolismTag.copy());
+            PlayerState.commit(event.getEntity(), oldMetabolismTag.copy());
         }
     }
 
@@ -340,12 +355,11 @@ public class MetabolismMod {
     }
 
     private static boolean settleConsumption(ServerPlayer player, ResourceLocation itemId, double portion, ItemStack consumed, boolean timed) {
-        if (itemId == null || !player.server.isSameThread() || player.isSpectator()
-                || (player.isCreative() && !ServerConfig.countCreativeConsumption())) {
+        if (itemId == null || !player.server.isSameThread() || !ConsumptionAdapters.modeAllows(player)) {
             return false;
         }
-        if (FoodDatabase.isIgnoredConsumable(player.server, itemId)
-                || consumed != null && com.metabolism.metabolismmod.compat.ThirstCompatibility.isPlainWater(consumed)) return false;
+        if (!ConsumptionAdapters.eligible(player, itemId, consumed != null
+                && com.metabolism.metabolismmod.compat.ThirstCompatibility.isPlainWater(consumed))) return false;
         var profile = FoodDatabase.find(player.server, itemId);
         CompoundTag playerTag = player.getPersistentData();
         if (!playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
@@ -357,10 +371,12 @@ public class MetabolismMod {
         }
         ConsumptionSettlement.Pending pending;
         try {
-            if (itemId == null) return false;
-            pending = profile.isPresent() ? ConsumptionSettlement.prepare(current, itemId, profile.get().growthXp(), portion,
-                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale(), ServerConfig.getGrowthA(), ServerConfig.getGrowthK())
-                    : new ConsumptionSettlement.Pending(current.copy(), 0, 0, calculateGrowthBonus(current), calculateGrowthBonus(current));
+            if (profile.isPresent()) pending = ConsumptionSettlement.prepare(current, itemId, profile.get().growthXp(), portion,
+                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale(), ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
+            else {
+                double oldBonus = calculateGrowthBonus(current);
+                pending = new ConsumptionSettlement.Pending(current.copy(), 0, 0, oldBonus, oldBonus);
+            }
             var nutrients = FoodDatabase.findNutrition(player.server, itemId);
             var consumedNutrition = nutrients.map(entry -> entry.value()).orElse(null);
             pending.data().put("daily_nutrition", DailyNutrition.consume(current.getCompound("daily_nutrition"),
@@ -373,12 +389,12 @@ public class MetabolismMod {
             LOGGER.warn("Consumption rejected for {} / {}: {}", player.getUUID(), itemId, exception.getMessage());
             return false;
         }
-        if (!isValidHealthData(pending.data()) || !applyManagedHealth(player, pending.data())) {
+        if (!isValidHealthData(pending.data()) || !applyManagedHealth(player, pending.data(), pending.newBonus())) {
             return false;
         }
         // One replacement commits XP and lifetime counts together. No retained references
         // to the old consumption table are written after this point.
-        playerTag.put(MODID, pending.data());
+        PlayerState.commit(player, pending.data());
         LOGGER.debug("Consumption settled: player={}, item={}, xp={}, count={}",
                 player.getUUID(), itemId, pending.awardedXp(), pending.lifetimeCount());
         if (pending.completedHearts() > 0.0) {
@@ -442,7 +458,7 @@ public class MetabolismMod {
         if (!isValidHealthData(updatedTag) || !applyManagedHealth(player, updatedTag)) {
             return false;
         }
-        playerTag.put(MODID, updatedTag);
+        PlayerState.commit(player, updatedTag);
         return true;
     }
 
@@ -516,16 +532,20 @@ public class MetabolismMod {
                     context.getSource().sendSuccess(() -> Component.literal(id + ": S=" + food.score()
                             + ", W=" + food.weight() + ", P=" + food.points() + ", base XP=" + food.growthXp()
                             + "; status=" + food.status() + "; source=" + food.source()
-                            + "; nutrition=" + food.nutritionStatus()), false);
+                            + "; nutrition=" + (FoodDatabase.findNutrition(context.getSource().getServer(), id).isPresent() ? "resolved" : "unresolved")), false);
                     food.issues().stream().limit(5).forEach(issue ->
                             context.getSource().sendSuccess(() -> Component.literal(issue), false));
                     return 1;
                 })));
+        root.then(Commands.literal("diagnostics").requires(source -> source.hasPermission(2)).executes(context -> {
+            context.getSource().sendSuccess(() -> Component.literal(com.metabolism.metabolismmod.book.FoodInfoService.diagnostics()), false);
+            return 1;
+        }));
         root.then(Commands.literal("audit").requires(source -> source.hasPermission(2)).executes(context -> {
             var issues = FoodDatabase.audit(context.getSource().getServer());
             var profiles = FoodDatabase.all(context.getSource().getServer());
-            long unknownNutrition = profiles.values().stream()
-                    .filter(profile -> profile.nutritionStatus().equals("unresolved")).count();
+            long unknownNutrition = profiles.keySet().stream()
+                    .filter(id -> FoodDatabase.findNutrition(context.getSource().getServer(), id).isEmpty()).count();
             context.getSource().sendSuccess(() -> Component.literal("Food database: "
                     + profiles.size() + " profiles, " + issues.size() + " audit messages, "
                     + unknownNutrition + " profiles without nutrition data."), false);
@@ -587,7 +607,7 @@ public class MetabolismMod {
             source.sendFailure(Component.literal("Unable to update max health attributes."));
             return 0;
         }
-        playerTag.put(MODID, updatedTag);
+        PlayerState.commit(target, updatedTag);
         source.sendSuccess(
                 () -> Component.literal("Set base max health for " + target.getName().getString()
                         + " to " + calculateBaseHealth(updatedTag)
@@ -629,13 +649,16 @@ public class MetabolismMod {
     }
 
     private static boolean applyManagedHealth(Player player, CompoundTag metabolismTag) {
+        return applyManagedHealth(player, metabolismTag, calculateGrowthBonus(metabolismTag));
+    }
+
+    private static boolean applyManagedHealth(Player player, CompoundTag metabolismTag, double growthBonus) {
         AttributeInstance maxHealth = player.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth == null) {
             LOGGER.error("{}: Max health attribute is null!", MODID);
             return false;
         }
         double baseHealth = calculateBaseHealth(metabolismTag);
-        double growthBonus = calculateGrowthBonus(metabolismTag);
         AttributeModifier healthModifier = new AttributeModifier(
                 HEALTH_MODIFIER_ID,
                 baseHealth - 20.0,

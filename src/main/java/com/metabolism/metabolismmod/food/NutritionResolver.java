@@ -2,7 +2,7 @@ package com.metabolism.metabolismmod.food;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.metabolism.metabolismmod.food.FoodProfile.Nutrition;
+import com.metabolism.metabolismmod.nutrition.Nutrition;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
@@ -33,8 +33,11 @@ public final class NutritionResolver {
     private final Map<String, List<String>> itemTags = new TreeMap<>();
     private final Set<String> foodTargets = new TreeSet<>();
     private int remainingResolutions;
+    private final Map<String, Optional<Entry>> memo = new HashMap<>();
+    private Map<String, Integer> safeDepths = Map.of();
+    private long evaluations, memoHits;
     private String selection = "first_resolvable";
-    private final FoodDatabase.Builder allocationPolicy = new FoodDatabase.Builder();
+    private final RecipeParser parser = new RecipeParser();
 
     private static final class SearchLimitExceeded extends RuntimeException {
         SearchLimitExceeded(String message) { super(message); }
@@ -57,7 +60,7 @@ public final class NutritionResolver {
         policies.addProperty("format_version", 1);
         for (String key : List.of("chance_output_policy", "preserve_fixed_outputs", "brewery_batch_portions", "bakery_normal_output_baseline", "excluded_recipes"))
             if (root.has(key)) policies.add(key, root.get(key));
-        allocationPolicy.readConfig(policies, source);
+        parser.policy.read(policies);
         if (root.has("recipe_selection")) {
             selection = root.get("recipe_selection").getAsString();
             if (!Set.of("first_resolvable", "require_equal").contains(selection))
@@ -86,12 +89,12 @@ public final class NutritionResolver {
         if (root.has("excluded_byproducts")) for (JsonElement item : root.getAsJsonArray("excluded_byproducts"))
             excludedByproducts.add(id(item.getAsString()));
         if (root.has("conversions")) {
-            FoodDatabase.Builder parser = new FoodDatabase.Builder();
+            RecipeParser conversionParser = new RecipeParser();
             for (JsonElement element : root.getAsJsonArray("conversions")) {
                 JsonObject recipe = element.getAsJsonObject();
-                parser.readRecipe(id(recipe.get("id").getAsString()), recipe, true);
+                conversionParser.readRecipe(id(recipe.get("id").getAsString()), recipe, true);
             }
-            conversions.putAll(parser.routes);
+            conversions.putAll(conversionParser.routes);
         }
     }
 
@@ -100,15 +103,9 @@ public final class NutritionResolver {
         growth.nutrition.forEach((item, value) -> manual.putIfAbsent(item, new Entry(value, "manual:growth_input", "")));
         Map<String, List<FoodDatabase.Route>> routes = new TreeMap<>();
         Map<String, FoodDatabase.Route> all = new TreeMap<>();
-        FoodDatabase.Builder parser = new FoodDatabase.Builder();
-        parser.excluded.addAll(excluded);
-        parser.excludedByproducts.addAll(excludedByproducts);
-        parser.expectedChanceOutputs = allocationPolicy.expectedChanceOutputs;
-        parser.preserveFixedOutputs = allocationPolicy.preserveFixedOutputs;
-        parser.breweryBatchPortions = allocationPolicy.breweryBatchPortions;
-        parser.bakeryNormalOutputs = allocationPolicy.bakeryNormalOutputs;
-        parser.fixedOutputItems.addAll(manual.keySet());
-        parser.excludedRecipes.putAll(allocationPolicy.excludedRecipes);
+        parser.policy.excluded.addAll(excluded);
+        parser.policy.excludedByproducts.addAll(excludedByproducts);
+        parser.policy.fixedOutputItems.addAll(manual.keySet());
         Set<String> issues = new TreeSet<>();
         growth.recipeInputs.forEach((id, json) -> {
             try {
@@ -132,6 +129,8 @@ public final class NutritionResolver {
         targets.addAll(foodTargets);
         targets.addAll(manual.keySet());
         targets.addAll(excluded); // Publish explicit nonfood zeroes so runtime exclusion never looks like missing data.
+        memo.clear();
+        safeDepths = acyclicDepths(routes, targets);
         for (String target : targets) {
             remainingResolutions = 20000;
             Entry entry;
@@ -148,10 +147,63 @@ public final class NutritionResolver {
             FoodDatabase.Route route = parser.routes.get(recipe);
             if (route != null) issues.add(route.output() + ": nutrition allocation " + recipe + ": " + note);
         });
+        com.mojang.logging.LogUtils.getLogger().debug("Nutrition solve: evaluations={}, memoHits={}", evaluations, memoHits);
         return new Result(Map.copyOf(entries), List.copyOf(issues));
     }
 
     private Entry resolve(String item, Map<String, List<FoodDatabase.Route>> routes, Set<String> path, Set<String> issues) {
+        Integer depth = safeDepths.get(item);
+        if (depth != null && path.size() + depth <= 64 && memo.containsKey(item)) {
+            spendWork(); memoHits++; return memo.get(item).orElse(null);
+        }
+        evaluations++;
+        Entry result = resolveUncached(item, routes, path, issues);
+        // Every possible route/tag/alternative is acyclic; failures are safe to memoize too.
+        // Cyclic regions and their ancestors retain path-sensitive recursion.
+        if (depth != null && path.size() + depth <= 64) memo.put(item, Optional.ofNullable(result));
+        return result;
+    }
+
+    private Map<String, Integer> acyclicDepths(Map<String, List<FoodDatabase.Route>> routes, Set<String> targets) {
+        Map<String, Set<String>> dependencies = new HashMap<>();
+        for (String item : targets) dependencies.put(item, new HashSet<>());
+        routes.forEach((item, choices) -> {
+            Set<String> deps = dependencies.computeIfAbsent(item, ignored -> new HashSet<>());
+            if (!manual.containsKey(item) && !excluded.contains(item))
+                for (var route : choices) if (!preferred.containsKey(item) || preferred.get(item).equals(route.id()))
+                    for (var input : route.inputs()) dependencies(input, deps);
+        });
+        itemTags.forEach((item, list) -> {
+            if (!manual.containsKey(item) && !excluded.contains(item) && !preferred.containsKey(item))
+                for (String tag : list) if (tagItems.containsKey(tag))
+                    dependencies.computeIfAbsent(item, ignored -> new HashSet<>()).add(tagItems.get(tag));
+        });
+        Set<String> leaves = new HashSet<>();
+        dependencies.values().forEach(leaves::addAll);
+        leaves.forEach(item -> dependencies.computeIfAbsent(item, ignored -> new HashSet<>()));
+        dependencies.forEach((item, deps) -> { if (manual.containsKey(item) || excluded.contains(item)) deps.clear(); });
+        Map<String, Integer> result = new HashMap<>();
+        boolean changed;
+        do {
+            changed = false;
+            for (var entry : dependencies.entrySet()) {
+                if (!result.containsKey(entry.getKey()) && result.keySet().containsAll(entry.getValue())) {
+                    int depth = 1;
+                    for (String dependency : entry.getValue()) depth = Math.max(depth, 1 + result.get(dependency));
+                    result.put(entry.getKey(), depth); changed = true;
+                }
+            }
+        } while (changed);
+        return Map.copyOf(result);
+    }
+
+    private void dependencies(FoodDatabase.Input input, Set<String> result) {
+        if (!input.item().isEmpty()) result.add(input.item());
+        if (tagItems.containsKey(input.tag())) result.add(tagItems.get(input.tag()));
+        input.alternatives().forEach(alternative -> dependencies(alternative, result));
+    }
+
+    private Entry resolveUncached(String item, Map<String, List<FoodDatabase.Route>> routes, Set<String> path, Set<String> issues) {
         // Abort the whole target, including any earlier candidate. Otherwise require_equal
         // could publish a value without checking a later conflicting recipe.
         spendWork();

@@ -1,8 +1,7 @@
 package com.metabolism.metabolismmod.book.client;
 
 import com.metabolism.metabolismmod.MetabolismMod;
-import com.metabolism.metabolismmod.book.FoodBookNetwork;
-import com.metabolism.metabolismmod.book.FoodTooltipNetwork;
+import com.metabolism.metabolismmod.book.FoodInfoNetwork;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,7 +14,8 @@ public final class FoodBookClient {
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
-        FoodBookNetwork.CLIENT_RECEIVER = FoodBookScreen::receive;
-        FoodTooltipNetwork.CLIENT_RECEIVER = FoodAdvancedTooltip::receive;
+        FoodInfoNetwork.PAGE_RECEIVER = FoodBookScreen::receive;
+        FoodInfoNetwork.STACK_RECEIVER = FoodAdvancedTooltip::receive;
+        FoodInfoNetwork.CLIENT_INVALIDATED = () -> { FoodAdvancedTooltip.invalidate(); FoodBookScreen.invalidate(); };
     }
 }

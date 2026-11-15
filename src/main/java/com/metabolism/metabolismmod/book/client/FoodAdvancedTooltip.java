@@ -1,8 +1,8 @@
 package com.metabolism.metabolismmod.book.client;
 
 import com.metabolism.metabolismmod.MetabolismMod;
-import com.metabolism.metabolismmod.book.FoodTooltipData;
-import com.metabolism.metabolismmod.book.FoodTooltipNetwork;
+import com.metabolism.metabolismmod.ConsumptionAdapters;
+import com.metabolism.metabolismmod.book.FoodInfoNetwork;
 import com.metabolism.metabolismmod.compat.ThirstCompatibility;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
@@ -49,6 +49,12 @@ public final class FoodAdvancedTooltip {
         if (!candidate(stack, event.getEntity())) return;
 
         long now = System.nanoTime();
+        PENDING.entrySet().removeIf(entry -> {
+            Cached pending = CACHE.get(entry.getValue());
+            if (pending == null) return true;
+            if (now - pending.requestedAt < RETRY_NANOS) return false;
+            pending.requestId = 0; return true;
+        });
         StackKey key = new StackKey(stack);
         Cached cached = CACHE.computeIfAbsent(key, ignored -> new Cached());
         boolean expired = cached.data == null || now - cached.receivedAt >= REFRESH_NANOS;
@@ -61,18 +67,18 @@ public final class FoodAdvancedTooltip {
             lastRequest = now;
             PENDING.put(requestId, key);
             // The network helper bounds the encoded components before sending.
-            if (!FoodTooltipNetwork.request(requestId, key.stack, minecraft.level.registryAccess())) {
+            if (!FoodInfoNetwork.request(requestId, key.stack, minecraft.level.registryAccess())) {
                 PENDING.remove(requestId);
                 cached.requestId = 0;
                 cached.unavailable = true;
             }
         }
-        if (cached.unavailable) FoodTooltipText.unavailable(event.getToolTip());
-        else if (cached.data == null) FoodTooltipText.loading(event.getToolTip());
-        else FoodTooltipText.append(event.getToolTip(), cached.data);
+        if (cached.unavailable) FoodInfoText.unavailable(event.getToolTip());
+        else if (cached.data == null) FoodInfoText.loading(event.getToolTip());
+        else FoodInfoText.append(event.getToolTip(), cached.data);
     }
 
-    public static void receive(FoodTooltipNetwork.Snapshot response) {
+    public static void receive(FoodInfoNetwork.Snapshot response) {
         Minecraft minecraft = Minecraft.getInstance();
         if (connection == null || connection != minecraft.getConnection()) return;
         StackKey key = PENDING.remove(response.requestId());
@@ -90,9 +96,12 @@ public final class FoodAdvancedTooltip {
     @SubscribeEvent
     public static void clonePlayer(ClientPlayerNetworkEvent.Clone event) { reset(null); }
 
+    public static void invalidate() { CACHE.clear(); PENDING.clear(); lastRequest = 0; }
+
     private static void reset(Object currentConnection) {
         CACHE.clear();
         PENDING.clear();
+        FoodInfoNetwork.resetClient();
         connection = currentConnection;
         lastRequest = 0;
         // Do not recycle request IDs when switching worlds: late replies cannot match new entries.
@@ -107,7 +116,7 @@ public final class FoodAdvancedTooltip {
         if (stack.isEmpty()) return false;
         try {
             if (ThirstCompatibility.isWaterskin(stack)) return ThirstCompatibility.servings(stack) > 0;
-            return FoodTooltipData.isCandidate(stack) || stack.getFoodProperties(player) != null;
+            return ConsumptionAdapters.isCandidate(stack) || stack.getFoodProperties(player) != null;
         } catch (RuntimeException contextDependent) {
             // A third-party item needing extra context must not crash another item's tooltip.
             return false;

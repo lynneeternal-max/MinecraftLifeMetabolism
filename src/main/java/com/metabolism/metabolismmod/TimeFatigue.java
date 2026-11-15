@@ -47,19 +47,25 @@ public final class TimeFatigue {
         if (original <= 0 || repetitions < 0 || multipliers.isEmpty())
             throw new IllegalArgumentException("Invalid duration, repetition count or multiplier table");
         // The last configured multiplier also covers larger configured capacities.
-        double multiplier = multipliers.get((int) Math.min(repetitions, multipliers.size() - 1L)).doubleValue();
+        double multiplier = multiplier(repetitions, multipliers);
         double result = Math.ceil(original * multiplier);
         if (!Double.isFinite(multiplier) || multiplier < 1 || !Double.isFinite(result) || result > Integer.MAX_VALUE)
             throw new IllegalArgumentException("Time fatigue duration cannot be represented");
         return (int) result;
     }
 
+    public static double multiplier(long repetitions, List<? extends Number> multipliers) {
+        if (repetitions < 0 || multipliers.isEmpty()) throw new IllegalArgumentException("Invalid fatigue inputs");
+        double result = multipliers.get((int)Math.min(repetitions, multipliers.size() - 1L)).doubleValue();
+        if (!Double.isFinite(result) || result < 1) throw new IllegalArgumentException("Invalid fatigue multiplier");
+        return result;
+    }
+
     public static int duration(ServerPlayer player, ItemStack consumed, int original) {
         if (original <= 0 || exempt(consumed) || player.isSpectator()
                 || (player.isCreative() && !ServerConfig.countCreativeConsumption())) return original;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(consumed.getItem());
-        long repetitions = history(player.getPersistentData().getCompound(MetabolismMod.MODID)).stream()
-                .filter(id.toString()::equals).count();
+        long repetitions = PlayerState.get(player).repetitions(id.toString());
         return duration(original, repetitions, ServerConfig.timeMultipliers());
     }
 

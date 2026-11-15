@@ -380,7 +380,6 @@ final class ModRecipeShapes {
         });
     }
 
-    static JsonObject normalize(JsonObject source) { return normalize(source, 0, false); }
 
     static JsonObject normalize(JsonObject source, double breweryBatchPortions, boolean bakeryNormalOutputs) {
         String type = ResourceLocation.parse(source.get("type").getAsString()).toString();

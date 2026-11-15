@@ -5,7 +5,6 @@ import com.metabolism.metabolismmod.MetabolismMod;
 import com.metabolism.metabolismmod.compat.ThirstCompatibility;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -28,35 +27,51 @@ public final class FoodBookCatalog {
             ResourceLocation.fromNamespaceAndPath(MetabolismMod.MODID, "food_book/include"));
     private static final TagKey<net.minecraft.world.item.Item> EXCLUDE = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(MetabolismMod.MODID, "food_book/exclude"));
-    private record Cached(String buildId, int tick, List<ResourceLocation> ids) {}
+    public record View(List<ResourceLocation> ids, int discovered) { public View { ids = List.copyOf(ids); } }
+    private record Cached(String buildId, long tags, String context, int tick, java.util.Set<ResourceLocation> base, java.util.Set<String> members, View view) {}
+    private static long tagVersion, sorts;
+    public static long tagVersion() { return tagVersion; }
+    public static long sorts() { return sorts; }
+    public static void clear(ServerPlayer p) { CACHE.remove(p); }
+    public static void clearAll() { CACHE.clear(); }
     private static final Map<ServerPlayer, Cached> CACHE = new WeakHashMap<>();
 
     @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
-        if (event.getPlayer() == null) CACHE.clear();
+        if (event.getPlayer() == null) { tagVersion++; CACHE.clear(); com.metabolism.metabolismmod.book.FoodInfoNetwork.invalidateAll(event.getPlayerList().getServer()); }
     }
 
     public static boolean ready(ServerPlayer player) { return FoodDatabaseSavedData.get(player.server).ready(); }
 
-    public static List<ResourceLocation> discover(ServerPlayer player, CompoundTag counts) {
+    public static View discover(ServerPlayer player, java.util.Set<String> members) {
         String buildId = FoodDatabaseSavedData.get(player.server).buildId();
         Cached cached = CACHE.get(player);
-        if (cached == null || !cached.buildId().equals(buildId) || player.tickCount - cached.tick() >= 1200) {
-            cached = new Cached(buildId, player.tickCount, scan(player));
-            CACHE.put(player, cached);
-        }
-        TreeSet<ResourceLocation> result = new TreeSet<>(cached.ids());
+        String context = player.isCreative() + ":" + player.isSpectator() + ":" + player.level().dimension().location();
+        if (cached == null || !cached.buildId().equals(buildId) || cached.tags() != tagVersion
+                || !cached.context().equals(context) || player.tickCount - cached.tick() >= 40) {
+            java.util.Set<ResourceLocation> scanned = scan(player);
+            if (cached != null && scanned.equals(cached.base()) && cached.members().equals(members)
+                    && cached.buildId().equals(buildId) && cached.tags() == tagVersion && cached.context().equals(context)) {
+                CACHE.put(player, new Cached(buildId, tagVersion, context, player.tickCount, scanned, cached.members(), cached.view()));
+                return cached.view();
+            }
+            cached = new Cached(buildId, tagVersion, context, player.tickCount, scanned, java.util.Set.of(), new View(List.of(), 0));
+        } else if (cached.members().equals(members)) return cached.view();
+        TreeSet<ResourceLocation> result = new TreeSet<>(cached.base());
         // Actual consumption is stronger evidence than a default-stack heuristic.
-        for (String key : counts.getAllKeys()) {
+        for (String key : members) {
             ResourceLocation id = ResourceLocation.tryParse(key);
             if (id != null && BuiltInRegistries.ITEM.containsKey(id)
                     && !BuiltInRegistries.ITEM.get(id).getDefaultInstance().is(EXCLUDE)) result.add(id);
         }
-        return List.copyOf(result);
+        List<ResourceLocation> ids = List.copyOf(result);
+        CACHE.put(player, new Cached(buildId, tagVersion, context, cached.tick(), cached.base(), java.util.Set.copyOf(members), new View(ids, (int)ids.stream().filter(id -> members.contains(id.toString())).count())));
+        sorts++;
+        return CACHE.get(player).view();
     }
 
-    private static List<ResourceLocation> scan(ServerPlayer player) {
-        TreeSet<ResourceLocation> result = new TreeSet<>();
+    private static java.util.Set<ResourceLocation> scan(ServerPlayer player) {
+        java.util.Set<ResourceLocation> result = new java.util.HashSet<>();
         for (var item : BuiltInRegistries.ITEM) {
             var stack = item.getDefaultInstance();
             if (stack.isEmpty() || stack.is(EXCLUDE)) continue;
@@ -71,6 +86,6 @@ public final class FoodBookCatalog {
             }
             if (food) result.add(BuiltInRegistries.ITEM.getKey(item));
         }
-        return List.copyOf(result);
+        return java.util.Set.copyOf(result);
     }
 }

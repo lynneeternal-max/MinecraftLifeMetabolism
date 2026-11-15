@@ -31,6 +31,16 @@ public final class GrowthCurve {
         return 2.0 * Math.floor(calculateBonus(totalGrowthXp, amplitude, scale) / 2.0);
     }
 
+    /** Inverse whole-heart threshold; infinity denotes an unreachable finite-XP milestone. */
+    public static double threshold(double hearts, double amplitude, double scale) {
+        calculateBonus(0, amplitude, scale);
+        if (!Double.isFinite(hearts) || hearts < 0) throw new IllegalArgumentException("Invalid heart count");
+        double exponent = 2 * (hearts / amplitude);
+        double direct = scale * Math.expm1(exponent);
+        return Double.isFinite(direct) ? direct
+                : Math.exp(Math.log(scale) + exponent + Math.log1p(-Math.exp(-exponent)));
+    }
+
     /** Continuous curve value, before applying the whole-heart threshold. */
     public static double calculateBonus(double totalGrowthXp, double amplitude, double scale) {
         if (!Double.isFinite(totalGrowthXp) || totalGrowthXp < 0.0

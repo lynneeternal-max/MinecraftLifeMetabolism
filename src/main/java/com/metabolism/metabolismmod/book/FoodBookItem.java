@@ -13,7 +13,7 @@ public final class FoodBookItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer serverPlayer) FoodBookNetwork.open(serverPlayer);
+        if (player instanceof ServerPlayer serverPlayer) FoodInfoNetwork.open(serverPlayer);
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 }

@@ -39,18 +39,37 @@ public final class ConsumptionSettlement {
             throw new IllegalArgumentException("Lifetime count is negative or exhausted: " + key);
         }
         double previousXp = current.getDouble("total_growth_xp");
-        double oldBonus = GrowthCurve.calculateAppliedBonus(previousXp, amplitude, scale);
-        double awardedXp = baseXp * portion
-                * GrowthCurve.calculateMultiplier(previousCount, floorRatio, decayScale);
-        double nextXp = previousXp + awardedXp;
-        if (!Double.isFinite(awardedXp) || awardedXp <= 0.0
-                || !Double.isFinite(nextXp) || nextXp <= previousXp) {
-            throw new IllegalArgumentException("Growth XP award cannot be represented without overflow or loss");
-        }
-        double newBonus = GrowthCurve.calculateAppliedBonus(nextXp, amplitude, scale);
+        Award award = preview(previousXp, previousCount, baseXp, portion, floorRatio, decayScale, amplitude, scale);
         CompoundTag candidate = current.copy();
-        candidate.putDouble("total_growth_xp", nextXp);
+        candidate.putDouble("total_growth_xp", award.nextXp());
         candidate.getCompound("lifetime_consumption_counts").putLong(key, previousCount + 1L);
-        return new Pending(candidate, awardedXp, previousCount + 1L, oldBonus, newBonus);
+        return new Pending(candidate, award.xp(), previousCount + 1L, award.oldBonus(), award.newBonus());
+    }
+    /** Persisted health prerequisites shared with read-only eligibility checks. */
+    public static double healthBase(CompoundTag data) {
+        if (!data.contains("health_data_version", Tag.TAG_INT) || data.getInt("health_data_version") != 1
+                || !data.contains("health_initialized", Tag.TAG_BYTE) || !data.getBoolean("health_initialized")
+                || !data.contains("initial_max_health", Tag.TAG_DOUBLE) || !data.contains("admin_health_adjustment", Tag.TAG_DOUBLE))
+            throw new IllegalArgumentException("Invalid health state");
+        double initial = data.getDouble("initial_max_health"), adjustment = data.getDouble("admin_health_adjustment"), base = initial + adjustment;
+        if (!Double.isFinite(initial) || initial < 1 || initial > 1024 || !Double.isFinite(adjustment)
+                || !Double.isFinite(base) || base < 1 || base > 1024) throw new IllegalArgumentException("Invalid base health");
+        return base;
+    }
+
+    public record Award(double xp, double nextXp, double oldBonus, double newBonus) {}
+
+    /** Numeric checks shared by display and candidate settlement, without NBT allocation. */
+    public static Award preview(double previousXp, long previousCount, double baseXp, double portion,
+                                double floorRatio, double decayScale, double amplitude, double scale) {
+        if (previousCount < 0 || previousCount == Long.MAX_VALUE || !Double.isFinite(baseXp) || baseXp <= 0
+                || !Double.isFinite(portion) || portion <= 0 || portion > 1)
+            throw new IllegalArgumentException("Invalid or exhausted consumption");
+        double oldBonus = GrowthCurve.calculateAppliedBonus(previousXp, amplitude, scale);
+        double xp = baseXp * portion * GrowthCurve.calculateMultiplier(previousCount, floorRatio, decayScale);
+        double nextXp = previousXp + xp;
+        if (!Double.isFinite(xp) || xp <= 0 || !Double.isFinite(nextXp) || nextXp <= previousXp)
+            throw new IllegalArgumentException("Growth XP award cannot be represented without overflow or loss");
+        return new Award(xp, nextXp, oldBonus, GrowthCurve.calculateAppliedBonus(nextXp, amplitude, scale));
     }
 }

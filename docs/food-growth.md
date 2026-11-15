@@ -228,7 +228,7 @@ Vinery 原生压汁没有普通配方条目，已从 `GrapevinePotBlock.GRAPES_P
 
 不依赖 Nutritional Balance，不复用其代码或玩家营养存档。四维营养继续使用碳水克数、蛋白质克数、脂肪克数和维生素积分；`other_kcal` 独立保存。
 
-输入位于 `data/mlmetabolism/nutrition/*.json`，与成长输入分别合并、分别计算，在一次数据库重建中共同发布。完整物品营养及来源保存在同一个世界 SavedData 的 `nutrition_profiles` 表；成长档案也携带相同营养值供查询。营养有档案但成长尚未解析时，可以记录营养，不编造经验或终身成长次数。
+输入位于 `data/mlmetabolism/nutrition/*.json`，与成长输入分别合并、分别计算，在一次数据库重建中共同发布。完整物品营养及来源保存在同一个世界 SavedData 的 `nutrition_profiles` 表；成长档案仅保存成长数据；查询层组合独立营养表，不重复存储营养。营养有档案但成长尚未解析时，可以记录营养，不编造经验或终身成长次数。
 
 ```json
 {
