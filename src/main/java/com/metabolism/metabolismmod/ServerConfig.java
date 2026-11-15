@@ -15,6 +15,14 @@ public class ServerConfig {
             .comment("Growth XP scale K. After a world restart, existing XP is recalculated with this value.")
             .worldRestart()
             .defineInRange("health.growth_k", 300.0, Double.MIN_VALUE, Double.MAX_VALUE);
+    private static final ModConfigSpec.DoubleValue GROWTH_FLOOR_RATIO = BUILDER
+            .comment("Lifetime growth multiplier floor rho; must be strictly between zero and one.",
+                    "Initial test default, not final balance. Changes affect future consumption only.")
+            .defineInRange("growth_decay.floor_ratio", 0.10, Double.MIN_VALUE, Math.nextDown(1.0));
+    private static final ModConfigSpec.DoubleValue GROWTH_DECAY_SCALE = BUILDER
+            .comment("Lifetime growth decay scale tau; must be finite and positive. Larger values slow decay.",
+                    "Initial test default, not final balance. Changes do not reset XP or consumption counts.")
+            .defineInRange("growth_decay.decay_scale", 2.0, Double.MIN_VALUE, Double.MAX_VALUE);
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     public static double getInitialMaxHealth() {
@@ -27,6 +35,14 @@ public class ServerConfig {
 
     public static double getGrowthK() {
         return GROWTH_K.get();
+    }
+
+    public static double getGrowthFloorRatio() {
+        return GROWTH_FLOOR_RATIO.get();
+    }
+
+    public static double getGrowthDecayScale() {
+        return GROWTH_DECAY_SCALE.get();
     }
 
 }

@@ -5,6 +5,27 @@ public final class GrowthCurve {
     private GrowthCurve() {
     }
 
+    /**
+     * Calculates the candidate lifetime consumption multiplier without changing player data.
+     *
+     * @param previousCount successful consumptions of this item before the current one
+     * @param floorRatio positive minimum multiplier, strictly less than one
+     * @param decayScale positive decay scale; larger values make decay slower
+     * @return the multiplier to apply to this consumption's base growth XP
+     * @throws IllegalArgumentException if any argument is outside its valid range
+     */
+    public static double calculateMultiplier(long previousCount, double floorRatio, double decayScale) {
+        if (previousCount < 0L
+                || !Double.isFinite(floorRatio) || floorRatio <= 0.0 || floorRatio >= 1.0
+                || !Double.isFinite(decayScale) || decayScale <= 0.0) {
+            throw new IllegalArgumentException("Consumption count must be non-negative; floor ratio must be finite and between zero and one; decay scale must be finite and positive");
+        }
+
+        double denominator = 1.0 + previousCount / decayScale;
+        // Divide twice to avoid overflowing the squared denominator and losing a representable reward.
+        return floorRatio + (1.0 - floorRatio) / denominator / denominator;
+    }
+
     public static double calculateBonus(double totalGrowthXp, double amplitude, double scale) {
         if (!Double.isFinite(totalGrowthXp) || totalGrowthXp < 0.0
                 || !Double.isFinite(amplitude) || amplitude <= 0.0

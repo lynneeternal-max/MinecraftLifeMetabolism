@@ -304,9 +304,19 @@ public class MetabolismMod {
             return;
         }
 
+        double growthMultiplier;
+        try {
+            growthMultiplier = GrowthCurve.calculateMultiplier(previousCount,
+                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale());
+        } catch (IllegalArgumentException exception) {
+            LOGGER.warn("Skipping consumption processing for player {}: invalid growth decay parameters.",
+                    player.getUUID(), exception);
+            return;
+        }
+
         // Only prepare and validate the candidate; unified consumption settlement will persist it.
-        LOGGER.info("Player {} has consumed {}. Validated next lifetime count: {} (not saved yet).",
-                player.getUUID(), itemId, nextCount);
+        LOGGER.info("Player {} has consumed {}. Validated next lifetime count: {}; growth multiplier: {} (not saved yet).",
+                player.getUUID(), itemId, nextCount, growthMultiplier);
     }
 
     private void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
