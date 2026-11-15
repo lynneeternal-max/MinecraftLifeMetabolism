@@ -1,6 +1,7 @@
 package com.metabolism.metabolismmod;
 
 import com.metabolism.metabolismmod.food.FoodDatabase;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -50,7 +51,6 @@ import java.util.HashSet;
 import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import net.minecraft.core.component.DataComponents;
 import net.neoforged.bus.api.EventPriority;
@@ -330,9 +330,8 @@ public class MetabolismMod {
                 player.getUUID(), itemId, pending.awardedXp(), pending.lifetimeCount());
         if (pending.completedHearts() > 0.0) {
             if (ServerConfig.growthNotifications()) {
-                player.displayClientMessage(Component.translatable("message.mlmetabolism.growth_heart",
-                        String.format(Locale.ROOT, "%.0f", pending.completedHearts()),
-                        String.format(Locale.ROOT, "%.2f", pending.newBonus())), true);
+                player.displayClientMessage(Component.translatable("message.mlmetabolism.growth_heart")
+                        .withStyle(ChatFormatting.DARK_GREEN), true);
             }
             if (ServerConfig.growthSound()) {
                 player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.1F);
@@ -544,7 +543,7 @@ public class MetabolismMod {
     }
 
     private static double calculateGrowthBonus(CompoundTag metabolismTag) {
-        return GrowthCurve.calculateBonus(metabolismTag.getDouble("total_growth_xp"),
+        return GrowthCurve.calculateAppliedBonus(metabolismTag.getDouble("total_growth_xp"),
                 ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
     }
 
@@ -570,8 +569,14 @@ public class MetabolismMod {
                 growthBonus,
                 AttributeModifier.Operation.ADD_VALUE
         );
-        maxHealth.addOrUpdateTransientModifier(healthModifier);
-        maxHealth.addOrUpdateTransientModifier(growthModifier);
+        // Sub-heart XP gains must not rewrite unchanged attributes. Missing modifiers
+        // still get restored after login/respawn using the same whole-heart calculation.
+        if (!healthModifier.equals(maxHealth.getModifier(HEALTH_MODIFIER_ID))) {
+            maxHealth.addOrUpdateTransientModifier(healthModifier);
+        }
+        if (!growthModifier.equals(maxHealth.getModifier(GROWTH_MODIFIER_ID))) {
+            maxHealth.addOrUpdateTransientModifier(growthModifier);
+        }
 
         boolean isCurrentHealthHigher = (player.getHealth() > player.getMaxHealth());
         if(isCurrentHealthHigher) {

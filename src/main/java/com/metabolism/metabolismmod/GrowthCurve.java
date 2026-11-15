@@ -26,6 +26,12 @@ public final class GrowthCurve {
         return floorRatio + (1.0 - floorRatio) / denominator / denominator;
     }
 
+    /** Only completed hearts contribute to MAX_HEALTH; fractional progress remains in saved XP. */
+    public static double calculateAppliedBonus(double totalGrowthXp, double amplitude, double scale) {
+        return 2.0 * Math.floor(calculateBonus(totalGrowthXp, amplitude, scale) / 2.0);
+    }
+
+    /** Continuous curve value, before applying the whole-heart threshold. */
     public static double calculateBonus(double totalGrowthXp, double amplitude, double scale) {
         if (!Double.isFinite(totalGrowthXp) || totalGrowthXp < 0.0
                 || !Double.isFinite(amplitude) || amplitude <= 0.0

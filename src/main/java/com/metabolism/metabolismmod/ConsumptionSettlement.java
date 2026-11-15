@@ -8,10 +8,11 @@ import net.minecraft.resources.ResourceLocation;
 public final class ConsumptionSettlement {
     private ConsumptionSettlement() {}
 
+    /** Bonus values are the applied whole-heart HP, shared by attributes and notifications. */
     public record Pending(CompoundTag data, double awardedXp, long lifetimeCount,
                           double oldBonus, double newBonus) {
         public double completedHearts() {
-            return Math.floor(newBonus / 2.0) - Math.floor(oldBonus / 2.0);
+            return (newBonus - oldBonus) / 2.0;
         }
     }
 
@@ -38,7 +39,7 @@ public final class ConsumptionSettlement {
             throw new IllegalArgumentException("Lifetime count is negative or exhausted: " + key);
         }
         double previousXp = current.getDouble("total_growth_xp");
-        double oldBonus = GrowthCurve.calculateBonus(previousXp, amplitude, scale);
+        double oldBonus = GrowthCurve.calculateAppliedBonus(previousXp, amplitude, scale);
         double awardedXp = baseXp * portion
                 * GrowthCurve.calculateMultiplier(previousCount, floorRatio, decayScale);
         double nextXp = previousXp + awardedXp;
@@ -46,7 +47,7 @@ public final class ConsumptionSettlement {
                 || !Double.isFinite(nextXp) || nextXp <= previousXp) {
             throw new IllegalArgumentException("Growth XP award cannot be represented without overflow or loss");
         }
-        double newBonus = GrowthCurve.calculateBonus(nextXp, amplitude, scale);
+        double newBonus = GrowthCurve.calculateAppliedBonus(nextXp, amplitude, scale);
         CompoundTag candidate = current.copy();
         candidate.putDouble("total_growth_xp", nextXp);
         candidate.getCompound("lifetime_consumption_counts").putLong(key, previousCount + 1L);
