@@ -43,6 +43,12 @@ import java.util.Set;
 import java.util.HashSet;
 import java.util.UUID;
 
+import net.minecraft.core.component.DataComponents;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraft.world.item.ItemStack;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -97,6 +103,7 @@ public class MetabolismMod {
     public MetabolismMod(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(EventPriority.LOWEST, this::onModifyDefaultComponents);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
@@ -228,6 +235,37 @@ public class MetabolismMod {
         }
     }
 
+    @SubscribeEvent
+    public void onItemUseFinished(LivingEntityUseItemEvent.Finish event) {
+        if (!(event.getEntity() instanceof ServerPlayer)) {
+            return;
+        }
+        ItemStack item = event.getItem();
+        FoodProperties foodProperties = item.get(DataComponents.FOOD);
+        if (foodProperties == null) { return; }
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item.getItem());
+
+        LOGGER.info("Player {} has consumed {}. ",  event.getEntity().getUUID(), itemId);
+    }
+
+    private void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
+        for (Item item : BuiltInRegistries.ITEM) {
+            FoodProperties food = item.components().get(DataComponents.FOOD);
+            if (food == null || food.canAlwaysEat()) {
+                continue;
+            }
+
+            FoodProperties updatedFood = new FoodProperties(
+                    food.nutrition(),
+                    food.saturation(),
+                    true,
+                    food.eatSeconds(),
+                    food.usingConvertsTo(),
+                    food.effects());
+            event.modify(item, builder -> builder.set(DataComponents.FOOD, updatedFood));
+        }
+    }
+
     /** Adds a final XP award on the server thread; consumption rules belong to the caller. */
     public static boolean addGrowthXp(ServerPlayer player, double amount) {
         if (!player.server.isSameThread() || !Double.isFinite(amount) || amount <= 0.0) {
@@ -290,17 +328,17 @@ public class MetabolismMod {
 
     private int addGrowthXpCommand(CommandSourceStack source, ServerPlayer target, double amount) {
         if (!addGrowthXp(target, amount)) {
-            source.sendFailure(Component.literal("无法增加成长经验：请检查玩家数据、正数经验值及数值范围。"));
+            source.sendFailure(Component.literal("Unable to add growth XP. Check player data, a finite positive amount, and numeric limits."));
             return 0;
         }
         CompoundTag metabolismTag = target.getPersistentData().getCompound(MODID);
-        source.sendSuccess(() -> Component.literal("已为 " + target.getName().getString()
-                + " 增加成长经验 " + amount
-                + "，累计 " + metabolismTag.getDouble("total_growth_xp")
-                + "；基础上限 " + calculateBaseHealth(metabolismTag)
-                + " HP，成长加成 " + calculateGrowthBonus(metabolismTag)
-                + " HP，模组总上限 " + calculateManagedHealth(metabolismTag)
-                + " HP，实际总上限 " + target.getMaxHealth() + " HP。"), false);
+        source.sendSuccess(() -> Component.literal("Player " + target.getName().getString()
+                + ": added growth XP = " + amount
+                + "; total XP = " + metabolismTag.getDouble("total_growth_xp")
+                + "; base max health = " + calculateBaseHealth(metabolismTag)
+                + " HP; growth bonus = " + calculateGrowthBonus(metabolismTag)
+                + " HP; managed max health = " + calculateManagedHealth(metabolismTag)
+                + " HP; actual max health = " + target.getMaxHealth() + " HP."), false);
         return 1;
     }
 
@@ -326,16 +364,16 @@ public class MetabolismMod {
         }
         double managedValue = calculateManagedHealth(updatedTag);
         if (!applyManagedHealth(target, updatedTag)) {
-            source.sendFailure(Component.literal("无法更新生命值属性。"));
+            source.sendFailure(Component.literal("Unable to update max health attributes."));
             return 0;
         }
         playerTag.put(MODID, updatedTag);
         source.sendSuccess(
-                () -> Component.literal("已设置 " + target.getName().getString()
-                        + " 的基础生命上限为 " + calculateBaseHealth(updatedTag)
-                        + " HP；成长加成 " + calculateGrowthBonus(updatedTag)
-                        + " HP，模组总上限 " + managedValue
-                        + " HP，实际总上限 " + target.getMaxHealth() + " HP。"),
+                () -> Component.literal("Set base max health for " + target.getName().getString()
+                        + " to " + calculateBaseHealth(updatedTag)
+                        + " HP; growth bonus = " + calculateGrowthBonus(updatedTag)
+                        + " HP; managed max health = " + managedValue
+                        + " HP; actual max health = " + target.getMaxHealth() + " HP."),
                 false
         );
         return 1;
