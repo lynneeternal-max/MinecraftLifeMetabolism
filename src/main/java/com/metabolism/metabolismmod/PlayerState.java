@@ -32,7 +32,6 @@ public final class PlayerState {
     private String context = "";
     private long growthVersion, discoveryVersion, historyVersion, nutritionVersion, rewardVersion, previewVersion, revision;
     private final String session = UUID.randomUUID().toString();
-    private static long countParses, historyParses, cacheHits, invalidations;
     private PlayerState() {}
 
     public record Versions(long growth, long discovery, long history, long nutrition, long reward, long preview, long revision) {}
@@ -73,7 +72,7 @@ public final class PlayerState {
             // External writers have no notification contract. Recheck values at a bounded interval.
             if (player.tickCount - state.checkedAt >= 40 || !state.context.equals(context(player))) {
                 if (state.refresh(player)) FoodInfoNetwork.invalidate(player);
-            } else cacheHits++;
+            }
         }
         return state;
     }
@@ -121,7 +120,6 @@ public final class PlayerState {
                 if (!next.contains("lifetime_consumption_counts", Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Missing counts");
                 growthCounts = table(next.getCompound("lifetime_consumption_counts")); countsValid = true;
             } catch (RuntimeException invalid) { growthCounts = Map.of(); }
-            countParses++;
         }
         if (growthChanged) {
             growthValid = false;
@@ -165,7 +163,7 @@ public final class PlayerState {
                 history = updated; frequencies = Map.copyOf(updatedFrequencies); historyValid = true;
             } catch (RuntimeException invalid) { history = List.of(); frequencies = Map.of(); }
             historyCapacity = capacity;
-            historyParses++; historyVersion++;
+            historyVersion++;
         }
         if (dailyChanged) {
             dailyView = null;
@@ -176,7 +174,7 @@ public final class PlayerState {
         if (rewardChanged) rewardVersion++;
         if (initial || growthChanged || bookChanged || fatigueChanged || meaningfulDaily || !context.equals(newContext)) previewVersion++;
         saved = next.copy(); checkedAt = tick; context = newContext;
-        if (changed) { revision++; invalidations++; }
+        if (changed) { revision++; }
         return changed;
     }
 
@@ -200,7 +198,6 @@ public final class PlayerState {
                 + ":" + ServerConfig.balancedDietEnabled() + ":" + ServerConfig.nutritionRules()
                 + ":" + ServerConfig.hasteAmplifier() + ":" + ServerConfig.speedAmplifier() + ":" + ServerConfig.resistanceAmplifier();
     }
-    public static String diagnostics() { return "countParses=" + countParses + ", historyParses=" + historyParses + ", stateHits=" + cacheHits + ", invalidations=" + invalidations; }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e) { clear(e.getEntity()); }
     @SubscribeEvent public static void clonePlayer(PlayerEvent.Clone e) { clear(e.getOriginal()); clear(e.getEntity()); }
     private static void clear(Player player) {

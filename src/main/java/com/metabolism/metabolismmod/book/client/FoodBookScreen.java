@@ -6,12 +6,16 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
@@ -28,6 +32,12 @@ public final class FoodBookScreen extends Screen {
     private static final int MUTED = 0xFF806B50;
     private static final int GREEN = 0xFF356346;
     private static final int RED = 0xFFA43D36;
+    private static final long SOUND_COOLDOWN_NANOS = 250_000_000L;
+    private static final ResourceLocation BOOK_OPEN_SOUND = ResourceLocation.fromNamespaceAndPath("patchouli", "book_open");
+    private static final ResourceLocation BOOK_FLIP_SOUND = ResourceLocation.fromNamespaceAndPath("patchouli", "book_flip");
+    // Shared across screen instances so closing and reopening cannot bypass the cooldown.
+    private static SoundInstance activeBookSound;
+    private static long lastBookSoundAt;
     private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(
             MetabolismMod.MODID, "textures/gui/food_book.png");
     private CompoundTag data;
@@ -50,11 +60,28 @@ public final class FoodBookScreen extends Screen {
         if (minecraft.screen instanceof FoodBookScreen screen) {
             if (!data.getBoolean("open") && screen.pendingPage >= 0
                     && data.getInt("page") != Math.min(screen.pendingPage, Math.max(0, data.getInt("pages") - 1))) return;
+            boolean turnedPage = !data.getBoolean("open") && data.getBoolean("valid")
+                    && screen.page() != Math.max(0, data.getInt("page"));
             screen.data = data.copy();
             screen.pendingPage = -1;
+            if (turnedPage) playBookSound(BOOK_FLIP_SOUND, SoundEvents.BOOK_PAGE_TURN);
         } else if (data.getBoolean("open")) {
             minecraft.setScreen(new FoodBookScreen(data));
+            playBookSound(BOOK_OPEN_SOUND, SoundEvents.BOOK_PUT);
         }
+    }
+
+    private static void playBookSound(ResourceLocation preferred, SoundEvent fallback) {
+        var sounds = Minecraft.getInstance().getSoundManager();
+        long now = System.nanoTime();
+        if ((lastBookSoundAt != 0 && now - lastBookSoundAt < SOUND_COOLDOWN_NANOS)
+                || (activeBookSound != null && sounds.isActive(activeBookSound))) return;
+        // Use Patchouli's distinct recordings when available, without a required mod dependency.
+        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getOptional(preferred)
+                .filter(event -> sounds.getSoundEvent(event.getLocation()) != null).orElse(fallback);
+        activeBookSound = SimpleSoundInstance.forUI(sound, 1.0F);
+        lastBookSoundAt = now;
+        sounds.play(activeBookSound);
     }
 
     public static void invalidate() {
@@ -95,7 +122,8 @@ public final class FoodBookScreen extends Screen {
         graphics.pose().translate(left, top, 0);
         graphics.pose().scale(scale, scale, 1);
         renderBook(graphics);
-        graphics.drawCenteredString(font, title, BOOK_WIDTH / 2, 20, INK);
+        // Keep even long translations inside the left page, clear of the spine.
+        line(graphics, title, 25, 20, INK);
         if (!data.getBoolean("valid")) {
             paragraph(graphics, Component.translatable(data.getString("error")), 28, 60, 160, RED);
         } else if (page() == 0) {
@@ -246,9 +274,10 @@ public final class FoodBookScreen extends Screen {
         lines.add(stack.getHoverName());
         if (!food.getBoolean("unlocked")) return lines;
         if (food.getBoolean("content_dependent")) {
+            lines.add(text("eaten", food.getLong("count")).withStyle(ChatFormatting.GRAY));
             lines.add(text("content_dependent").withStyle(ChatFormatting.GOLD)); return lines;
         }
-        FoodInfoText.append(lines, food);
+        FoodInfoText.appendDetails(lines, food);
         if (food.getBoolean("catalog_preview")) lines.add(text("catalog_preview").withStyle(ChatFormatting.DARK_GRAY));
         return lines;
     }

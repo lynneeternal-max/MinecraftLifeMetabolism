@@ -35,7 +35,6 @@ public final class NutritionResolver {
     private int remainingResolutions;
     private final Map<String, Optional<Entry>> memo = new HashMap<>();
     private Map<String, Integer> safeDepths = Map.of();
-    private long evaluations, memoHits;
     private String selection = "first_resolvable";
     private final RecipeParser parser = new RecipeParser();
 
@@ -147,16 +146,14 @@ public final class NutritionResolver {
             FoodDatabase.Route route = parser.routes.get(recipe);
             if (route != null) issues.add(route.output() + ": nutrition allocation " + recipe + ": " + note);
         });
-        com.mojang.logging.LogUtils.getLogger().debug("Nutrition solve: evaluations={}, memoHits={}", evaluations, memoHits);
         return new Result(Map.copyOf(entries), List.copyOf(issues));
     }
 
     private Entry resolve(String item, Map<String, List<FoodDatabase.Route>> routes, Set<String> path, Set<String> issues) {
         Integer depth = safeDepths.get(item);
         if (depth != null && path.size() + depth <= 64 && memo.containsKey(item)) {
-            spendWork(); memoHits++; return memo.get(item).orElse(null);
+            spendWork(); return memo.get(item).orElse(null);
         }
-        evaluations++;
         Entry result = resolveUncached(item, routes, path, issues);
         // Every possible route/tag/alternative is acyclic; failures are safe to memoize too.
         // Cyclic regions and their ancestors retain path-sensitive recursion.

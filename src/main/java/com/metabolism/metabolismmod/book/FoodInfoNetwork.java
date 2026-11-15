@@ -86,7 +86,8 @@ public final class FoodInfoNetwork {
         limits.put(p, p.tickCount); return true;
     }
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2");
+        // Version 3 also requires the synchronized consumption-animation entity data layout.
+        var registrar = event.registrar("3");
         registrar.playToServer(PageRequest.TYPE, PageRequest.CODEC, (request, context) -> {
             if (!(context.player() instanceof ServerPlayer p) || request.requestId() <= 0 || request.page() < 0
                     || request.page() > 100000 || !p.getInventory().contains(stack -> stack.is(FoodBookItems.BOOK.get()))

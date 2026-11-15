@@ -4,7 +4,11 @@
   "package": "com.metabolism.metabolismmod.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ConsumptionCakeMixin"
+    "ConsumptionCakeMixin",
+    "ConsumptionAnimationMixin"
+  ],
+  "client": [
+    "ConsumptionHandAnimationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

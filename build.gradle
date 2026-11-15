@@ -56,6 +56,13 @@ runs {
         // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
         systemProperty 'forge.logging.console.level', 'debug'
 
+        // Connector needs the clean, mapped vanilla jar when converting Fabric mods in userdev.
+        // Resolve NeoForm's output lazily so the path follows the configured Minecraft version.
+        systemProperties.put('connector.clean.path', providers.provider {
+            tasks.named('neoFormRename').get().output.get().asFile.absolutePath
+        })
+        dependsOn.add(providers.provider { tasks.named('neoFormRename').get() })
+
         workingDirectory project.layout.projectDirectory.dir('run').dir(name)
 
         modSource project.sourceSets.main

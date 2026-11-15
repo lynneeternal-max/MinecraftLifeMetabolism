@@ -167,7 +167,7 @@
     "meadow:alpine_salt"
   ],
   "notes": [
-    "Approved from .docs/design/compatibility-baselines-proposal.json.",
+    "User-approved raw ingredient baselines, 2026-11-15; maintained in .docs/design/system_spec.md.",
     "Water/purified water still grants no growth or nutrition. No age, quality or rarity bonuses."
   ]
 }

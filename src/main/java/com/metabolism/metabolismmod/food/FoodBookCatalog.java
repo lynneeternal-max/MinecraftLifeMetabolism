@@ -29,9 +29,8 @@ public final class FoodBookCatalog {
             ResourceLocation.fromNamespaceAndPath(MetabolismMod.MODID, "food_book/exclude"));
     public record View(List<ResourceLocation> ids, int discovered) { public View { ids = List.copyOf(ids); } }
     private record Cached(String buildId, long tags, String context, int tick, java.util.Set<ResourceLocation> base, java.util.Set<String> members, View view) {}
-    private static long tagVersion, sorts;
+    private static long tagVersion;
     public static long tagVersion() { return tagVersion; }
-    public static long sorts() { return sorts; }
     public static void clear(ServerPlayer p) { CACHE.remove(p); }
     public static void clearAll() { CACHE.clear(); }
     private static final Map<ServerPlayer, Cached> CACHE = new WeakHashMap<>();
@@ -66,7 +65,6 @@ public final class FoodBookCatalog {
         }
         List<ResourceLocation> ids = List.copyOf(result);
         CACHE.put(player, new Cached(buildId, tagVersion, context, cached.tick(), cached.base(), java.util.Set.copyOf(members), new View(ids, (int)ids.stream().filter(id -> members.contains(id.toString())).count())));
-        sorts++;
         return CACHE.get(player).view();
     }
 

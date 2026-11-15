@@ -73,6 +73,12 @@
   "tooltip.mlmetabolism.food.mode_ineligible": "当前模式不记录食用，不获得成长或营养。",
   "tooltip.mlmetabolism.food.servings": "容器剩余：%s 份",
   "tooltip.mlmetabolism.food.remaining": "当前剩余：完整物品 × %s",
+  "tooltip.mlmetabolism.food.next_growth": "本次成长 +%s XP",
+  "tooltip.mlmetabolism.food.growth_unknown": "成长未知",
+  "tooltip.mlmetabolism.food.nutrition_unknown": "营养未知",
+  "tooltip.mlmetabolism.food.mode_ineligible_short": "当前模式不计成长与营养",
+  "tooltip.mlmetabolism.food.macros_short": "碳 %s g · 蛋 %s g · 脂 %s g",
+  "tooltip.mlmetabolism.food.vitamins_energy_short": "维 %s · 热 %s kcal",
   "tooltip.mlmetabolism.food.macros": "碳水 %s g · 蛋白质 %s g · 脂肪 %s g",
   "tooltip.mlmetabolism.food.vitamins_energy": "维生素 %s 分 · 宏量热量 %s kcal"
 }

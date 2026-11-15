@@ -14,7 +14,6 @@ import java.util.*;
 public final class FoodInfoService {
     public static final int PAGE_SIZE = 40;
     private static final Map<ServerPlayer, Cache> CACHE = new WeakHashMap<>();
-    private static long adviceComputations, previewHits, previewComputations, milestoneComputations;
     private FoodInfoService() {}
     private record AdviceKey(long day, Nutrition total, long unknown, DailyNutrition.Rules rules) {
         AdviceKey {
@@ -27,7 +26,6 @@ public final class FoodInfoService {
     private static final class Cache {
         AdviceResult advice(AdviceKey key) {
             if (!key.equals(adviceKey)) {
-                adviceComputations++;
                 try { advice = new AdviceResult(true, NutritionAdvice.calculate(key.total(), key.rules(), key.unknown()).addition()); }
                 catch (RuntimeException invalid) {
                     advice = new AdviceResult(false, Nutrition.ZERO);
@@ -84,8 +82,6 @@ public final class FoodInfoService {
     private static Cache cache(ServerPlayer player) { return CACHE.computeIfAbsent(player, ignored -> new Cache()); }
     public static void clear(ServerPlayer p) { CACHE.remove(p); }
     public static void clearAll() { CACHE.clear(); }
-    public static String diagnostics() { return PlayerState.diagnostics() + ", sorts=" + FoodBookCatalog.sorts()
-            + ", advice=" + adviceComputations + ", milestones=" + milestoneComputations + ", previewHits=" + previewHits + ", previews=" + previewComputations; }
 
     public static CompoundTag page(ServerPlayer player, int requestedPage) {
         CompoundTag result = new CompoundTag();
@@ -181,7 +177,7 @@ public final class FoodInfoService {
         if (m == null || m.xp() != xp || m.a() != a || m.k() != k) {
             double hearts = GrowthCurve.calculateAppliedBonus(xp, a, k) / 2;
             m = new Milestone(xp, a, k, (long)hearts, GrowthCurve.threshold(hearts, a, k), GrowthCurve.threshold(hearts + 1, a, k));
-            cache.milestone = m; milestoneComputations++;
+            cache.milestone = m;
         }
         result.putDouble("growth_xp", xp); result.putLong("hearts", m.hearts());
         result.putDouble("previous_heart_xp", m.previous()); result.putDouble("next_heart_xp", m.next());
@@ -200,9 +196,8 @@ public final class FoodInfoService {
         if (previous != null && previous.session().equals(state.session()) && previous.revision() == state.versions().preview()
                 && previous.database().equals(database) && previous.tags() == tags && previous.day() == day
                 && player.tickCount - previous.tick() < 40) {
-            previewHits++; return previous.data();
+            return previous.data();
         }
-        previewComputations++;
         FoodPreview result = calculatePreview(player, hovered, state);
         cache.previews.put(key, new Preview(state.session(), state.versions().preview(), database, tags, day, player.tickCount, result));
         return result;

@@ -75,7 +75,7 @@ public final class FoodAdvancedTooltip {
         }
         if (cached.unavailable) FoodInfoText.unavailable(event.getToolTip());
         else if (cached.data == null) FoodInfoText.loading(event.getToolTip());
-        else FoodInfoText.append(event.getToolTip(), cached.data);
+        else FoodInfoText.appendSummary(event.getToolTip(), cached.data);
     }
 
     public static void receive(FoodInfoNetwork.Snapshot response) {

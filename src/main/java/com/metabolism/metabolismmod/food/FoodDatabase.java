@@ -50,10 +50,6 @@ public final class FoodDatabase {
         return Optional.ofNullable(FoodDatabaseSavedData.get(server).profiles().get(id));
     }
 
-    public static Map<ResourceLocation, FoodProfile> all(MinecraftServer server) {
-        return FoodDatabaseSavedData.get(server).profiles();
-    }
-
     /** Configured zero growth is distinct from a missing positive profile. Nutrition remains independent. */
     public static boolean isGrowthExcluded(MinecraftServer server, ResourceLocation id) {
         return FoodDatabaseSavedData.get(server).isGrowthExcluded(id);
@@ -70,10 +66,6 @@ public final class FoodDatabase {
     }
 
     public static String version(MinecraftServer server) { return FoodDatabaseSavedData.get(server).buildId(); }
-
-    public static List<String> audit(MinecraftServer server) {
-        return FoodDatabaseSavedData.get(server).issues();
-    }
 
     public static ReloadResult reload(MinecraftServer server) {
         if (!server.isSameThread()) return new ReloadResult(false, 0, 0, 0, List.of("Rebuild must run on the server thread"));

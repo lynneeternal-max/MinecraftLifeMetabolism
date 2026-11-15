@@ -73,6 +73,12 @@
   "tooltip.mlmetabolism.food.mode_ineligible": "Consumption is not recorded in this mode; no growth or nutrition is awarded.",
   "tooltip.mlmetabolism.food.servings": "Servings remaining in container: %s",
   "tooltip.mlmetabolism.food.remaining": "Remaining: whole item × %s",
+  "tooltip.mlmetabolism.food.next_growth": "Next growth +%s XP",
+  "tooltip.mlmetabolism.food.growth_unknown": "Unknown growth",
+  "tooltip.mlmetabolism.food.nutrition_unknown": "Unknown nutrition",
+  "tooltip.mlmetabolism.food.mode_ineligible_short": "No growth or nutrition in this mode",
+  "tooltip.mlmetabolism.food.macros_short": "C %s g · P %s g · F %s g",
+  "tooltip.mlmetabolism.food.vitamins_energy_short": "Vit %s · E %s kcal",
   "tooltip.mlmetabolism.food.macros": "Carbs %s g · Protein %s g · Fat %s g",
   "tooltip.mlmetabolism.food.vitamins_energy": "Vitamins %s pts · Macro energy %s kcal"
 }

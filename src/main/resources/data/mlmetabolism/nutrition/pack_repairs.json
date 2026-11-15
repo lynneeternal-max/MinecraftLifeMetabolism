@@ -1528,14 +1528,6 @@
       "other_kcal": 0,
       "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
     },
-    "mlmetabolism:example_item": {
-      "carbohydrates_g": 0,
-      "protein_g": 0,
-      "fat_g": 0,
-      "vitamins": 0,
-      "other_kcal": 0,
-      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
-    },
     "eternal_starlight:ether_bucket": {
       "carbohydrates_g": 0,
       "protein_g": 0,
@@ -1906,7 +1898,6 @@
     "create:sand_paper",
     "create:red_sand_paper",
     "dungeonsdelight:logo_item",
-    "mlmetabolism:example_item",
     "eternal_starlight:ether_bucket",
     "thirstwastaken2:waterskin",
     "thirstwastaken2:copper_canteen",
