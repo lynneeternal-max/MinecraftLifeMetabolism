@@ -42,6 +42,8 @@ import net.minecraft.world.level.storage.LevelResource;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
 
 import net.minecraft.core.component.DataComponents;
 import net.neoforged.bus.api.EventPriority;
@@ -88,6 +90,19 @@ public class MetabolismMod {
             ResourceLocation.fromNamespaceAndPath(MODID, "metabolism_health");
     private static final ResourceLocation GROWTH_MODIFIER_ID =
             ResourceLocation.fromNamespaceAndPath(MODID, "metabolism_growth");
+
+    private enum LifetimeConsumptionIssueType {
+        MISSING_TABLE,
+        INVALID_TABLE_TYPE,
+        INVALID_ITEM_ID,
+        INVALID_COUNT_TYPE,
+        NEGATIVE_COUNT
+    }
+
+    /** Stores diagnostic snapshots, not mutable references to the player's NBT. */
+    private record LifetimeConsumptionIssue(String key, LifetimeConsumptionIssueType type,
+                                            int actualTagType, String actualValue) {
+    }
 
     // Creates a creative tab with the id "MetabolismMod:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
@@ -206,6 +221,10 @@ public class MetabolismMod {
         if(isValidHealthData(metabolismTag)){
             applyManagedHealth(event.getEntity(), metabolismTag);
         }
+        if (playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
+            List<LifetimeConsumptionIssue> issues = validateLifetimeConsumptionTable(metabolismTag);
+            handleLifetimeConsumptionIssues(event.getEntity().getUUID(), issues);
+        }
     }
 
     @SubscribeEvent
@@ -237,7 +256,7 @@ public class MetabolismMod {
 
     @SubscribeEvent
     public void onItemUseFinished(LivingEntityUseItemEvent.Finish event) {
-        if (!(event.getEntity() instanceof ServerPlayer)) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
         ItemStack item = event.getItem();
@@ -245,7 +264,49 @@ public class MetabolismMod {
         if (foodProperties == null) { return; }
         ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item.getItem());
 
-        LOGGER.info("Player {} has consumed {}. ",  event.getEntity().getUUID(), itemId);
+        CompoundTag playerTag = player.getPersistentData();
+        if (!playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
+            LOGGER.warn("Skipping consumption processing for player {}: {} data is missing or is not a Compound tag.",
+                    player.getUUID(), MODID);
+            return;
+        }
+        CompoundTag metabolismTag = playerTag.getCompound(MODID);
+        if (!metabolismTag.contains("lifetime_consumption_counts", Tag.TAG_COMPOUND)) {
+            LOGGER.warn("Skipping consumption processing for player {}: lifetime_consumption_counts is missing or is not a Compound tag.",
+                    player.getUUID());
+            return;
+        }
+        CompoundTag consumptionTag = metabolismTag.getCompound("lifetime_consumption_counts");
+        String itemIdText = itemId.toString();
+        long previousCount = 0L;
+        if (consumptionTag.contains(itemIdText)) {
+            if (!consumptionTag.contains(itemIdText, Tag.TAG_LONG)) {
+                LOGGER.warn("Skipping consumption processing for player {} and item {}: expected a Long tag, found NBT type {}.",
+                        player.getUUID(), itemId, consumptionTag.getTagType(itemIdText));
+                return;
+            }
+            previousCount = consumptionTag.getLong(itemIdText);
+            if (previousCount < 0L) {
+                LOGGER.warn("Skipping consumption processing for player {} and item {}: saved count {} is negative.",
+                        player.getUUID(), itemId, previousCount);
+                return;
+            }
+        }
+        if (previousCount == Long.MAX_VALUE) {
+            LOGGER.warn("Skipping consumption processing for player {} and item {}: the lifetime count cannot be incremented beyond Long.MAX_VALUE.",
+                    player.getUUID(), itemId);
+            return;
+        }
+        long nextCount = previousCount + 1L;
+        if (!isValidLifetimeConsumptionCount(nextCount)) {
+            LOGGER.warn("Skipping consumption processing for player {} and item {}: invalid candidate count {}.",
+                    player.getUUID(), itemId, nextCount);
+            return;
+        }
+
+        // Only prepare and validate the candidate; unified consumption settlement will persist it.
+        LOGGER.info("Player {} has consumed {}. Validated next lifetime count: {} (not saved yet).",
+                player.getUUID(), itemId, nextCount);
     }
 
     private void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
@@ -483,5 +544,64 @@ public class MetabolismMod {
     private static boolean isValidBaseHealthNumber(double value)
     {
         return (Double.isFinite(value) && value >= 1.0 && value <= 1024.0);
+    }
+
+    /** Collects all detectable issues without logging or changing the saved data. */
+    private static List<LifetimeConsumptionIssue> validateLifetimeConsumptionTable(CompoundTag metabolismTag) {
+        List<LifetimeConsumptionIssue> issues = new ArrayList<>();
+        if (!metabolismTag.contains("lifetime_consumption_counts")) {
+            issues.add(new LifetimeConsumptionIssue("lifetime_consumption_counts",
+                    LifetimeConsumptionIssueType.MISSING_TABLE, Tag.TAG_END, "<missing>"));
+            return List.copyOf(issues);
+        }
+        if (!metabolismTag.contains("lifetime_consumption_counts", Tag.TAG_COMPOUND)) {
+            issues.add(new LifetimeConsumptionIssue("lifetime_consumption_counts",
+                    LifetimeConsumptionIssueType.INVALID_TABLE_TYPE,
+                    metabolismTag.getTagType("lifetime_consumption_counts"),
+                    String.valueOf(metabolismTag.get("lifetime_consumption_counts"))));
+            return List.copyOf(issues);
+        }
+        CompoundTag consumptionTag = metabolismTag.getCompound("lifetime_consumption_counts");
+        for (String itemIdText : consumptionTag.getAllKeys()) {
+            ResourceLocation itemId = ResourceLocation.tryParse(itemIdText);
+            if (itemId == null || itemId.getPath().isEmpty() || !itemId.toString().equals(itemIdText)) {
+                issues.add(new LifetimeConsumptionIssue(itemIdText, LifetimeConsumptionIssueType.INVALID_ITEM_ID,
+                        consumptionTag.getTagType(itemIdText), String.valueOf(consumptionTag.get(itemIdText))));
+            }
+            if (!consumptionTag.contains(itemIdText, Tag.TAG_LONG)) {
+                issues.add(new LifetimeConsumptionIssue(itemIdText, LifetimeConsumptionIssueType.INVALID_COUNT_TYPE,
+                        consumptionTag.getTagType(itemIdText), String.valueOf(consumptionTag.get(itemIdText))));
+                continue;
+            }
+            long count = consumptionTag.getLong(itemIdText);
+            if (!isValidLifetimeConsumptionCount(count)) {
+                issues.add(new LifetimeConsumptionIssue(itemIdText, LifetimeConsumptionIssueType.NEGATIVE_COUNT,
+                        Tag.TAG_LONG, Long.toString(count)));
+            }
+        }
+        return List.copyOf(issues);
+    }
+
+    /** Reports issues with player context. Repair or migration requires a separate policy. */
+    private static void handleLifetimeConsumptionIssues(UUID playerId, List<LifetimeConsumptionIssue> issues) {
+        for (LifetimeConsumptionIssue issue : issues) {
+            switch (issue.type()) {
+                case MISSING_TABLE -> LOGGER.warn("Player {}: {} is missing. Existing data has been preserved.",
+                        playerId, issue.key());
+                case INVALID_TABLE_TYPE -> LOGGER.warn("Player {}: {} must be a Compound tag; found NBT type {}, value {}. Existing data has been preserved.",
+                        playerId, issue.key(), issue.actualTagType(), issue.actualValue());
+                case INVALID_ITEM_ID -> LOGGER.warn("Player {}: invalid lifetime consumption item ID '{}'; expected namespace:path. Saved value {} has been preserved.",
+                        playerId, issue.key(), issue.actualValue());
+                case INVALID_COUNT_TYPE -> LOGGER.warn("Player {}: lifetime consumption count for '{}' must be a Long tag; found NBT type {}, value {}. Existing data has been preserved.",
+                        playerId, issue.key(), issue.actualTagType(), issue.actualValue());
+                case NEGATIVE_COUNT -> LOGGER.warn("Player {}: lifetime consumption count for '{}' is negative: {}. Existing data has been preserved.",
+                        playerId, issue.key(), issue.actualValue());
+            }
+        }
+    }
+
+    /** Validates a count value, independently of NBT lookup or first-consumption handling. */
+    private static boolean isValidLifetimeConsumptionCount(long count) {
+        return count >= 0L;
     }
 }
