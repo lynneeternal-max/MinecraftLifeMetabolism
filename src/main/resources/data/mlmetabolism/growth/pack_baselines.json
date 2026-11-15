@@ -1,0 +1,173 @@
+{
+  "format_version": 1,
+  "description": "User-approved 2026-11-15 provisional gameplay baselines (18 groups). Adjustable raw-ingredient anchors, not measured nutrition. Finished dishes, cheese, dough and juice remain recipe-derived.",
+  "ingredients": {
+    "farm_and_charm:corn": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:wheat; no rarity bonus"
+    },
+    "farm_and_charm:barley": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:wheat; no rarity bonus"
+    },
+    "farm_and_charm:oat": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:wheat; no rarity bonus"
+    },
+    "farm_and_charm:strawberry": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "farm_and_charm:lettuce": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=farmersdelight:cabbage; no rarity bonus"
+    },
+    "farm_and_charm:tomato": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=farmersdelight:tomato; no rarity bonus"
+    },
+    "farm_and_charm:onion": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=farmersdelight:onion; no rarity bonus"
+    },
+    "vinery:red_grape": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:white_grape": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:savanna_grapes_red": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:savanna_grapes_white": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:taiga_grapes_red": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:taiga_grapes_white": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:jungle_grapes_red": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:jungle_grapes_white": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "vinery:cherry": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:sweet_berries; no rarity bonus"
+    },
+    "farm_and_charm:wild_nettle": {
+      "score": 0.2,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:dandelion; no rarity bonus"
+    },
+    "farm_and_charm:wild_ribwort": {
+      "score": 0.2,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:dandelion; no rarity bonus"
+    },
+    "brewery:hops": {
+      "score": 0.2,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:dandelion; no rarity bonus"
+    },
+    "meadow:raw_buffalo_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:beef; no rarity bonus"
+    },
+    "meadow:wooden_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "meadow:wooden_sheep_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "meadow:wooden_buffalo_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "meadow:wooden_goat_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "meadow:wooden_warped_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "meadow:wooden_grain_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "meadow:wooden_amethyst_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:milk_bucket; no rarity bonus"
+    },
+    "dungeonsdelight:spider_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:chicken; no rarity bonus"
+    },
+    "dungeonsdelight:ghast_tentacle": {
+      "score": 1.6,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:cod; no rarity bonus"
+    },
+    "dungeonsdelight:marbled_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "source": "user-approved test baseline 2026-11-15; reference=minecraft:beef; no rarity bonus"
+    },
+    "vinery:rotten_cherry": {
+      "score": 0.6,
+      "weight": 1,
+      "source": "user-approved spoiled produce baseline 2026-11-15; same budget as vinery:cherry; original negative effects retained"
+    },
+    "farm_and_charm:rotten_tomato": {
+      "score": 1,
+      "weight": 1,
+      "source": "user-approved spoiled produce baseline 2026-11-15; same budget as farm_and_charm:tomato; original negative effects retained"
+    }
+  },
+  "excluded_items": [
+    "meadow:alpine_salt"
+  ],
+  "notes": [
+    "Approved from .docs/design/compatibility-baselines-proposal.json.",
+    "Water/purified water still grants no growth or nutrition. No age, quality or rarity bonuses."
+  ]
+}

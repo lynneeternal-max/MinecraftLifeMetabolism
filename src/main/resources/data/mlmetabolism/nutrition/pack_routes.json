@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "items": {
+    "minecraft:shelf_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom"
+    },
+    "eternal_starlight:spiral_kelp": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; no dimension multiplier"
+    },
+    "dungeonsdelight:rotbulb_plant": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:dungeonsdelight:rotbulb; raw root plant"
+    },
+    "dungeonsdelight:wormroot_stalk": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; fibrous root vegetable baseline"
+    }
+  },
+  "tags": {
+    "minecraft:mushrooms": {
+      "item": "minecraft:brown_mushroom"
+    },
+    "minecraft:eggs": {
+      "item": "minecraft:egg"
+    },
+    "mlmetabolism:fluid_tag/c/chocolate": {
+      "item": "mlmetabolism:fluid/create/chocolate"
+    }
+  },
+  "excluded_byproducts": [
+    "minecraft:pumpkin_seeds",
+    "minecraft:seagrass",
+    "minecraft:sand"
+  ],
+  "excluded_recipes": {
+    "mca:baby_boy_from_smelting": "User decision: MCA baby conversion is outside culinary scoring; native recipe remains enabled.",
+    "mca:baby_boy_from_smoking": "User decision: MCA baby conversion is outside culinary scoring; native recipe remains enabled.",
+    "mca:baby_girl_from_smelting": "User decision: MCA baby conversion is outside culinary scoring; native recipe remains enabled.",
+    "mca:baby_girl_from_smoking": "User decision: MCA baby conversion is outside culinary scoring; native recipe remains enabled."
+  },
+  "conversions": [
+    {
+      "id": "mlmetabolism:compat/pumpkin_carving",
+      "ingredient": {
+        "item": "minecraft:pumpkin"
+      },
+      "result": {
+        "id": "minecraft:carved_pumpkin",
+        "count": 1
+      },
+      "source": "Native PumpkinBlock shearing: one pumpkin becomes one carved pumpkin; seed byproducts receive no edible budget."
+    }
+  ]
+}

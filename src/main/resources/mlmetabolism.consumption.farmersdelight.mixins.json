@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.metabolism.metabolismmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ConsumptionFarmersPieMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

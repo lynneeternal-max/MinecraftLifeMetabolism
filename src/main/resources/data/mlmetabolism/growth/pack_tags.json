@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "description": "Explicit fixed Tag representatives for the 18 approved modpack baseline groups (2026-11-15). Membership verified from the actual server export. Existing defaults are preserved; no registry-order or lowest-member selection.",
+  "tag_defaults": {
+    "c:crops/corn": {"item": "farm_and_charm:corn"},
+    "c:grains/corn": {"item": "farm_and_charm:corn"},
+    "farm_and_charm:corn": {"item": "farm_and_charm:corn"},
+    "c:crops/barley": {"item": "farm_and_charm:barley"},
+    "c:grains/barleys": {"item": "farm_and_charm:barley"},
+    "farm_and_charm:barley": {"item": "farm_and_charm:barley"},
+    "c:crops/oat": {"item": "farm_and_charm:oat"},
+    "c:grains/oats": {"item": "farm_and_charm:oat"},
+    "farm_and_charm:oat": {"item": "farm_and_charm:oat"},
+    "c:crops/strawberry": {"item": "farm_and_charm:strawberry"},
+    "c:strawberries": {"item": "farm_and_charm:strawberry"},
+    "c:strawberry": {"item": "farm_and_charm:strawberry"},
+    "farm_and_charm:strawberry": {"item": "farm_and_charm:strawberry"},
+    "c:crops/lettuce": {"item": "farm_and_charm:lettuce"},
+    "c:grapes": {"item": "vinery:red_grape"},
+    "vinery:red_grape": {"item": "vinery:red_grape"},
+    "vinery:white_grape": {"item": "vinery:white_grape"},
+    "c:crops/hops": {"item": "brewery:hops"},
+    "c:seeds/hops": {"item": "brewery:hops"},
+    "meadow:milk": {"item": "meadow:wooden_milk_bucket"},
+    "meadow:wooden_milk_bucket": {"item": "meadow:wooden_milk_bucket"},
+    "c:salt": {"item": "meadow:alpine_salt"},
+    "c:salts": {"item": "meadow:alpine_salt"},
+    "c:cheese": {"item": "meadow:cheese_slice"},
+    "meadow:cheese": {"item": "meadow:cheese_slice"},
+    "candlelight:cheeses": {"item": "meadow:cheese_slice"},
+    "dungeonsdelight:raw_ghast": {"item": "dungeonsdelight:ghast_tentacle"}
+  },
+  "notes": [
+    "The cheese representative is one recipe-derived Meadow slice, not a wheel or a new fixed cheese seed; all four slices share the actual wheel budget.",
+    "Salt is explicitly excluded from growth ingredient budgets by pack_baselines.json; an alias to that excluded item contributes no weight or points.",
+    "dungeonsdelight:raw_ghast deliberately uses the approved complete ghast_tentacle. The actual Tag also contains cut ghast_calamari, so fixed slot pricing is not a strict conservation claim for each member and should be audited as a low-cost substitution risk.",
+    "c:foods/raw_ghast contains My Nether's Delight ghasta/ghasmati, not the approved Dungeons Delight tentacle; no baseline is supplied for that different Tag.",
+    "Broad animal-food, meat, flower, seed and berry Tags are not inferred from membership of one approved item. Unknown unrelated dimension ingredients retain their existing unresolved status."
+  ]
+}

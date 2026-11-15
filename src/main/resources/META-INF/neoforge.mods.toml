@@ -94,3 +94,29 @@ config="mlmetabolism.consumption.mixins.json"
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+# Optional integrations are registered only after their owning mod is discovered.
+# requiredMods gates this mixin config; it does not add a required mod dependency.
+[[mixins]]
+config="mlmetabolism.consumption.farmersdelight.mixins.json"
+requiredMods=["farmersdelight"]
+
+[[mixins]]
+config="mlmetabolism.consumption.bakery.mixins.json"
+requiredMods=["bakery"]
+
+[[mixins]]
+config="mlmetabolism.consumption.candlelight.mixins.json"
+requiredMods=["candlelight"]
+
+[[mixins]]
+config="mlmetabolism.consumption.foundation.mixins.json"
+requiredMods=["foundation"]
+
+[[mixins]]
+config="mlmetabolism.consumption.thirstwastaken2.mixins.json"
+requiredMods=["thirstwastaken2"]
+
+[[mixins]]
+config="mlmetabolism.consumption.undergardendelight.mixins.json"
+requiredMods=["undergardendelight"]

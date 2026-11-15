@@ -56,6 +56,9 @@ import net.minecraft.core.component.DataComponents;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import com.metabolism.metabolismmod.nutrition.DailyNutrition;
+import com.metabolism.metabolismmod.nutrition.NutritionRuntime;
 import net.minecraft.world.item.ItemStack;
 
 import net.neoforged.bus.api.IEventBus;
@@ -93,6 +96,7 @@ public class MetabolismMod {
 
     //Custom scripts
     private final Set<UUID> loadedPlayerIds = new HashSet<>();
+    private final java.util.Map<ServerPlayer, ItemStack> activeConsumptions = new java.util.WeakHashMap<>();
     private static final ResourceLocation HEALTH_MODIFIER_ID =
             ResourceLocation.fromNamespaceAndPath(MODID, "metabolism_health");
     private static final ResourceLocation GROWTH_MODIFIER_ID =
@@ -123,6 +127,7 @@ public class MetabolismMod {
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public MetabolismMod(IEventBus modEventBus, ModContainer modContainer) {
+        com.metabolism.metabolismmod.book.FoodBookItems.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(EventPriority.LOWEST, this::onModifyDefaultComponents);
@@ -242,6 +247,9 @@ public class MetabolismMod {
             }
             CompoundTag newMetabolismTag = createNewMetabolismTag(initialMaxHealth);
             playerTag.put(MODID, newMetabolismTag);
+            if (event.getEntity() instanceof ServerPlayer newPlayer) {
+                com.metabolism.metabolismmod.book.FoodBookItems.giveStarterBook(newPlayer);
+            }
         }
 
         metabolismTag = playerTag.getCompound(MODID);
@@ -281,28 +289,64 @@ public class MetabolismMod {
         }
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onItemUseStarted(LivingEntityUseItemEvent.Start event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || event.getDuration() <= 0) return;
+        if (FoodDatabase.isIgnoredConsumable(player.server, BuiltInRegistries.ITEM.getKey(event.getItem().getItem()))
+                || com.metabolism.metabolismmod.compat.ThirstCompatibility.isPlainWater(event.getItem())) {
+            activeConsumptions.remove(player);
+            return;
+        }
+        activeConsumptions.put(player, event.getItem().copy());
+        if (ConsumptionAdapters.resolveFinishedItem(event.getItem(), player) == null) return;
+        try {
+            event.setDuration(TimeFatigue.duration(player,
+                    com.metabolism.metabolismmod.compat.ThirstCompatibility.consumedContent(event.getItem()), event.getDuration()));
+        } catch (IllegalArgumentException invalid) {
+            LOGGER.warn("Time fatigue unavailable for {}: {}", player.getUUID(), invalid.getMessage());
+        }
+    }
+
     @SubscribeEvent
+    public void onItemUseStopped(LivingEntityUseItemEvent.Stop event) {
+        if (event.getEntity() instanceof ServerPlayer player) activeConsumptions.remove(player);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onItemUseFinished(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        ResourceLocation itemId = ConsumptionAdapters.resolveFinishedItem(event.getItem(), player);
-        if (itemId != null) {
-            settleConsumption(player, itemId, 1.0);
-        }
+        ItemStack started = activeConsumptions.remove(player);
+        if (started == null || !ItemStack.isSameItemSameComponents(started, event.getItem())) return;
+        var consumption = ConsumptionAdapters.resolveFinishedConsumption(event.getItem(), event.getResultStack(), player);
+        if (consumption != null)
+            settleItemConsumption(player, com.metabolism.metabolismmod.compat.ThirstCompatibility.consumedContent(event.getItem()),
+                    consumption.itemId(), consumption.portion());
     }
 
     /** Called only after an adapter confirms one successful server-side consumption. */
     public static boolean settleConsumption(ServerPlayer player, ResourceLocation itemId, double portion) {
-        if (!player.server.isSameThread() || player.isSpectator()
+        return settleConsumption(player, itemId, portion, null, false);
+    }
+
+    /** Continuous item paths supply the actual content snapshot, not a cup or returned container. */
+    public static boolean settleItemConsumption(ServerPlayer player, ItemStack consumed, ResourceLocation itemId, double portion) {
+        return settleConsumption(player, itemId, portion, consumed, true);
+    }
+
+    public static boolean settleInstantConsumption(ServerPlayer player, ItemStack consumed, ResourceLocation itemId, double portion) {
+        return settleConsumption(player, itemId, portion, consumed, false);
+    }
+
+    private static boolean settleConsumption(ServerPlayer player, ResourceLocation itemId, double portion, ItemStack consumed, boolean timed) {
+        if (itemId == null || !player.server.isSameThread() || player.isSpectator()
                 || (player.isCreative() && !ServerConfig.countCreativeConsumption())) {
             return false;
         }
+        if (FoodDatabase.isIgnoredConsumable(player.server, itemId)
+                || consumed != null && com.metabolism.metabolismmod.compat.ThirstCompatibility.isPlainWater(consumed)) return false;
         var profile = FoodDatabase.find(player.server, itemId);
-        if (profile.isEmpty()) {
-            LOGGER.debug("No growth profile for consumed item {}; use /mlmetabolism audit", itemId);
-            return false;
-        }
         CompoundTag playerTag = player.getPersistentData();
         if (!playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
             return false;
@@ -313,9 +357,18 @@ public class MetabolismMod {
         }
         ConsumptionSettlement.Pending pending;
         try {
-            pending = ConsumptionSettlement.prepare(current, itemId, profile.get().growthXp(), portion,
-                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale(),
-                    ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
+            if (itemId == null) return false;
+            pending = profile.isPresent() ? ConsumptionSettlement.prepare(current, itemId, profile.get().growthXp(), portion,
+                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale(), ServerConfig.getGrowthA(), ServerConfig.getGrowthK())
+                    : new ConsumptionSettlement.Pending(current.copy(), 0, 0, calculateGrowthBonus(current), calculateGrowthBonus(current));
+            var nutrients = FoodDatabase.findNutrition(player.server, itemId);
+            var consumedNutrition = nutrients.map(entry -> entry.value()).orElse(null);
+            pending.data().put("daily_nutrition", DailyNutrition.consume(current.getCompound("daily_nutrition"),
+                    consumedNutrition, portion,
+                    NutritionRuntime.clock(player), ServerConfig.nutritionRules()));
+            if (timed && consumed != null && !TimeFatigue.exempt(consumed))
+                pending.data().put("food_history", TimeFatigue.append(current, itemId, ServerConfig.historyCapacity()));
+            com.metabolism.metabolismmod.book.FoodBookDiscovery.record(current, pending.data(), itemId);
         } catch (IllegalArgumentException | ArithmeticException exception) {
             LOGGER.warn("Consumption rejected for {} / {}: {}", player.getUUID(), itemId, exception.getMessage());
             return false;
@@ -338,6 +391,12 @@ public class MetabolismMod {
             }
         }
         return true;
+    }
+
+    @SubscribeEvent
+    public void onNutritionTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0)
+            NutritionRuntime.tick(player);
     }
 
     private void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
@@ -389,8 +448,16 @@ public class MetabolismMod {
 
     @SubscribeEvent
     public void onRegisterEvent(RegisterCommandsEvent event) {
-        var root = Commands.literal("mlmetabolism")
-                .requires(source -> source.hasPermission(2));
+        var root = Commands.literal("mlmetabolism");
+        root.then(Commands.literal("nutrition").executes(context -> {
+            try {
+                context.getSource().sendSuccess(() -> NutritionRuntime.describe(context.getSource().getPlayer()), false);
+                return 1;
+            } catch (IllegalArgumentException | ArithmeticException | NullPointerException invalid) {
+                context.getSource().sendFailure(Component.translatable("message.mlmetabolism.nutrition_invalid"));
+                return 0;
+            }
+        }).requires(source -> source.getEntity() instanceof ServerPlayer));
         var healthNode = Commands.literal("health")
                 .requires(source -> source.hasPermission(2));
         var setNode = Commands.literal("set")
@@ -408,14 +475,14 @@ public class MetabolismMod {
         setNode.then(playerNode);
         healthNode.then(setNode);
         root.then(healthNode);
-        root.then(Commands.literal("growth")
+        root.then(Commands.literal("growth").requires(source -> source.hasPermission(2))
                 .then(Commands.literal("add")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("amount", DoubleArgumentType.doubleArg(Double.MIN_VALUE))
                                         .executes(context -> addGrowthXpCommand(context.getSource(),
                                                 EntityArgument.getPlayer(context, "player"),
                                                 DoubleArgumentType.getDouble(context, "amount")))))));
-        root.then(Commands.literal("reload").executes(context -> {
+        root.then(Commands.literal("reload").requires(source -> source.hasPermission(2)).executes(context -> {
             var result = FoodDatabase.reload(context.getSource().getServer());
             logDatabaseResult(result);
             if (!result.success()) {
@@ -428,10 +495,18 @@ public class MetabolismMod {
                     + result.unresolved() + " unresolved. Player growth was preserved."), false);
             return 1;
         }));
-        root.then(Commands.literal("inspect")
+        root.then(Commands.literal("inspect").requires(source -> source.hasPermission(2))
                 .then(Commands.argument("item", ResourceLocationArgument.id()).executes(context -> {
                     ResourceLocation id = ResourceLocationArgument.getId(context, "item");
+                    if (!BuiltInRegistries.ITEM.containsKey(id)) {
+                        context.getSource().sendFailure(Component.literal("Item is not registered: " + id
+                                + ". Its optional mod may be absent; no integration or profile is loaded for this item."));
+                        return 0;
+                    }
                     var profile = FoodDatabase.find(context.getSource().getServer(), id);
+                    FoodDatabase.findNutrition(context.getSource().getServer(), id).ifPresent(nutrition ->
+                            context.getSource().sendSuccess(() -> Component.literal("Nutrition: " + nutrition.value()
+                                    + "; source=" + nutrition.source() + "; recipe=" + nutrition.recipe()), false));
                     if (profile.isEmpty()) {
                         context.getSource().sendFailure(Component.literal("No resolved growth profile for " + id
                                 + ". Use /mlmetabolism audit for missing inputs or unsupported recipes."));
@@ -446,7 +521,7 @@ public class MetabolismMod {
                             context.getSource().sendSuccess(() -> Component.literal(issue), false));
                     return 1;
                 })));
-        root.then(Commands.literal("audit").executes(context -> {
+        root.then(Commands.literal("audit").requires(source -> source.hasPermission(2)).executes(context -> {
             var issues = FoodDatabase.audit(context.getSource().getServer());
             var profiles = FoodDatabase.all(context.getSource().getServer());
             long unknownNutrition = profiles.values().stream()
@@ -457,6 +532,16 @@ public class MetabolismMod {
             issues.stream().limit(20).forEach(issue ->
                     context.getSource().sendSuccess(() -> Component.literal(issue), false));
             return 1;
+        }));
+        root.then(Commands.literal("export").requires(source -> source.hasPermission(2)).executes(context -> {
+            try {
+                Path output = com.metabolism.metabolismmod.food.CompatibilityExport.write(context.getSource().getServer());
+                context.getSource().sendSuccess(() -> Component.literal("Compatibility inventory exported: " + output), false);
+                return 1;
+            } catch (java.io.IOException exception) {
+                context.getSource().sendFailure(Component.literal("Export failed: " + exception.getMessage()));
+                return 0;
+            }
         }));
         event.getDispatcher().register(root);
     }
@@ -525,15 +610,7 @@ public class MetabolismMod {
         newMetabolismTag.putInt("consumption_data_version", 1);
         newMetabolismTag.put("lifetime_consumption_counts", new CompoundTag());
         newMetabolismTag.put("food_history", new ListTag());
-        newMetabolismTag.put("daily_nutrition", new CompoundTag());
-
-        CompoundTag nutritionTag = newMetabolismTag.getCompound("daily_nutrition");
-        nutritionTag.putDouble("carbohydrates_g", 0.0);
-        nutritionTag.putDouble("protein_g", 0.0);
-        nutritionTag.putDouble("fat_g", 0.0);
-        nutritionTag.putDouble("vitamins", 0.0);
-        nutritionTag.putDouble("other_kcal", 0.0);
-        nutritionTag.putBoolean("day_initialized", false);
+        newMetabolismTag.put("daily_nutrition", DailyNutrition.initial());
 
         return newMetabolismTag;
     }

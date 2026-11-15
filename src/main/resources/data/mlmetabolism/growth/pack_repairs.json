@@ -1,0 +1,1694 @@
+{
+  "format_version": 1,
+  "description": "Approved repair rules 2026-11-15. Explicit raw references and category defaults; dimension_multiplier applies to raw score only. Finished products remain recipe-derived.",
+  "ingredients": {
+    "aether:white_apple": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:apple; Aether raw crop; airborne terrain and access justify moderate 1.2 gameplay tier"
+    },
+    "aether:blue_berry": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:sweet_berries; Aether crop; Deep Aether uses the same dimension tier"
+    },
+    "deep_aether:goldenleaf_berries": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:sweet_berries; Aether crop; Deep Aether uses the same dimension tier"
+    },
+    "aethersdelight:raw_moa": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:chicken; Aether animal ingredient"
+    },
+    "aethersdelight:wing": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:chicken; Aether animal ingredient"
+    },
+    "deep_aether:raw_quail": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:chicken; Aether animal ingredient"
+    },
+    "aether:blue_moa_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:egg; Aether eggs"
+    },
+    "aether:white_moa_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:egg; Aether eggs"
+    },
+    "aether:black_moa_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:egg; Aether eggs"
+    },
+    "deep_aether:quail_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:egg; Aether eggs"
+    },
+    "aethersdelight:ginger": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:carrot; Aether vegetable"
+    },
+    "aethersdelight:parsnip": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:carrot; Aether vegetable"
+    },
+    "aethersdelight:leek": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:carrot; Aether vegetable"
+    },
+    "aethersdelight:peppermint_leaf": {
+      "score": 0.3,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:kelp; Leaf/herb reference; complete raw unit"
+    },
+    "deep_aether:raw_aerglow_fish": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:cod; Aether fish"
+    },
+    "aether:skyroot_milk_bucket": {
+      "score": 1.3,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:milk_bucket; Aether milk contents; bucket adds nothing"
+    },
+    "eternal_starlight:lunar_berries": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:sweet_berries; Starlight exploration/combat ingredient; upper 1.3 gameplay tier"
+    },
+    "eternal_starlight:abyssal_fruit": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:sweet_berries; Starlight exploration/combat ingredient; upper 1.3 gameplay tier"
+    },
+    "eternal_starlight:lunaris_cactus_fruit": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:apple; Starlight fruit"
+    },
+    "eternal_starlight:velvetumoss_ball": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:apple; Starlight fruit"
+    },
+    "eternal_starlight:pungency_fruit": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:apple; Starlight fruit"
+    },
+    "eternal_starlight:rookfish": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:cod; Starlight fish; explicit fish nutrition overrides generic meat Tag"
+    },
+    "eternal_starlight:luminofish": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:cod; Starlight fish; explicit fish nutrition overrides generic meat Tag"
+    },
+    "eternal_starlight:luminaris": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:cod; Starlight fish; explicit fish nutrition overrides generic meat Tag"
+    },
+    "eternal_starlight:aurora_deer_steak": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:beef; Starlight raw meat"
+    },
+    "eternal_starlight:ratlin_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:beef; Starlight raw meat"
+    },
+    "eternal_starlight:shadow_snail_meat": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:cod; Starlight mollusc reference"
+    },
+    "eternal_starlight:seeker_tentacle": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:cod; Starlight mollusc reference"
+    },
+    "eternal_starlight:doomeden_carrion": {
+      "score": 0.25,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:rotten_flesh; Starlight carrion"
+    },
+    "eternal_starlight:rotten_ham": {
+      "score": 0.25,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:rotten_flesh; Starlight carrion"
+    },
+    "eternal_starlight:crinoa": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:wheat; Starlight grain"
+    },
+    "eternal_starlight:starfire_bird_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:egg; Starlight egg"
+    },
+    "eternal_starlight:glowing_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Starlight mushroom"
+    },
+    "eternal_starlight:shining_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Starlight mushroom"
+    },
+    "eternal_starlight:bouldershroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Starlight mushroom"
+    },
+    "eternal_starlight:marimold": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Starlight mushroom"
+    },
+    "eternal_starlight:algaleaves": {
+      "score": 0.3,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:kelp; Starlight culinary algae"
+    },
+    "undergarden:raw_dweller_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:beef; Undergarden underground hostile exploration; upper 1.3 gameplay tier"
+    },
+    "undergarden:raw_gloomper_leg": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:beef; Undergarden underground hostile exploration; upper 1.3 gameplay tier"
+    },
+    "undergarden:raw_gwibling": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:cod; Undergarden fish"
+    },
+    "undergarden:blisterberry": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:sweet_berries; Undergarden berries; spoilage effect preserved"
+    },
+    "undergarden:rotten_blisterberry": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:sweet_berries; Undergarden berries; spoilage effect preserved"
+    },
+    "undergarden:gloomgourd": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:pumpkin; Undergarden gourd"
+    },
+    "undergarden:ditchbulb": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:carrot; Undergarden root"
+    },
+    "undergarden:droopvine_item": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:apple; Undergarden fruit"
+    },
+    "undergarden:indigo_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Undergarden fungi"
+    },
+    "undergarden:veil_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Undergarden fungi"
+    },
+    "undergarden:ink_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Undergarden fungi"
+    },
+    "undergarden:blood_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Undergarden fungi"
+    },
+    "undergarden:puff_mushroom": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:brown_mushroom; Undergarden fungi"
+    },
+    "undergarden:mogmoss": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Undergarden edible plant reference"
+    },
+    "undergarden:blue_mogmoss": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Undergarden edible plant reference"
+    },
+    "undergarden:deepturf": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Undergarden edible plant reference"
+    },
+    "netherexp:hogham": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:porkchop; Nether animal ingredient"
+    },
+    "mynethersdelight:hoglin_loin": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:porkchop; Nether animal ingredient"
+    },
+    "mynethersdelight:strider_slice": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:beef; Nether raw strider base unit"
+    },
+    "mynethersdelight:ghasta": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:cod; Nether ghast tentacle"
+    },
+    "netherexp:wraithing_flesh": {
+      "score": 0.25,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:rotten_flesh; Nether flesh"
+    },
+    "netherexp:cerebrage": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:carrot; Nether vegetable"
+    },
+    "mynethersdelight:bullet_pepper": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:carrot; Nether vegetable"
+    },
+    "mynethersdelight:strider_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:egg; Nether egg"
+    },
+    "phantasm:pream_berry": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:sweet_berries; End plant"
+    },
+    "phantasm:oblifruit": {
+      "score": 2,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:chorus_fruit; End fruit"
+    },
+    "phantasm:behemoth_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:beef; End animal"
+    },
+    "minersdelight:cave_carrot": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:carrot; category reference"
+    },
+    "minersdelight:bat_wing": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:chicken; Overworld small-animal category"
+    },
+    "minersdelight:spider_leg": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:chicken; Overworld small-animal category"
+    },
+    "minersdelight:arthropod": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:chicken; Overworld small-animal category"
+    },
+    "alexsmobs:maggot": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:chicken; Overworld small-animal category"
+    },
+    "minersdelight:squid": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "minersdelight:glow_squid": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "alexsmobs:lobster_tail": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "alexsmobs:blobfish": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "alexsmobs:raw_catfish": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "alexsmobs:flying_fish": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "quark:crab_leg": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:cod; category reference"
+    },
+    "minersdelight:silverfish_eggs": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:egg; Unknown raw egg unit; approved S/W default"
+    },
+    "minersdelight:moss": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Edible moss category"
+    },
+    "alexsmobs:banana": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "quark:ancient_fruit": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "regions_unexplored:hanging_earlight_fruit": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "alexsmobs:moose_ribs": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:beef; category reference"
+    },
+    "alexsmobs:kangaroo_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:beef; category reference"
+    },
+    "alexsmobs:gongylidia": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:brown_mushroom; category reference"
+    },
+    "alexsmobs:cosmic_cod": {
+      "score": 1.6,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:cod; End fish"
+    },
+    "ars_nouveau:sourceberry_bush": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:sweet_berries; category reference"
+    },
+    "regions_unexplored:salmonberry": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:sweet_berries; category reference"
+    },
+    "regions_unexplored:duskmelon_slice": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:sweet_berries; category reference"
+    },
+    "ars_nouveau:bombegranate_pod": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "dungeonsdelight:silverfish_abdomen": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:beef; category reference"
+    },
+    "dungeonsdelight:sniffer_shank": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:beef; category reference"
+    },
+    "dungeonsdelight:brined_flesh": {
+      "score": 0.25,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:rotten_flesh; category reference"
+    },
+    "dungeonsdelight:gritty_flesh": {
+      "score": 0.25,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:rotten_flesh; category reference"
+    },
+    "dungeonsdelight:bogged_brain": {
+      "score": 0.25,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:rotten_flesh; category reference"
+    },
+    "dungeonsdelight:creeperilla": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:apple; Monster fruit category with unknown raw cost"
+    },
+    "minecraft:slime_ball": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:egg; Culinary gelatin category default, not a directly edible item"
+    },
+    "minecraft:magma_cream": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "approved_default:minecraft:egg; Nether culinary gelatin default"
+    },
+    "minecraft:torchflower": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:carrot; Culinary flower category"
+    },
+    "minecraft:pitcher_plant": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:carrot; Culinary flower category"
+    },
+    "minecraft:torchflower_seeds": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:wheat; Culinary seed category"
+    },
+    "minecraft:pitcher_pod": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:wheat; Culinary seed category"
+    },
+    "minecraft:chorus_fruit": {
+      "score": 2,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "existing_raw_reference; Nether/End 1.1 approved revision"
+    },
+    "minecraft:crimson_fungus": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "existing_raw_reference; Nether/End 1.1 approved revision"
+    },
+    "minecraft:warped_fungus": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "existing_raw_reference; Nether/End 1.1 approved revision"
+    },
+    "dungeonsdelight:ghast_tentacle": {
+      "score": 1.6,
+      "weight": 1,
+      "source": "existing_raw_reference; Nether/End 1.1 approved revision",
+      "dimension_multiplier": 1.1
+    },
+    "dungeonsdelight:rotbulb": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:carrot; Monster root"
+    },
+    "dungeonsdelight:rotgourd": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:pumpkin; Monster gourd"
+    },
+    "dungeonsdelight:ancient_egg": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:egg; Ancient egg category default"
+    },
+    "dungeonsdelight:volaille": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:chicken; Raw monster poultry default"
+    },
+    "undergarden:underbeans": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:wheat; Undergarden legume"
+    },
+    "undergarden:glitterkelp": {
+      "score": 0.3,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:kelp; Undergarden kelp"
+    },
+    "undergarden:gronglet": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:potato; Undergarden edible root default"
+    },
+    "undergarden:amorous_bristle": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Culinary plant default"
+    },
+    "undergarden:butterbunch": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Culinary plant default"
+    },
+    "undergarden:shimmerweed": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Culinary plant default"
+    },
+    "undergarden:tall_shimmerweed": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Culinary plant default"
+    },
+    "undergarden:engorged_blood_mushroom_cap": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:brown_mushroom; Mushroom culinary unit default"
+    },
+    "undergardendelight:ink_mushroom_colony": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:brown_mushroom; Mushroom culinary unit default"
+    },
+    "undergardendelight:greater_dweller_hamleg": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:beef; Raw hamleg category; unknown raw cost default"
+    },
+    "undergardendelight:raw_gwibsteak": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:cod; Raw fish steak category default"
+    },
+    "trailandtales_delight:crystal_crabapple": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "trailandtales_delight:unripe_crystal_crabapple": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "trailandtales_delight:lantern_fruit": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; category reference"
+    },
+    "minecraft:sniffer_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:egg; Culinary egg reference"
+    },
+    "eternal_starlight:blossom_of_stars": {
+      "score": 0.6,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:sweet_berries; Starlight berry tag reference"
+    },
+    "eternal_starlight:nocturnal_millet": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:wheat; Starlight grain"
+    },
+    "eternal_starlight:forgotten_nocturnal_millet": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "category_reference:minecraft:wheat; Starlight grain"
+    },
+    "eternal_starlight:frozen_tube": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Starlight culinary herb default"
+    },
+    "eternal_starlight:starlight_flower": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:kelp; Starlight culinary herb default"
+    },
+    "deep_aether:blue_squash": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:pumpkin; Whole Aether squash; slices remain derived"
+    },
+    "deep_aether:green_squash": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:pumpkin; Whole Aether squash; slices remain derived"
+    },
+    "deep_aether:purple_squash": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "category_reference:minecraft:pumpkin; Whole Aether squash; slices remain derived"
+    },
+    "ars_nouveau:mendosteen_pod": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; Overworld magical fruit"
+    },
+    "ars_nouveau:bastion_pod": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; Overworld magical fruit"
+    },
+    "ars_nouveau:frostaya_pod": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:apple; Overworld magical fruit"
+    },
+    "occultism:datura": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Overworld culinary herb reference"
+    },
+    "occultism:otherflower": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Overworld culinary herb reference"
+    },
+    "occultism:datura_seeds": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:wheat; Seed category default"
+    },
+    "occultism:demonic_meat": {
+      "score": 1.5,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:beef; Summoned Overworld meat; namespace alone does not imply a dimension"
+    },
+    "aether:swet_ball": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "approved_default:minecraft:egg; Aether gelatin category default"
+    },
+    "aether:aechor_petal": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "approved_default:minecraft:kelp; Aether culinary petal default"
+    },
+    "aether:blue_gummy_swet": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "approved_default:minecraft:honey_bottle; Dropped candy; raw-source default"
+    },
+    "aether:golden_gummy_swet": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.2,
+      "source": "approved_default:minecraft:honey_bottle; Dropped candy; raw-source default"
+    },
+    "large_meals:raw_mutton_rack": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:mutton; Whole dropped rack; unmeasured acquisition cost defaults to S/W=1"
+    },
+    "alexsmobs:emu_egg": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:egg; category reference"
+    },
+    "alexsmobs:triops_eggs": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "category_reference:minecraft:egg; category reference"
+    },
+    "alexsmobs:banana_peel": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:apple; Culinary fruit peel default"
+    },
+    "netherexp:nightspores": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:brown_mushroom; Nether culinary fungus"
+    },
+    "netherexp:lightspores": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:brown_mushroom; Nether culinary fungus"
+    },
+    "minecraft:twisting_vines": {
+      "score": 0.3,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:kelp; Nether culinary plants"
+    },
+    "minecraft:warped_roots": {
+      "score": 0.3,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:kelp; Nether culinary plants"
+    },
+    "minecraft:moss_block": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Culinary moss input default"
+    },
+    "minecraft:wither_rose": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Culinary herb default; original effects remain"
+    },
+    "candlelight:rose": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Culinary herb default; original effects remain"
+    },
+    "ars_nouveau:magebloom": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Culinary herb default; original effects remain"
+    },
+    "regions_unexplored:meadow_sage": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Culinary herb default; original effects remain"
+    },
+    "minecraft:oak_leaves": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:kelp; Tea leaf category default, not directly edible"
+    },
+    "dungeonsdelight:sculk_polyp": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:brown_mushroom; Culinary sculk culture; no usable seed for the sculk extraction route"
+    },
+    "minecraft:rose_bush": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:carrot; Culinary flower or root input default"
+    },
+    "trailandtales_delight:pitcher_plant": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:carrot; Culinary flower or root input default"
+    },
+    "minecraft:wheat_seeds": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:wheat; Culinary seed default; fixed seed baseline also remains primary when milling flour"
+    },
+    "eternal_starlight:jinglestem_sapling": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:carrot; Starlight dimension culinary plants; progression and hostile biome access"
+    },
+    "eternal_starlight:orbflora": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:carrot; Starlight dimension culinary plants; progression and hostile biome access"
+    },
+    "eternal_starlight:orbflora_light": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:carrot; Starlight dimension culinary plants; progression and hostile biome access"
+    },
+    "eternal_starlight:lumenstem": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:carrot; Starlight dimension culinary plants; progression and hostile biome access"
+    },
+    "eternal_starlight:jingling_pickle": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:carrot; Starlight dimension culinary plants; progression and hostile biome access"
+    },
+    "eternal_starlight:torreya_vines": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:carrot; Starlight dimension culinary plants; progression and hostile biome access"
+    },
+    "minecraft:crimson_roots": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "approved_default:minecraft:carrot; Nether culinary root reference"
+    },
+    "trailandtales_delight:cherry_petal": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:carrot; Culinary petal default"
+    },
+    "farmersdelight:brown_mushroom_colony": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:brown_mushroom; Harvested culinary colony unit; approved default"
+    },
+    "farmersdelight:red_mushroom_colony": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:brown_mushroom; Harvested culinary colony unit; approved default"
+    },
+    "mynethersdelight:crimson_fungus_colony": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "approved_default:minecraft:brown_mushroom; Harvested Nether culinary colony unit; approved default"
+    },
+    "mynethersdelight:warped_fungus_colony": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "approved_default:minecraft:brown_mushroom; Harvested Nether culinary colony unit; approved default"
+    },
+    "mynethersdelight:hoglin_hide": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "approved_default:minecraft:porkchop; Pork skin included in the stuffed hoglin, meat ingredient category"
+    },
+    "undergarden:goo_ball": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.3,
+      "source": "approved_default:minecraft:honey_bottle; Edible goo sweet/gel category; Undergarden hostile progression"
+    },
+    "netherexp:nether_pizza_slice": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:rabbit_stew; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "occultism:beaver_nugget": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:cooked_porkchop; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "occultism:sweet_honey_heart": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:honey_bottle; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "alexsmobs:shrimp_fried_rice": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:rabbit_stew; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "alexsmobs:rainbow_jelly": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:honey_bottle; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "undergardendelight:droopfruit_popsicle": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:melon_slice; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "undergardendelight:blisterberry_popsicle": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:sweet_berries; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "undergardendelight:gloomper_fresh_salad": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:carrot; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "undergardendelight:mogmoss_brew": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:brown_mushroom; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "undergardendelight:droopfruit_custard": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:milk_bucket; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "undergardendelight:gooey_brew": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:honey_bottle; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "dungeonsdelight:candied_silverfish_sucker": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:honey_bottle; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "dungeonsdelight:candied_vex_sucker": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:honey_bottle; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "dungeonsdelight:cooked_marbled_meat": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:cooked_beef; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "aethersdelight:roast_moa": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:cooked_chicken; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "mynethersdelight:enchanted_golden_egg": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:egg; confirmed single consumable, no active production route; prepared item, no extra dimension multiplier"
+    },
+    "minecraft:nether_wart": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "approved_default:minecraft:brown_mushroom; Nether cooking fungus used in chilidog; ingredient default"
+    },
+    "dungeonsdelight:carved_rotgourd": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:pumpkin; Edible carved gourd vessel; ingredient default"
+    },
+    "phantasm:pome": {
+      "score": 1.2,
+      "weight": 1,
+      "dimension_multiplier": 1.1,
+      "source": "category_reference:minecraft:apple; End fruit; pome loot table makes 3 to 6 slices"
+    },
+    "occultism:cursed_honey": {
+      "score": 1,
+      "weight": 1,
+      "dimension_multiplier": 1,
+      "source": "approved_default:minecraft:honey_bottle; Honey harvested from possessed bee; ritual display result is not a food production recipe"
+    },
+    "jadensnetherexpansiondelight:blue_scale_fungus_roll": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:mushroom_stew; confirmed single food, no active production route"
+    },
+    "jadensnetherexpansiondelight:red_scale_fungus_roll": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:minecraft:mushroom_stew; confirmed single food, no active production route"
+    },
+    "jadensnetherexpansiondelight:ochre_sauce": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:magic_food; explicit user decision: finished food growth 1, confirmed zero nutrition"
+    },
+    "jadensnetherexpansiondelight:pearlescent_sauce": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:magic_food; explicit user decision: finished food growth 1, confirmed zero nutrition"
+    },
+    "jadensnetherexpansiondelight:verdant_sauce": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:magic_food; explicit user decision: finished food growth 1, confirmed zero nutrition"
+    },
+    "mynethersdelight:tear_popsicle": {
+      "score": 1,
+      "weight": 1,
+      "source": "approved_default:magic_food; explicit user decision: finished food growth 1, confirmed zero nutrition"
+    }
+  },
+  "tag_defaults": {
+    "farm_and_charm:butter": {
+      "item": "farm_and_charm:butter"
+    },
+    "farm_and_charm:raw_bacon": {
+      "item": "farm_and_charm:bacon"
+    },
+    "candlelight:bowls": {
+      "item": "minecraft:bowl"
+    },
+    "c:rods/wooden": {
+      "item": "minecraft:stick"
+    },
+    "c:buckets/milk": {
+      "item": "minecraft:milk_bucket"
+    },
+    "c:foods/milk": {
+      "item": "aether:skyroot_milk_bucket"
+    },
+    "c:foods/fruit": {
+      "item": "minecraft:apple"
+    },
+    "candlelight:mushrooms": {
+      "item": "minecraft:brown_mushroom"
+    },
+    "candlelight:tomato_soups": {
+      "item": "farm_and_charm:simple_tomato_soup"
+    },
+    "candlelight:red_effect": {
+      "item": "vinery:red_wine"
+    },
+    "candlelight:white_effect": {
+      "item": "vinery:apple_wine"
+    },
+    "candlelight:all_effects": {
+      "item": "vinery:apple_wine"
+    },
+    "bakery:jam": {
+      "item": "bakery:strawberry_jam"
+    },
+    "c:ingots/copper": {
+      "item": "minecraft:copper_ingot"
+    },
+    "c:nuggets/gold": {
+      "item": "minecraft:gold_nugget"
+    },
+    "netherexp:cooked_hogham": {
+      "item": "netherexp:cooked_hogham"
+    },
+    "c:crops/crinoa": {
+      "item": "eternal_starlight:crinoa"
+    },
+    "eternal_starlight:algaleaves": {
+      "item": "eternal_starlight:algaleaves"
+    },
+    "eternal_starlight_delight:usable_pungency_fruit": {
+      "item": "eternal_starlight:pungency_fruit"
+    },
+    "c:foods/cooked_shadow_snail_meat": {
+      "item": "eternal_starlight:cooked_shadow_snail_meat"
+    },
+    "minersdelight:baked_cave_carrot": {
+      "item": "minersdelight:baked_cave_carrot"
+    },
+    "c:vegetables/cave_carrot": {
+      "item": "minersdelight:cave_carrot"
+    },
+    "c:foods/bat_wing": {
+      "item": "minersdelight:bat_wing"
+    },
+    "minersdelight:cooked_insect_meat": {
+      "item": "minersdelight:baked_spider_leg"
+    },
+    "minersdelight:raw_insect_meat": {
+      "item": "minersdelight:spider_leg"
+    },
+    "c:foods/cooked_squid": {
+      "item": "minersdelight:baked_squid"
+    },
+    "c:foods/tentacles": {
+      "item": "minersdelight:tentacles"
+    },
+    "undergardendelight:cooked_gwibling": {
+      "item": "undergarden:cooked_gwibling"
+    },
+    "undergardendelight:mogmoss": {
+      "item": "undergarden:mogmoss"
+    },
+    "undergardendelight:ditchbulb": {
+      "item": "undergarden:ditchbulb"
+    },
+    "undergardendelight:cooked_dweller": {
+      "item": "undergarden:dweller_steak"
+    },
+    "undergardendelight:raw_dweller": {
+      "item": "undergarden:raw_dweller_meat"
+    },
+    "undergardendelight:raw_gloomper": {
+      "item": "undergarden:raw_gloomper_leg"
+    },
+    "undergardendelight:undergarden_plants": {
+      "item": "undergarden:deepturf"
+    },
+    "undergarden:mushrooms": {
+      "item": "undergarden:indigo_mushroom"
+    },
+    "c:foods/boiled_egg": {
+      "item": "mynethersdelight:boiled_egg"
+    },
+    "mynethersdelight:boiled_egg_candidate": {
+      "item": "mynethersdelight:strider_egg"
+    },
+    "mynethersdelight:hot_spice": {
+      "item": "mynethersdelight:bullet_pepper"
+    },
+    "c:foods/raw_strider": {
+      "item": "mynethersdelight:strider_slice"
+    },
+    "c:foods/giant_tentacles": {
+      "item": "mynethersdelight:ghasta"
+    },
+    "c:foods/rice_pasta": {
+      "item": "mynethersdelight:ghasta"
+    },
+    "c:foods/raw_hoglin": {
+      "item": "mynethersdelight:hoglin_loin"
+    },
+    "c:foods/raw_ghast": {
+      "item": "mynethersdelight:ghasta"
+    },
+    "aether:moa_eggs": {
+      "item": "aether:blue_moa_egg"
+    },
+    "c:foods/raw_moa": {
+      "item": "aethersdelight:raw_moa"
+    },
+    "c:foods/vegetable/aether": {
+      "item": "aethersdelight:parsnip"
+    },
+    "dungeonsdelight:slime_balls": {
+      "item": "minecraft:slime_ball"
+    },
+    "dungeonsdelight:extracts": {
+      "item": "dungeonsdelight:spider_extract"
+    },
+    "dungeonsdelight:sea_plants": {
+      "item": "minecraft:kelp"
+    },
+    "dungeonsdelight:acidics": {
+      "item": "dungeonsdelight:spider_extract"
+    },
+    "dungeonsdelight:sculk_cheese": {
+      "item": "dungeonsdelight:wardenzola"
+    },
+    "dungeonsdelight:fleshes": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "dungeonsdelight:rubaboo_ingredients": {
+      "item": "minecraft:sweet_berries"
+    },
+    "dungeonsdelight:ancient_flora": {
+      "item": "minecraft:torchflower"
+    },
+    "eternal_starlight_delight:usable_crinoa_dough_egg": {
+      "item": "minecraft:egg"
+    },
+    "c:foods/crinoa_bread": {
+      "item": "eternal_starlight_delight:crinoa_bread"
+    },
+    "c:foods/raw_aurora_deer_steak": {
+      "item": "eternal_starlight:aurora_deer_steak"
+    },
+    "eternal_starlight_delight:starlight_raw_fishes": {
+      "item": "eternal_starlight:luminofish"
+    },
+    "c:foods/raw_ratlin_meat": {
+      "item": "eternal_starlight:ratlin_meat"
+    },
+    "trailandtales_delight:ancient_seeds": {
+      "item": "minecraft:torchflower_seeds"
+    },
+    "c:raw_materials/aethersent": {
+      "item": "eternal_starlight:raw_aethersent"
+    },
+    "c:gems/starcore": {
+      "item": "eternal_starlight:starcore"
+    },
+    "c:raw_materials/amaramber": {
+      "item": "eternal_starlight:raw_amaramber"
+    },
+    "c:crops/datura": {
+      "item": "occultism:datura"
+    },
+    "c:seeds/datura": {
+      "item": "occultism:datura_seeds"
+    },
+    "minecraft:leaves": {
+      "item": "minecraft:oak_leaves"
+    },
+    "dungeonsdelight:monster_foods": {
+      "item": "dungeonsdelight:devilish_eggs"
+    },
+    "c:foods/squid": {
+      "item": "minersdelight:squid"
+    },
+    "brewery:beer": {
+      "item": "brewery:beer_wheat"
+    },
+    "bakery:chocolate": {
+      "item": "bakery:chocolate_truffle"
+    },
+    "farm_and_charm:raw_beef": {
+      "item": "minecraft:beef"
+    },
+    "farm_and_charm:cooked_beef": {
+      "item": "minecraft:cooked_beef"
+    },
+    "mlmetabolism:bakery_filling": {
+      "item": "bakery:strawberry_jam"
+    },
+    "mlmetabolism:fondue_bread": {
+      "item": "minecraft:bread"
+    },
+    "mlmetabolism:fondue_cheese_portion": {
+      "item": "meadow:cheese_slice"
+    }
+  },
+  "excluded_items": [
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:lapis_lazuli",
+    "minecraft:redstone",
+    "minecraft:glowstone_dust",
+    "minecraft:blaze_rod",
+    "minecraft:blaze_powder",
+    "minecraft:feather",
+    "minecraft:arrow",
+    "minecraft:snowball",
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:amethyst_shard",
+    "minecraft:echo_shard",
+    "aether:skyroot_stick",
+    "minersdelight:copper_cup",
+    "farmersdelight:canvas",
+    "eternal_starlight:raw_aethersent",
+    "eternal_starlight:starcore",
+    "eternal_starlight:raw_amaramber",
+    "trailandtales_delight:pottery_bowl",
+    "minecraft:wind_charge",
+    "minecraft:breeze_rod",
+    "minecraft:ghast_tear",
+    "minecraft:gunpowder",
+    "minecraft:flint",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:clay_ball",
+    "netherexp:wisp_bottle",
+    "netherexp:banshee_powder",
+    "netherexp:ochre_frogmist",
+    "netherexp:pearlescent_frogmist",
+    "netherexp:verdant_frogmist",
+    "alexsmobs:stink_bottle",
+    "minecraft:soul_sand",
+    "minecraft:gold_block",
+    "minecraft:diamond_block",
+    "minecraft:fire_charge",
+    "minecraft:amethyst_cluster",
+    "minecraft:podzol",
+    "aether:holystone",
+    "aether:golden_amber",
+    "deep_aether:bio_crystal",
+    "ars_nouveau:abjuration_essence",
+    "ars_nouveau:fire_essence",
+    "ars_nouveau:water_essence",
+    "ars_nouveau:earth_essence",
+    "bakery:tray",
+    "eternal_starlight:shadow_snail_shell",
+    "eternal_starlight:deepsilver_ingot",
+    "eternal_starlight:starfire",
+    "netherexp:banshee_rod",
+    "minecraft:green_dye",
+    "minecraft:cyan_dye",
+    "minecraft:bamboo",
+    "minecraft:lava_bucket",
+    "minecraft:skeleton_skull",
+    "mynethersdelight:strider_rock",
+    "trailandtales_delight:sniffer_eggshell",
+    "aether:skyroot_bucket",
+    "mynethersdelight:powder_cannon",
+    "eternal_starlight_delight:ether_bottle",
+    "netherexp:antidote",
+    "netherexp:grenade_antidote",
+    "supplementaries:soap",
+    "aether:healing_stone",
+    "aether:ambrosium_shard",
+    "aether:skyroot_poison_bucket",
+    "aether:skyroot_remedy_bucket",
+    "deep_aether:poison_bucket",
+    "deep_aether:remedy_bucket",
+    "undergarden:rogdorium",
+    "undergarden:rogdorium_nugget",
+    "ars_nouveau:potion_flask",
+    "ars_nouveau:potion_flask_amplify",
+    "ars_nouveau:potion_flask_extend_time",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion",
+    "create:sand_paper",
+    "create:red_sand_paper",
+    "dungeonsdelight:logo_item",
+    "mlmetabolism:example_item",
+    "eternal_starlight:ether_bucket",
+    "thirstwastaken2:waterskin",
+    "thirstwastaken2:copper_canteen",
+    "thirstwastaken2:iron_flask",
+    "thirstwastaken2:diamond_flask",
+    "thirstwastaken2:netherite_flask",
+    "minecraft:white_dye",
+    "minecraft:orange_dye",
+    "minecraft:magenta_dye",
+    "minecraft:light_blue_dye",
+    "minecraft:yellow_dye",
+    "minecraft:lime_dye",
+    "minecraft:pink_dye",
+    "minecraft:gray_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:purple_dye",
+    "minecraft:blue_dye",
+    "minecraft:brown_dye",
+    "minecraft:red_dye",
+    "minecraft:black_dye",
+    "bakery:jar"
+  ],
+  "excluded_byproducts": [
+    "farmersdelight:canvas",
+    "undergarden:blood_mushroom_cap",
+    "trailandtales_delight:crystal_crabapple_seeds"
+  ],
+  "chance_output_policy": "expected",
+  "preserve_fixed_outputs": true,
+  "brewery_batch_portions": 2,
+  "notes": [
+    "User approved expected yields (3 + 50% of 1 = 3.5), retaining fixed baselines while filling only missing outputs, and a two-serving Brewery standard batch. Fixed-output exceptions are audited and are not a strict whole-recipe conservation claim.",
+    "User approved normal Bakery outputs, extra PERFECT_JAM servings reuse profiles; cornet uses four shells + one filling for four outputs, jam roll one sheet + one filling for five outputs; filling representative is strawberry jam.",
+    "Hoglin allocation approved: 2 ears each 1/20, 1 snout + 4 ham + 4 meat each 1/10 of the whole dish.",
+    "Explicit nonfood bypasses all metabolism settlement, history and discovery; no dose or serving accounting. Milk cup uses approved historical 1000 mB baseline, not an active filling recipe."
+  ],
+  "bakery_normal_output_baseline": true,
+  "baseline_recipes": [
+    {
+      "id": "mlmetabolism:baseline/bakery/cornet",
+      "ingredients": [
+        {
+          "item": "bakery:cornet_shell",
+          "count": 4
+        },
+        {
+          "tag": "mlmetabolism:bakery_filling"
+        }
+      ],
+      "result": {
+        "id": "bakery:cornet",
+        "count": 4
+      },
+      "source": "approved full tray baseline; normal output, bonus servings reuse profile"
+    },
+    {
+      "id": "mlmetabolism:baseline/bakery/jam_roll",
+      "ingredients": [
+        {
+          "item": "bakery:sponge_sheet"
+        },
+        {
+          "tag": "mlmetabolism:bakery_filling"
+        }
+      ],
+      "result": {
+        "id": "bakery:jam_roll",
+        "count": 5
+      },
+      "source": "verified normal five-slice roll; approved filling representative"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/roast_ear",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.05
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:roast_ear",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/plate_of_stuffed_hoglin_snout",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.1
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:plate_of_stuffed_hoglin_snout",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/plate_of_stuffed_hoglin_ham",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.1
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:plate_of_stuffed_hoglin_ham",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/plate_of_stuffed_hoglin",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.1
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:plate_of_stuffed_hoglin",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:compat/nether/cold_striderloaf",
+      "ingredient": {
+        "item": "mynethersdelight:striderloaf"
+      },
+      "result": {
+        "id": "mynethersdelight:cold_striderloaf",
+        "count": 1
+      },
+      "source": "StriderloafBlock.randomTick preserves SERVINGS when changing temperature"
+    },
+    {
+      "id": "mlmetabolism:compat/meadow/fondue_cheese_stick",
+      "ingredients": [
+        {
+          "tag": "mlmetabolism:fondue_bread"
+        },
+        {
+          "tag": "mlmetabolism:fondue_cheese_portion"
+        }
+      ],
+      "result": {
+        "id": "meadow:cheese_stick",
+        "count": 1
+      },
+      "source": "FonduePotBlock consumes one bread and takePortion(); wheels melt to four portions, pieces to one. Fixed representatives follow approved Tag rule."
+    },
+    {
+      "id": "mlmetabolism:compat/phantasm/pome_harvest",
+      "ingredient": {
+        "item": "phantasm:pome"
+      },
+      "result": {
+        "id": "phantasm:pome_slice",
+        "count": 4.5
+      },
+      "source": "pome block loot table, uniform 3..6 rolls without Silk Touch; approved expected yield 4.5"
+    },
+    {
+      "id": "mlmetabolism:compat/undergarden/stuffed_gloomgourd",
+      "ingredient": {
+        "item": "undergardendelight:stuffed_gloomgourd"
+      },
+      "result": {
+        "id": "undergardendelight:stuffed_gloomgourd_bowl",
+        "count": 4
+      },
+      "source": "Four native InteractProcedure stages, one bowl each, final stage removes block"
+    },
+    {
+      "id": "mlmetabolism:compat/minersdelight/milk_cup_approved",
+      "ingredient": {
+        "item": "minecraft:milk_bucket"
+      },
+      "result": {
+        "id": "minersdelight:milk_cup",
+        "count": 1
+      },
+      "source": "approved historical-design baseline: one cup = 1000 mB milk, from bundled old-format Create recipe; no active survival acquisition route verified"
+    }
+  ]
+}

@@ -51,7 +51,8 @@ public record FoodProfile(double score, double weight, double growthXp, String s
         tag.putString("source", source);
         tag.putString("status", status);
         tag.putString("nutrition_status", nutritionStatus);
-        tag.putString("nutrition_source", nutrition.isPresent() ? "manual" : "not_calculated");
+        // Detailed independent source/recipe lives in the same SavedData nutrition_profiles table.
+        tag.putString("nutrition_source", nutrition.isPresent() ? "nutrition_profiles" : "not_calculated");
         tag.putString("unit", "one_complete_item");
         tag.putString("recipe", recipeId);
         tag.putDouble("multiplier", multiplier);
@@ -111,12 +112,25 @@ public record FoodProfile(double score, double weight, double growthXp, String s
     }
 
     public record Nutrition(double carbohydrates, double protein, double fat, double vitamins, double otherKcal) {
+        public static final Nutrition ZERO = new Nutrition(0, 0, 0, 0, 0);
         public Nutrition {
             for (double value : new double[]{carbohydrates, protein, fat, vitamins, otherKcal}) {
                 if (!Double.isFinite(value) || value < 0.0) throw new IllegalArgumentException("Invalid nutrition");
             }
+            if (!Double.isFinite(4 * carbohydrates + 4 * protein + 9 * fat + otherKcal))
+                throw new IllegalArgumentException("Nutrition energy overflow");
         }
-        CompoundTag save() {
+        public double macroKcal() { return 4 * carbohydrates + 4 * protein + 9 * fat; }
+        public Nutrition plus(Nutrition value) {
+            return new Nutrition(carbohydrates + value.carbohydrates, protein + value.protein,
+                    fat + value.fat, vitamins + value.vitamins, otherKcal + value.otherKcal);
+        }
+        public Nutrition times(double portion) {
+            if (!Double.isFinite(portion) || portion < 0) throw new IllegalArgumentException("Invalid nutrition portion");
+            return new Nutrition(carbohydrates * portion, protein * portion, fat * portion,
+                    vitamins * portion, otherKcal * portion);
+        }
+        public CompoundTag save() {
             CompoundTag tag = new CompoundTag();
             tag.putDouble("carbohydrates_g", carbohydrates);
             tag.putDouble("protein_g", protein);
@@ -125,7 +139,7 @@ public record FoodProfile(double score, double weight, double growthXp, String s
             tag.putDouble("other_kcal", otherKcal);
             return tag;
         }
-        static Nutrition load(CompoundTag tag) {
+        public static Nutrition load(CompoundTag tag) {
             for (String field : List.of("carbohydrates_g", "protein_g", "fat_g", "vitamins", "other_kcal")) {
                 if (!tag.contains(field, Tag.TAG_DOUBLE)) throw new IllegalArgumentException("Missing nutrition " + field);
             }

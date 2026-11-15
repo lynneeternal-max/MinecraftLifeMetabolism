@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "description": "Independent nutrition Tag representatives for the approved modpack baseline groups (2026-11-15). Values resolve from nutrition items and recipes, never from growth scores or hunger.",
+  "tags": {
+    "c:crops/corn": {"item": "farm_and_charm:corn"},
+    "c:grains/corn": {"item": "farm_and_charm:corn"},
+    "farm_and_charm:corn": {"item": "farm_and_charm:corn"},
+    "c:crops/barley": {"item": "farm_and_charm:barley"},
+    "c:grains/barleys": {"item": "farm_and_charm:barley"},
+    "farm_and_charm:barley": {"item": "farm_and_charm:barley"},
+    "c:crops/oat": {"item": "farm_and_charm:oat"},
+    "c:grains/oats": {"item": "farm_and_charm:oat"},
+    "farm_and_charm:oat": {"item": "farm_and_charm:oat"},
+    "c:crops/strawberry": {"item": "farm_and_charm:strawberry"},
+    "c:strawberries": {"item": "farm_and_charm:strawberry"},
+    "c:strawberry": {"item": "farm_and_charm:strawberry"},
+    "farm_and_charm:strawberry": {"item": "farm_and_charm:strawberry"},
+    "c:crops/lettuce": {"item": "farm_and_charm:lettuce"},
+    "c:grapes": {"item": "vinery:red_grape"},
+    "vinery:red_grape": {"item": "vinery:red_grape"},
+    "vinery:white_grape": {"item": "vinery:white_grape"},
+    "c:crops/hops": {"item": "brewery:hops"},
+    "c:seeds/hops": {"item": "brewery:hops"},
+    "meadow:milk": {"item": "meadow:wooden_milk_bucket"},
+    "meadow:wooden_milk_bucket": {"item": "meadow:wooden_milk_bucket"},
+    "c:salt": {"item": "meadow:alpine_salt"},
+    "c:salts": {"item": "meadow:alpine_salt"},
+    "c:cheese": {"item": "meadow:cheese_slice"},
+    "meadow:cheese": {"item": "meadow:cheese_slice"},
+    "candlelight:cheeses": {"item": "meadow:cheese_slice"},
+    "dungeonsdelight:raw_ghast": {"item": "dungeonsdelight:ghast_tentacle"}
+  },
+  "notes": [
+    "Salt has an explicit zero nutrition vector in the approved nutrition baseline; unknown seasonings are not automatically zero.",
+    "The Meadow cheese-slice representative remains recipe-derived, including actual milk and rennet quantities.",
+    "The Dungeons Delight raw-ghast Tag is priced as the approved whole tentacle despite also accepting calamari; this deliberate fixed-Tag convention does not establish strict per-member portion conservation."
+  ]
+}

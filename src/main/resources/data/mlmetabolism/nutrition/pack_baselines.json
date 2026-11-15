@@ -1,0 +1,372 @@
+{
+  "format_version": 1,
+  "description": "Independent user-approved 2026-11-15 gameplay nutrition baselines. Design grams/points copied from the approved reference at adoption, not inferred from hunger or growth. Edit independently of growth.",
+  "items": {
+    "farm_and_charm:corn": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "other_kcal": 0
+    },
+    "farm_and_charm:barley": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "other_kcal": 0
+    },
+    "farm_and_charm:oat": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "other_kcal": 0
+    },
+    "farm_and_charm:strawberry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "farm_and_charm:lettuce": {
+      "carbohydrates_g": 10,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 6,
+      "other_kcal": 0
+    },
+    "farm_and_charm:tomato": {
+      "carbohydrates_g": 8,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "farm_and_charm:onion": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 2,
+      "other_kcal": 0
+    },
+    "vinery:red_grape": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:white_grape": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:savanna_grapes_red": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:savanna_grapes_white": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:taiga_grapes_red": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:taiga_grapes_white": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:jungle_grapes_red": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:jungle_grapes_white": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "vinery:cherry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "farm_and_charm:wild_nettle": {
+      "carbohydrates_g": 1,
+      "protein_g": 0.3,
+      "fat_g": 0,
+      "vitamins": 0.6,
+      "other_kcal": 0
+    },
+    "farm_and_charm:wild_ribwort": {
+      "carbohydrates_g": 1,
+      "protein_g": 0.3,
+      "fat_g": 0,
+      "vitamins": 0.6,
+      "other_kcal": 0
+    },
+    "brewery:hops": {
+      "carbohydrates_g": 1,
+      "protein_g": 0.3,
+      "fat_g": 0,
+      "vitamins": 0.6,
+      "other_kcal": 0
+    },
+    "meadow:raw_buffalo_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "other_kcal": 0
+    },
+    "meadow:wooden_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:wooden_sheep_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:wooden_buffalo_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:wooden_goat_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:wooden_warped_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:wooden_grain_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:wooden_amethyst_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0
+    },
+    "meadow:alpine_salt": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0
+    },
+    "dungeonsdelight:spider_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "other_kcal": 0
+    },
+    "dungeonsdelight:ghast_tentacle": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "other_kcal": 0
+    },
+    "dungeonsdelight:marbled_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "other_kcal": 0
+    },
+    "vinery:rotten_cherry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0
+    },
+    "farm_and_charm:rotten_tomato": {
+      "carbohydrates_g": 8,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 4,
+      "other_kcal": 0
+    }
+  },
+  "baseline_references": {
+    "farm_and_charm:corn": {
+      "item": "minecraft:wheat",
+      "fraction": 1
+    },
+    "farm_and_charm:barley": {
+      "item": "minecraft:wheat",
+      "fraction": 1
+    },
+    "farm_and_charm:oat": {
+      "item": "minecraft:wheat",
+      "fraction": 1
+    },
+    "farm_and_charm:strawberry": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "farm_and_charm:lettuce": {
+      "item": "farmersdelight:cabbage",
+      "fraction": 1
+    },
+    "farm_and_charm:tomato": {
+      "item": "farmersdelight:tomato",
+      "fraction": 1
+    },
+    "farm_and_charm:onion": {
+      "item": "farmersdelight:onion",
+      "fraction": 1
+    },
+    "vinery:red_grape": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:white_grape": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:savanna_grapes_red": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:savanna_grapes_white": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:taiga_grapes_red": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:taiga_grapes_white": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:jungle_grapes_red": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:jungle_grapes_white": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "vinery:cherry": {
+      "item": "minecraft:sweet_berries",
+      "fraction": 1
+    },
+    "farm_and_charm:wild_nettle": {
+      "item": "farmersdelight:cabbage",
+      "fraction": 0.1
+    },
+    "farm_and_charm:wild_ribwort": {
+      "item": "farmersdelight:cabbage",
+      "fraction": 0.1
+    },
+    "brewery:hops": {
+      "item": "farmersdelight:cabbage",
+      "fraction": 0.1
+    },
+    "meadow:raw_buffalo_meat": {
+      "item": "minecraft:beef",
+      "fraction": 1
+    },
+    "meadow:wooden_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:wooden_sheep_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:wooden_buffalo_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:wooden_goat_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:wooden_warped_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:wooden_grain_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:wooden_amethyst_milk_bucket": {
+      "item": "minecraft:milk_bucket",
+      "fraction": 1
+    },
+    "meadow:alpine_salt": {
+      "policy": "approved non-food seasoning: zero tracked nutrients"
+    },
+    "dungeonsdelight:spider_meat": {
+      "item": "minecraft:chicken",
+      "fraction": 1
+    },
+    "dungeonsdelight:ghast_tentacle": {
+      "item": "minecraft:cod",
+      "fraction": 1
+    },
+    "dungeonsdelight:marbled_meat": {
+      "item": "minecraft:beef",
+      "fraction": 1
+    },
+    "vinery:rotten_cherry": {
+      "item": "vinery:cherry",
+      "fraction": 1,
+      "policy": "same macros as fresh; negative effects retained"
+    },
+    "farm_and_charm:rotten_tomato": {
+      "item": "farm_and_charm:tomato",
+      "fraction": 1,
+      "policy": "same macros as fresh; negative effects retained"
+    }
+  }
+}

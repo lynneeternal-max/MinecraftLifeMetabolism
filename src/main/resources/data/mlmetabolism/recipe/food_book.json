@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ { "item": "minecraft:book" }, { "item": "minecraft:cake" } ],
+  "result": { "id": "mlmetabolism:food_book", "count": 1 }
+}

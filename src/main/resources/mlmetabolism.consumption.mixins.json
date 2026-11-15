@@ -4,8 +4,7 @@
   "package": "com.metabolism.metabolismmod.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ConsumptionCakeMixin",
-    "ConsumptionFarmersPieMixin"
+    "ConsumptionCakeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

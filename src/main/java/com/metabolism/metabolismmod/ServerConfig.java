@@ -5,6 +5,17 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class ServerConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    private static final ModConfigSpec.IntValue HISTORY_CAPACITY = BUILDER
+            .defineInRange("repetition.history_capacity", 8, 1, 256);
+    private static final ModConfigSpec.ConfigValue<java.util.List<? extends Double>> TIME_MULTIPLIERS = BUILDER
+            .comment("Use-time multipliers indexed by recent same-ID count. The last entry covers all higher counts.")
+            .defineList("repetition.time_multipliers", java.util.List.of(1.0, 1.18, 1.36, 1.54, 1.72, 1.90, 2.08, 2.25, 2.25),
+                    () -> 2.25, value -> value instanceof Number number && Double.isFinite(number.doubleValue()) && number.doubleValue() >= 1);
+    private static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> TIME_BLACKLIST = BUILDER
+            .comment("Time-only exemptions: item IDs, item[potion=namespace:potion], or @plain_water (verified vanilla/Thirst water content). Water does not alter the history.")
+            .defineListAllowEmpty("repetition.time_fatigue_blacklist", java.util.List.of("@plain_water"),
+                    () -> "minecraft:potion[potion=minecraft:water]", TimeFatigue::validRule);
+
     private static final ModConfigSpec.DoubleValue INITIAL_MAX_HEALTH =
             BUILDER.defineInRange("health.initial_max_health", 6.0, 1.0, 1024.0);
     private static final ModConfigSpec.DoubleValue GROWTH_A = BUILDER
@@ -36,7 +47,41 @@ public class ServerConfig {
     private static final ModConfigSpec.BooleanValue GROWTH_SOUND = BUILDER
             .comment("Play the level-up sound to the player when a growth heart is completed.")
             .define("notifications.growth_sound", true);
+    private static final ModConfigSpec.IntValue NUTRITION_DAY_LENGTH = BUILDER
+            .comment("Nutrition day in overworld dayTime ticks. Default 24000 matches /time query day and Typewriter Daycounter; sleep and time commands advance this calendar. Use a new test world when changing the calendar.")
+            .worldRestart().defineInRange("nutrition.day_length", 24000, 20, Integer.MAX_VALUE);
+    private static final ModConfigSpec.IntValue NUTRITION_DAY_OFFSET = BUILDER
+            .comment("Daylight settlement offset, reduced modulo day_length. Default 0 settles at dawn. Non-default calendars may differ from the day counter. Use a new test world when changing the calendar.")
+            .worldRestart().defineInRange("nutrition.day_offset", 0, 0, Integer.MAX_VALUE);
+    private static final ModConfigSpec.DoubleValue MINIMUM_KCAL = BUILDER
+            .comment("Initial gameplay balance value, not a real-world dietary recommendation.")
+            .defineInRange("nutrition.minimum_daily_kcal", 1200.0, 1.0, 1.0e12);
+    private static final ModConfigSpec.DoubleValue VITAMIN_TARGET = BUILDER
+            .defineInRange("nutrition.daily_vitamin_target", 10.0, 0.01, 1.0e12);
+    private static final ModConfigSpec.BooleanValue INCLUDE_OTHER_KCAL = BUILDER
+            .define("nutrition.include_other_kcal_in_minimum", false);
+    private static final ModConfigSpec.BooleanValue BALANCED_ENABLED = BUILDER.define("balanced_diet.enabled", true);
+    private static final ModConfigSpec.IntValue REWARD_DURATION = BUILDER
+            .comment("Reward lifetime measured in daylight ticks from the qualified day's ending boundary; sleep and time commands also advance its expiry.")
+            .defineInRange("balanced_diet.effect_duration", 24000, 1, Integer.MAX_VALUE);
+    private static final ModConfigSpec.IntValue HASTE_LEVEL = BUILDER.defineInRange("balanced_diet.haste_amplifier", 1, 0, 10);
+    private static final ModConfigSpec.IntValue SPEED_LEVEL = BUILDER.defineInRange("balanced_diet.speed_amplifier", 0, 0, 10);
+    private static final ModConfigSpec.IntValue RESISTANCE_LEVEL = BUILDER.defineInRange("balanced_diet.resistance_amplifier", 1, 0, 10);
     public static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static int historyCapacity() { return HISTORY_CAPACITY.get(); }
+    public static java.util.List<? extends Number> timeMultipliers() { return TIME_MULTIPLIERS.get(); }
+    public static java.util.List<? extends String> timeFatigueBlacklist() { return TIME_BLACKLIST.get(); }
+
+    public static com.metabolism.metabolismmod.nutrition.DailyNutrition.Rules nutritionRules() {
+        return new com.metabolism.metabolismmod.nutrition.DailyNutrition.Rules(NUTRITION_DAY_LENGTH.get(),
+                NUTRITION_DAY_OFFSET.get() % NUTRITION_DAY_LENGTH.get(), MINIMUM_KCAL.get(), VITAMIN_TARGET.get(),
+                INCLUDE_OTHER_KCAL.get(), REWARD_DURATION.get());
+    }
+    public static boolean balancedDietEnabled() { return BALANCED_ENABLED.get(); }
+    public static int hasteAmplifier() { return HASTE_LEVEL.get(); }
+    public static int speedAmplifier() { return SPEED_LEVEL.get(); }
+    public static int resistanceAmplifier() { return RESISTANCE_LEVEL.get(); }
 
     public static double getInitialMaxHealth() {
         return INITIAL_MAX_HEALTH.get();

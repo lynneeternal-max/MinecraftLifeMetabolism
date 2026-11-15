@@ -17,6 +17,8 @@ final class FoodDatabaseSavedData extends SavedData {
     private static final Factory<FoodDatabaseSavedData> FACTORY =
             new Factory<>(FoodDatabaseSavedData::new, FoodDatabaseSavedData::load);
     private Map<ResourceLocation, FoodProfile> profiles = Map.of();
+    private Map<ResourceLocation, NutritionResolver.Entry> nutritionProfiles = Map.of();
+    private java.util.Set<String> excludedGrowthItems = java.util.Set.of();
     private List<String> issues = List.of();
     private String buildId = "";
     private String fingerprint = "";
@@ -29,14 +31,19 @@ final class FoodDatabaseSavedData extends SavedData {
     }
 
     Map<ResourceLocation, FoodProfile> profiles() { return ready ? profiles : Map.of(); }
+    Map<ResourceLocation, NutritionResolver.Entry> nutritionProfiles() { return ready ? nutritionProfiles : Map.of(); }
+    boolean isGrowthExcluded(ResourceLocation id) { return ready && !profiles.containsKey(id) && excludedGrowthItems.contains(id.toString()); }
     List<String> issues() { return issues; }
     int unresolved() { return unresolved; }
     boolean ready() { return ready; }
     String buildId() { return buildId; }
 
-    void publish(Map<ResourceLocation, FoodProfile> newProfiles, List<String> newIssues,
+    void publish(Map<ResourceLocation, FoodProfile> newProfiles, Map<ResourceLocation, NutritionResolver.Entry> newNutrition,
+                 java.util.Set<String> newExcludedGrowthItems, List<String> newIssues,
                  String newBuildId, String newFingerprint, int newUnresolved) {
         profiles = Map.copyOf(newProfiles);
+        nutritionProfiles = Map.copyOf(newNutrition);
+        excludedGrowthItems = java.util.Set.copyOf(newExcludedGrowthItems);
         issues = List.copyOf(newIssues);
         buildId = newBuildId;
         fingerprint = newFingerprint;
@@ -57,6 +64,12 @@ final class FoodDatabaseSavedData extends SavedData {
             profiles.put(ResourceLocation.parse(id), FoodProfile.load(entries.getCompound(id)));
         }
         data.profiles = Map.copyOf(profiles);
+        Map<ResourceLocation, NutritionResolver.Entry> nutrients = new TreeMap<>();
+        CompoundTag nutrition = tag.getCompound("nutrition_profiles");
+        for (String id : nutrition.getAllKeys())
+            nutrients.put(ResourceLocation.parse(id), NutritionResolver.Entry.load(nutrition.getCompound(id)));
+        data.nutritionProfiles = Map.copyOf(nutrients);
+        data.excludedGrowthItems = java.util.Set.copyOf(FoodProfile.readStrings(tag, "excluded_growth_items"));
         data.issues = FoodProfile.readStrings(tag, "issues");
         data.buildId = tag.getString("build_id");
         data.fingerprint = tag.getString("input_fingerprint");
@@ -72,10 +85,14 @@ final class FoodDatabaseSavedData extends SavedData {
         tag.putString("input_fingerprint", fingerprint);
         tag.putInt("unresolved_count", unresolved);
         tag.put("issues", FoodProfile.strings(issues));
+        tag.put("excluded_growth_items", FoodProfile.strings(excludedGrowthItems.stream().sorted().toList()));
         CompoundTag entries = new CompoundTag();
         profiles.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
                 entries.put(entry.getKey().toString(), entry.getValue().save()));
         tag.put("profiles", entries);
+        CompoundTag nutrition = new CompoundTag();
+        nutritionProfiles.forEach((id, value) -> nutrition.put(id.toString(), value.save()));
+        tag.put("nutrition_profiles", nutrition);
         return tag;
     }
 }

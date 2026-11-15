@@ -1,0 +1,2098 @@
+{
+  "format_version": 1,
+  "description": "Independent category nutrition copied from vanilla references, without dimension or growth multipliers. Explicit sources remain inspectable.",
+  "items": {
+    "aether:white_apple": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "aether:blue_berry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "deep_aether:goldenleaf_berries": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "aethersdelight:raw_moa": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "aethersdelight:wing": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "deep_aether:raw_quail": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "aether:blue_moa_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "aether:white_moa_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "aether:black_moa_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "deep_aether:quail_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "aethersdelight:ginger": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "aethersdelight:parsnip": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "aethersdelight:leek": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "aethersdelight:peppermint_leaf": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "deep_aether:raw_aerglow_fish": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "aether:skyroot_milk_bucket": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "source": "category_default:minecraft:milk_bucket; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:lunar_berries": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:abyssal_fruit": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:lunaris_cactus_fruit": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:velvetumoss_ball": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:pungency_fruit": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:rookfish": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:luminofish": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:luminaris": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:aurora_deer_steak": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:ratlin_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:shadow_snail_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:seeker_tentacle": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:doomeden_carrion": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 4,
+      "vitamins": 0,
+      "source": "category_default:minecraft:rotten_flesh; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:rotten_ham": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 4,
+      "vitamins": 0,
+      "source": "category_default:minecraft:rotten_flesh; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:crinoa": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:starfire_bird_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:glowing_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:shining_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:bouldershroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:marimold": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:algaleaves": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:raw_dweller_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "undergarden:raw_gloomper_leg": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "undergarden:raw_gwibling": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "undergarden:blisterberry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "undergarden:rotten_blisterberry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "undergarden:gloomgourd": {
+      "carbohydrates_g": 30,
+      "protein_g": 3,
+      "fat_g": 1,
+      "vitamins": 5,
+      "source": "category_default:minecraft:pumpkin; nutrition_multiplier=1.0"
+    },
+    "undergarden:ditchbulb": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "undergarden:droopvine_item": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "undergarden:indigo_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergarden:veil_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergarden:ink_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergarden:blood_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergarden:puff_mushroom": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergarden:mogmoss": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:blue_mogmoss": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:deepturf": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "netherexp:hogham": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 20,
+      "vitamins": 1,
+      "source": "category_default:minecraft:porkchop; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:hoglin_loin": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 20,
+      "vitamins": 1,
+      "source": "category_default:minecraft:porkchop; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:strider_slice": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:ghasta": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "netherexp:wraithing_flesh": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 4,
+      "vitamins": 0,
+      "source": "category_default:minecraft:rotten_flesh; nutrition_multiplier=1.0"
+    },
+    "netherexp:cerebrage": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:bullet_pepper": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:strider_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "phantasm:pream_berry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "phantasm:oblifruit": {
+      "carbohydrates_g": 15,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:chorus_fruit; nutrition_multiplier=1.0"
+    },
+    "phantasm:behemoth_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "minersdelight:cave_carrot": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "minersdelight:bat_wing": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "minersdelight:spider_leg": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "minersdelight:arthropod": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:maggot": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "minersdelight:squid": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "minersdelight:glow_squid": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:lobster_tail": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:blobfish": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:raw_catfish": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:flying_fish": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "quark:crab_leg": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "minersdelight:silverfish_eggs": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "minersdelight:moss": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:banana": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "quark:ancient_fruit": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "regions_unexplored:hanging_earlight_fruit": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:moose_ribs": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:kangaroo_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:gongylidia": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:cosmic_cod": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "ars_nouveau:sourceberry_bush": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "regions_unexplored:salmonberry": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "regions_unexplored:duskmelon_slice": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "ars_nouveau:bombegranate_pod": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:silverfish_abdomen": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:sniffer_shank": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:brined_flesh": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 4,
+      "vitamins": 0,
+      "source": "category_default:minecraft:rotten_flesh; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:gritty_flesh": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 4,
+      "vitamins": 0,
+      "source": "category_default:minecraft:rotten_flesh; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:bogged_brain": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 4,
+      "vitamins": 0,
+      "source": "category_default:minecraft:rotten_flesh; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:creeperilla": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "minecraft:slime_ball": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "minecraft:magma_cream": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "minecraft:torchflower": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "minecraft:pitcher_plant": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "minecraft:torchflower_seeds": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "minecraft:pitcher_pod": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "minecraft:bone": {
+      "carbohydrates_g": 0,
+      "protein_g": 4,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:broth_bone; gameplay extractable nutrition, not real composition"
+    },
+    "minecraft:ink_sac": {
+      "carbohydrates_g": 0,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 0,
+      "source": "category_default:culinary_ink"
+    },
+    "minecraft:glow_ink_sac": {
+      "carbohydrates_g": 0,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 0,
+      "source": "category_default:culinary_ink; no nutritional glow bonus"
+    },
+    "dungeonsdelight:rotbulb": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:rotgourd": {
+      "carbohydrates_g": 30,
+      "protein_g": 3,
+      "fat_g": 1,
+      "vitamins": 5,
+      "source": "category_default:minecraft:pumpkin; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:ancient_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:volaille": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 8,
+      "vitamins": 1,
+      "source": "category_default:minecraft:chicken; nutrition_multiplier=1.0"
+    },
+    "undergarden:underbeans": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "undergarden:glitterkelp": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:gronglet": {
+      "carbohydrates_g": 25,
+      "protein_g": 2,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:potato; nutrition_multiplier=1.0"
+    },
+    "undergarden:amorous_bristle": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:butterbunch": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:shimmerweed": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:tall_shimmerweed": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "undergarden:engorged_blood_mushroom_cap": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergardendelight:ink_mushroom_colony": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "undergardendelight:greater_dweller_hamleg": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "undergardendelight:raw_gwibsteak": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 3,
+      "vitamins": 1,
+      "source": "category_default:minecraft:cod; nutrition_multiplier=1.0"
+    },
+    "trailandtales_delight:crystal_crabapple": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "trailandtales_delight:unripe_crystal_crabapple": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "trailandtales_delight:lantern_fruit": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "minecraft:sniffer_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:blossom_of_stars": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:nocturnal_millet": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:forgotten_nocturnal_millet": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:frozen_tube": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:starlight_flower": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "deep_aether:blue_squash": {
+      "carbohydrates_g": 30,
+      "protein_g": 3,
+      "fat_g": 1,
+      "vitamins": 5,
+      "source": "category_default:minecraft:pumpkin; nutrition_multiplier=1.0"
+    },
+    "deep_aether:green_squash": {
+      "carbohydrates_g": 30,
+      "protein_g": 3,
+      "fat_g": 1,
+      "vitamins": 5,
+      "source": "category_default:minecraft:pumpkin; nutrition_multiplier=1.0"
+    },
+    "deep_aether:purple_squash": {
+      "carbohydrates_g": 30,
+      "protein_g": 3,
+      "fat_g": 1,
+      "vitamins": 5,
+      "source": "category_default:minecraft:pumpkin; nutrition_multiplier=1.0"
+    },
+    "ars_nouveau:mendosteen_pod": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "ars_nouveau:bastion_pod": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "ars_nouveau:frostaya_pod": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "occultism:datura": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "occultism:otherflower": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "occultism:datura_seeds": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "occultism:demonic_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "source": "category_default:minecraft:beef; nutrition_multiplier=1.0"
+    },
+    "aether:swet_ball": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "aether:aechor_petal": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "aether:blue_gummy_swet": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0"
+    },
+    "aether:golden_gummy_swet": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0"
+    },
+    "large_meals:raw_mutton_rack": {
+      "carbohydrates_g": 0,
+      "protein_g": 22,
+      "fat_g": 18,
+      "vitamins": 1,
+      "source": "category_default:minecraft:mutton; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:emu_egg": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:triops_eggs": {
+      "carbohydrates_g": 0,
+      "protein_g": 8,
+      "fat_g": 6,
+      "vitamins": 1,
+      "source": "category_default:minecraft:egg; nutrition_multiplier=1.0"
+    },
+    "alexsmobs:banana_peel": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "netherexp:nightspores": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "netherexp:lightspores": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "minecraft:twisting_vines": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "minecraft:warped_roots": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "minecraft:moss_block": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "minecraft:wither_rose": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "candlelight:rose": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "ars_nouveau:magebloom": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "regions_unexplored:meadow_sage": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "minecraft:oak_leaves": {
+      "carbohydrates_g": 2,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 1,
+      "source": "category_default:minecraft:kelp; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:sculk_polyp": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "minecraft:rose_bush": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "trailandtales_delight:pitcher_plant": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "minecraft:wheat_seeds": {
+      "carbohydrates_g": 40,
+      "protein_g": 5,
+      "fat_g": 1,
+      "vitamins": 0,
+      "source": "category_default:minecraft:wheat; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:jinglestem_sapling": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:orbflora": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:orbflora_light": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:lumenstem": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:jingling_pickle": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight:torreya_vines": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "minecraft:crimson_roots": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "trailandtales_delight:cherry_petal": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0"
+    },
+    "farmersdelight:brown_mushroom_colony": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "farmersdelight:red_mushroom_colony": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:crimson_fungus_colony": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:warped_fungus_colony": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "mynethersdelight:hoglin_hide": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 20,
+      "vitamins": 1,
+      "source": "category_default:minecraft:porkchop; nutrition_multiplier=1.0"
+    },
+    "undergarden:goo_ball": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0"
+    },
+    "netherexp:nether_pizza_slice": {
+      "carbohydrates_g": 38,
+      "protein_g": 31,
+      "fat_g": 5,
+      "vitamins": 10,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:rabbit_stew; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "occultism:beaver_nugget": {
+      "carbohydrates_g": 0,
+      "protein_g": 20,
+      "fat_g": 20,
+      "vitamins": 1,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:cooked_porkchop; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "occultism:sweet_honey_heart": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "alexsmobs:shrimp_fried_rice": {
+      "carbohydrates_g": 38,
+      "protein_g": 31,
+      "fat_g": 5,
+      "vitamins": 10,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:rabbit_stew; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "alexsmobs:rainbow_jelly": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "undergardendelight:droopfruit_popsicle": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 2,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:melon_slice; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "undergardendelight:blisterberry_popsicle": {
+      "carbohydrates_g": 8,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:sweet_berries; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "undergardendelight:gloomper_fresh_salad": {
+      "carbohydrates_g": 10,
+      "protein_g": 1,
+      "fat_g": 0,
+      "vitamins": 5,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:carrot; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "undergardendelight:mogmoss_brew": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "undergardendelight:droopfruit_custard": {
+      "carbohydrates_g": 40,
+      "protein_g": 32,
+      "fat_g": 32,
+      "vitamins": 4,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:milk_bucket; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "undergardendelight:gooey_brew": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "dungeonsdelight:cooked_marbled_meat": {
+      "carbohydrates_g": 0,
+      "protein_g": 25,
+      "fat_g": 15,
+      "vitamins": 1,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:cooked_beef; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "aethersdelight:roast_moa": {
+      "carbohydrates_g": 0,
+      "protein_g": 6.25,
+      "fat_g": 2,
+      "vitamins": 0.25,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:cooked_chicken; nutrition_multiplier=1.0; missing single-food profile"
+    },
+    "minecraft:nether_wart": {
+      "carbohydrates_g": 3,
+      "protein_g": 3,
+      "fat_g": 0,
+      "vitamins": 2,
+      "source": "category_default:minecraft:brown_mushroom; nutrition_multiplier=1.0"
+    },
+    "dungeonsdelight:carved_rotgourd": {
+      "carbohydrates_g": 30,
+      "protein_g": 3,
+      "fat_g": 1,
+      "vitamins": 5,
+      "source": "category_default:minecraft:pumpkin; nutrition_multiplier=1.0"
+    },
+    "phantasm:pome": {
+      "carbohydrates_g": 20,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 3,
+      "source": "category_default:minecraft:apple; nutrition_multiplier=1.0"
+    },
+    "occultism:cursed_honey": {
+      "carbohydrates_g": 30,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "source": "category_default:minecraft:honey_bottle; nutrition_multiplier=1.0"
+    },
+    "jadensnetherexpansiondelight:blue_scale_fungus_roll": {
+      "carbohydrates_g": 6,
+      "protein_g": 6,
+      "fat_g": 0,
+      "vitamins": 4,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:mushroom_stew; nutrition_multiplier=1.0"
+    },
+    "jadensnetherexpansiondelight:red_scale_fungus_roll": {
+      "carbohydrates_g": 6,
+      "protein_g": 6,
+      "fat_g": 0,
+      "vitamins": 4,
+      "other_kcal": 0,
+      "source": "category_default:minecraft:mushroom_stew; nutrition_multiplier=1.0"
+    },
+    "eternal_starlight_delight:ether_bottle": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:ether_bottle; explicit user decision: no growth and no nutrition; not plain water"
+    },
+    "netherexp:antidote": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "netherexp:grenade_antidote": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "supplementaries:soap": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "aether:healing_stone": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "aether:ambrosium_shard": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "aether:skyroot_poison_bucket": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "aether:skyroot_remedy_bucket": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "deep_aether:poison_bucket": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "deep_aether:remedy_bucket": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "undergarden:rogdorium": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "undergarden:rogdorium_nugget": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:medicinal_or_nonfood; explicit user decision: preserve original effects, no growth/nutrition; thrown antidote is not consumption"
+    },
+    "ars_nouveau:potion_flask": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:nonfood_medicinal_flask; bypass all metabolism; no dose, history or discovery accounting"
+    },
+    "ars_nouveau:potion_flask_amplify": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:nonfood_medicinal_flask; bypass all metabolism; no dose, history or discovery accounting"
+    },
+    "ars_nouveau:potion_flask_extend_time": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "approved_zero_rewards:nonfood_medicinal_flask; bypass all metabolism; no dose, history or discovery accounting"
+    },
+    "minecraft:splash_potion": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "minecraft:lingering_potion": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "create:sand_paper": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "create:red_sand_paper": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "dungeonsdelight:logo_item": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "mlmetabolism:example_item": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "eternal_starlight:ether_bucket": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "thirstwastaken2:waterskin": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "thirstwastaken2:copper_canteen": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "thirstwastaken2:iron_flask": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "thirstwastaken2:diamond_flask": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    },
+    "thirstwastaken2:netherite_flask": {
+      "carbohydrates_g": 0,
+      "protein_g": 0,
+      "fat_g": 0,
+      "vitamins": 0,
+      "other_kcal": 0,
+      "source": "nonfood_exclusion:tool_container_placeholder_or_magic_fluid; bypass metabolism entirely"
+    }
+  },
+  "tags": {
+    "farm_and_charm:butter": {
+      "item": "farm_and_charm:butter"
+    },
+    "farm_and_charm:raw_bacon": {
+      "item": "farm_and_charm:bacon"
+    },
+    "candlelight:bowls": {
+      "item": "minecraft:bowl"
+    },
+    "c:rods/wooden": {
+      "item": "minecraft:stick"
+    },
+    "c:buckets/milk": {
+      "item": "minecraft:milk_bucket"
+    },
+    "c:foods/milk": {
+      "item": "aether:skyroot_milk_bucket"
+    },
+    "c:foods/fruit": {
+      "item": "minecraft:apple"
+    },
+    "candlelight:mushrooms": {
+      "item": "minecraft:brown_mushroom"
+    },
+    "candlelight:tomato_soups": {
+      "item": "farm_and_charm:simple_tomato_soup"
+    },
+    "candlelight:red_effect": {
+      "item": "vinery:red_wine"
+    },
+    "candlelight:white_effect": {
+      "item": "vinery:apple_wine"
+    },
+    "candlelight:all_effects": {
+      "item": "vinery:apple_wine"
+    },
+    "bakery:jam": {
+      "item": "bakery:strawberry_jam"
+    },
+    "c:ingots/copper": {
+      "item": "minecraft:copper_ingot"
+    },
+    "c:nuggets/gold": {
+      "item": "minecraft:gold_nugget"
+    },
+    "netherexp:cooked_hogham": {
+      "item": "netherexp:cooked_hogham"
+    },
+    "c:crops/crinoa": {
+      "item": "eternal_starlight:crinoa"
+    },
+    "eternal_starlight:algaleaves": {
+      "item": "eternal_starlight:algaleaves"
+    },
+    "eternal_starlight_delight:usable_pungency_fruit": {
+      "item": "eternal_starlight:pungency_fruit"
+    },
+    "c:foods/cooked_shadow_snail_meat": {
+      "item": "eternal_starlight:cooked_shadow_snail_meat"
+    },
+    "minersdelight:baked_cave_carrot": {
+      "item": "minersdelight:baked_cave_carrot"
+    },
+    "c:vegetables/cave_carrot": {
+      "item": "minersdelight:cave_carrot"
+    },
+    "c:foods/bat_wing": {
+      "item": "minersdelight:bat_wing"
+    },
+    "minersdelight:cooked_insect_meat": {
+      "item": "minersdelight:baked_spider_leg"
+    },
+    "minersdelight:raw_insect_meat": {
+      "item": "minersdelight:spider_leg"
+    },
+    "c:foods/cooked_squid": {
+      "item": "minersdelight:baked_squid"
+    },
+    "c:foods/tentacles": {
+      "item": "minersdelight:tentacles"
+    },
+    "undergardendelight:cooked_gwibling": {
+      "item": "undergarden:cooked_gwibling"
+    },
+    "undergardendelight:mogmoss": {
+      "item": "undergarden:mogmoss"
+    },
+    "undergardendelight:ditchbulb": {
+      "item": "undergarden:ditchbulb"
+    },
+    "undergardendelight:cooked_dweller": {
+      "item": "undergarden:dweller_steak"
+    },
+    "undergardendelight:raw_dweller": {
+      "item": "undergarden:raw_dweller_meat"
+    },
+    "undergardendelight:raw_gloomper": {
+      "item": "undergarden:raw_gloomper_leg"
+    },
+    "undergardendelight:undergarden_plants": {
+      "item": "undergarden:deepturf"
+    },
+    "undergarden:mushrooms": {
+      "item": "undergarden:indigo_mushroom"
+    },
+    "c:foods/boiled_egg": {
+      "item": "mynethersdelight:boiled_egg"
+    },
+    "mynethersdelight:boiled_egg_candidate": {
+      "item": "mynethersdelight:strider_egg"
+    },
+    "mynethersdelight:hot_spice": {
+      "item": "mynethersdelight:bullet_pepper"
+    },
+    "c:foods/raw_strider": {
+      "item": "mynethersdelight:strider_slice"
+    },
+    "c:foods/giant_tentacles": {
+      "item": "mynethersdelight:ghasta"
+    },
+    "c:foods/rice_pasta": {
+      "item": "mynethersdelight:ghasta"
+    },
+    "c:foods/raw_hoglin": {
+      "item": "mynethersdelight:hoglin_loin"
+    },
+    "c:foods/raw_ghast": {
+      "item": "mynethersdelight:ghasta"
+    },
+    "aether:moa_eggs": {
+      "item": "aether:blue_moa_egg"
+    },
+    "c:foods/raw_moa": {
+      "item": "aethersdelight:raw_moa"
+    },
+    "c:foods/vegetable/aether": {
+      "item": "aethersdelight:parsnip"
+    },
+    "dungeonsdelight:slime_balls": {
+      "item": "minecraft:slime_ball"
+    },
+    "dungeonsdelight:extracts": {
+      "item": "dungeonsdelight:spider_extract"
+    },
+    "dungeonsdelight:sea_plants": {
+      "item": "minecraft:kelp"
+    },
+    "dungeonsdelight:acidics": {
+      "item": "dungeonsdelight:spider_extract"
+    },
+    "dungeonsdelight:sculk_cheese": {
+      "item": "dungeonsdelight:wardenzola"
+    },
+    "dungeonsdelight:fleshes": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "dungeonsdelight:rubaboo_ingredients": {
+      "item": "minecraft:sweet_berries"
+    },
+    "dungeonsdelight:ancient_flora": {
+      "item": "minecraft:torchflower"
+    },
+    "eternal_starlight_delight:usable_crinoa_dough_egg": {
+      "item": "minecraft:egg"
+    },
+    "c:foods/crinoa_bread": {
+      "item": "eternal_starlight_delight:crinoa_bread"
+    },
+    "c:foods/raw_aurora_deer_steak": {
+      "item": "eternal_starlight:aurora_deer_steak"
+    },
+    "eternal_starlight_delight:starlight_raw_fishes": {
+      "item": "eternal_starlight:luminofish"
+    },
+    "c:foods/raw_ratlin_meat": {
+      "item": "eternal_starlight:ratlin_meat"
+    },
+    "trailandtales_delight:ancient_seeds": {
+      "item": "minecraft:torchflower_seeds"
+    },
+    "c:raw_materials/aethersent": {
+      "item": "eternal_starlight:raw_aethersent"
+    },
+    "c:gems/starcore": {
+      "item": "eternal_starlight:starcore"
+    },
+    "c:raw_materials/amaramber": {
+      "item": "eternal_starlight:raw_amaramber"
+    },
+    "c:bones": {
+      "item": "minecraft:bone"
+    },
+    "farm_and_charm:bones": {
+      "item": "minecraft:bone"
+    },
+    "c:crops/datura": {
+      "item": "occultism:datura"
+    },
+    "c:seeds/datura": {
+      "item": "occultism:datura_seeds"
+    },
+    "minecraft:leaves": {
+      "item": "minecraft:oak_leaves"
+    },
+    "dungeonsdelight:monster_foods": {
+      "item": "dungeonsdelight:devilish_eggs"
+    },
+    "c:foods/squid": {
+      "item": "minersdelight:squid"
+    },
+    "brewery:beer": {
+      "item": "brewery:beer_wheat"
+    },
+    "bakery:chocolate": {
+      "item": "bakery:chocolate_truffle"
+    },
+    "farm_and_charm:raw_beef": {
+      "item": "minecraft:beef"
+    },
+    "farm_and_charm:cooked_beef": {
+      "item": "minecraft:cooked_beef"
+    },
+    "mlmetabolism:bakery_filling": {
+      "item": "bakery:strawberry_jam"
+    },
+    "mlmetabolism:fondue_bread": {
+      "item": "minecraft:bread"
+    },
+    "mlmetabolism:fondue_cheese_portion": {
+      "item": "meadow:cheese_slice"
+    }
+  },
+  "excluded_items": [
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:lapis_lazuli",
+    "minecraft:redstone",
+    "minecraft:glowstone_dust",
+    "minecraft:blaze_rod",
+    "minecraft:blaze_powder",
+    "minecraft:feather",
+    "minecraft:arrow",
+    "minecraft:snowball",
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:amethyst_shard",
+    "minecraft:echo_shard",
+    "aether:skyroot_stick",
+    "minersdelight:copper_cup",
+    "farmersdelight:canvas",
+    "eternal_starlight:raw_aethersent",
+    "eternal_starlight:starcore",
+    "eternal_starlight:raw_amaramber",
+    "trailandtales_delight:pottery_bowl",
+    "minecraft:wind_charge",
+    "minecraft:breeze_rod",
+    "minecraft:ghast_tear",
+    "minecraft:gunpowder",
+    "minecraft:flint",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:clay_ball",
+    "netherexp:wisp_bottle",
+    "netherexp:banshee_powder",
+    "netherexp:ochre_frogmist",
+    "netherexp:pearlescent_frogmist",
+    "netherexp:verdant_frogmist",
+    "alexsmobs:stink_bottle",
+    "minecraft:soul_sand",
+    "minecraft:gold_block",
+    "minecraft:diamond_block",
+    "minecraft:fire_charge",
+    "minecraft:amethyst_cluster",
+    "minecraft:podzol",
+    "aether:holystone",
+    "aether:golden_amber",
+    "deep_aether:bio_crystal",
+    "ars_nouveau:abjuration_essence",
+    "ars_nouveau:fire_essence",
+    "ars_nouveau:water_essence",
+    "ars_nouveau:earth_essence",
+    "bakery:tray",
+    "eternal_starlight:shadow_snail_shell",
+    "eternal_starlight:deepsilver_ingot",
+    "eternal_starlight:starfire",
+    "netherexp:banshee_rod",
+    "minecraft:green_dye",
+    "minecraft:cyan_dye",
+    "minecraft:bamboo",
+    "minecraft:lava_bucket",
+    "minecraft:skeleton_skull",
+    "mynethersdelight:strider_rock",
+    "trailandtales_delight:sniffer_eggshell",
+    "aether:skyroot_bucket",
+    "mynethersdelight:powder_cannon",
+    "eternal_starlight_delight:ether_bottle",
+    "netherexp:antidote",
+    "netherexp:grenade_antidote",
+    "supplementaries:soap",
+    "aether:healing_stone",
+    "aether:ambrosium_shard",
+    "aether:skyroot_poison_bucket",
+    "aether:skyroot_remedy_bucket",
+    "deep_aether:poison_bucket",
+    "deep_aether:remedy_bucket",
+    "undergarden:rogdorium",
+    "undergarden:rogdorium_nugget",
+    "ars_nouveau:potion_flask",
+    "ars_nouveau:potion_flask_amplify",
+    "ars_nouveau:potion_flask_extend_time",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion",
+    "create:sand_paper",
+    "create:red_sand_paper",
+    "dungeonsdelight:logo_item",
+    "mlmetabolism:example_item",
+    "eternal_starlight:ether_bucket",
+    "thirstwastaken2:waterskin",
+    "thirstwastaken2:copper_canteen",
+    "thirstwastaken2:iron_flask",
+    "thirstwastaken2:diamond_flask",
+    "thirstwastaken2:netherite_flask",
+    "minecraft:white_dye",
+    "minecraft:orange_dye",
+    "minecraft:magenta_dye",
+    "minecraft:light_blue_dye",
+    "minecraft:yellow_dye",
+    "minecraft:lime_dye",
+    "minecraft:pink_dye",
+    "minecraft:gray_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:purple_dye",
+    "minecraft:blue_dye",
+    "minecraft:brown_dye",
+    "minecraft:red_dye",
+    "minecraft:black_dye",
+    "bakery:jar"
+  ],
+  "excluded_byproducts": [
+    "farmersdelight:canvas",
+    "undergarden:blood_mushroom_cap",
+    "trailandtales_delight:crystal_crabapple_seeds"
+  ],
+  "chance_output_policy": "expected",
+  "preserve_fixed_outputs": true,
+  "brewery_batch_portions": 2,
+  "notes": [
+    "User approved expected yields (3 + 50% of 1 = 3.5), retaining fixed baselines while filling only missing outputs, and a two-serving Brewery standard batch. Fixed-output exceptions are audited and are not a strict whole-recipe conservation claim.",
+    "User approved normal Bakery outputs, extra PERFECT_JAM servings reuse profiles; cornet uses four shells + one filling for four outputs, jam roll one sheet + one filling for five outputs; filling representative is strawberry jam.",
+    "Hoglin allocation approved: 2 ears each 1/20, 1 snout + 4 ham + 4 meat each 1/10 of the whole dish.",
+    "Explicit nonfood bypasses all metabolism settlement, history and discovery; no dose or serving accounting. Milk cup uses approved historical 1000 mB baseline, not an active filling recipe."
+  ],
+  "bakery_normal_output_baseline": true,
+  "conversions": [
+    {
+      "id": "mlmetabolism:baseline/bakery/cornet",
+      "ingredients": [
+        {
+          "item": "bakery:cornet_shell",
+          "count": 4
+        },
+        {
+          "tag": "mlmetabolism:bakery_filling"
+        }
+      ],
+      "result": {
+        "id": "bakery:cornet",
+        "count": 4
+      },
+      "source": "approved full tray baseline; normal output, bonus servings reuse profile"
+    },
+    {
+      "id": "mlmetabolism:baseline/bakery/jam_roll",
+      "ingredients": [
+        {
+          "item": "bakery:sponge_sheet"
+        },
+        {
+          "tag": "mlmetabolism:bakery_filling"
+        }
+      ],
+      "result": {
+        "id": "bakery:jam_roll",
+        "count": 5
+      },
+      "source": "verified normal five-slice roll; approved filling representative"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/roast_ear",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.05
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:roast_ear",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/plate_of_stuffed_hoglin_snout",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.1
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:plate_of_stuffed_hoglin_snout",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/plate_of_stuffed_hoglin_ham",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.1
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:plate_of_stuffed_hoglin_ham",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:allocation/hoglin/plate_of_stuffed_hoglin",
+      "ingredients": [
+        {
+          "item": "mynethersdelight:roast_stuffed_hoglin",
+          "count": 0.1
+        }
+      ],
+      "result": {
+        "id": "mynethersdelight:plate_of_stuffed_hoglin",
+        "count": 1
+      },
+      "source": "approved allocation: 2 ears at 0.05 + 1 snout, 4 ham, 4 meat at 0.1; total 1"
+    },
+    {
+      "id": "mlmetabolism:compat/nether/cold_striderloaf",
+      "ingredient": {
+        "item": "mynethersdelight:striderloaf"
+      },
+      "result": {
+        "id": "mynethersdelight:cold_striderloaf",
+        "count": 1
+      },
+      "source": "StriderloafBlock.randomTick preserves SERVINGS when changing temperature"
+    },
+    {
+      "id": "mlmetabolism:compat/meadow/fondue_cheese_stick",
+      "ingredients": [
+        {
+          "tag": "mlmetabolism:fondue_bread"
+        },
+        {
+          "tag": "mlmetabolism:fondue_cheese_portion"
+        }
+      ],
+      "result": {
+        "id": "meadow:cheese_stick",
+        "count": 1
+      },
+      "source": "FonduePotBlock consumes one bread and takePortion(); wheels melt to four portions, pieces to one. Fixed representatives follow approved Tag rule."
+    },
+    {
+      "id": "mlmetabolism:compat/phantasm/pome_harvest",
+      "ingredient": {
+        "item": "phantasm:pome"
+      },
+      "result": {
+        "id": "phantasm:pome_slice",
+        "count": 4.5
+      },
+      "source": "pome block loot table, uniform 3..6 rolls without Silk Touch; approved expected yield 4.5"
+    },
+    {
+      "id": "mlmetabolism:compat/undergarden/stuffed_gloomgourd",
+      "ingredient": {
+        "item": "undergardendelight:stuffed_gloomgourd"
+      },
+      "result": {
+        "id": "undergardendelight:stuffed_gloomgourd_bowl",
+        "count": 4
+      },
+      "source": "Four native InteractProcedure stages, one bowl each, final stage removes block"
+    },
+    {
+      "id": "mlmetabolism:compat/minersdelight/milk_cup_approved",
+      "ingredient": {
+        "item": "minecraft:milk_bucket"
+      },
+      "result": {
+        "id": "minersdelight:milk_cup",
+        "count": 1
+      },
+      "source": "approved historical-design baseline: one cup = 1000 mB milk, from bundled old-format Create recipe; no active survival acquisition route verified"
+    }
+  ]
+}
