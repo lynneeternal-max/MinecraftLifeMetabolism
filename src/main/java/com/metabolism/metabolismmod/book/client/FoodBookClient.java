@@ -8,7 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** Kept behind the client-only subscriber so a dedicated server never loads Screen or Minecraft. */
-@EventBusSubscriber(modid = MetabolismMod.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = MetabolismMod.MODID, value = Dist.CLIENT)
 public final class FoodBookClient {
     private FoodBookClient() {}
 
