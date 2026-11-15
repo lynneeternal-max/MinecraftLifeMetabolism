@@ -1,5 +1,11 @@
 package com.metabolism.metabolismmod;
 
+import com.metabolism.metabolismmod.food.FoodDatabase;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.neoforged.neoforge.registries.*;
@@ -44,6 +50,7 @@ import java.util.HashSet;
 import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import net.minecraft.core.component.DataComponents;
 import net.neoforged.bus.api.EventPriority;
@@ -170,6 +177,26 @@ public class MetabolismMod {
     }
 
     @SubscribeEvent
+    public void onServerStarted(ServerStartedEvent event) {
+        logDatabaseResult(FoodDatabase.onServerStarted(event.getServer()));
+    }
+
+    @SubscribeEvent
+    public void onDatapackSync(OnDatapackSyncEvent event) {
+        // The global sync follows server recipe replacement and tag binding. A joining
+        // player must not trigger a world-wide rebuild.
+        if (event.getPlayer() == null) {
+            logDatabaseResult(FoodDatabase.reload(event.getPlayerList().getServer()));
+        }
+    }
+
+    private static void logDatabaseResult(FoodDatabase.ReloadResult result) {
+        LOGGER.info("Food database: success={}, resolved={}, provisional={}, unresolved={}",
+                result.success(), result.resolved(), result.provisional(), result.unresolved());
+        result.issues().stream().limit(20).forEach(issue -> LOGGER.warn("Food database: {}", issue));
+    }
+
+    @SubscribeEvent
     public void onPlayerDataLoaded(PlayerEvent.LoadFromFile event) {
         LOGGER.info("Player data loaded: {}", event.getEntity().getUUID());
         loadedPlayerIds.add(event.getEntity().getUUID());
@@ -259,64 +286,59 @@ public class MetabolismMod {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        ItemStack item = event.getItem();
-        FoodProperties foodProperties = item.get(DataComponents.FOOD);
-        if (foodProperties == null) { return; }
-        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item.getItem());
+        ResourceLocation itemId = ConsumptionAdapters.resolveFinishedItem(event.getItem(), player);
+        if (itemId != null) {
+            settleConsumption(player, itemId, 1.0);
+        }
+    }
 
+    /** Called only after an adapter confirms one successful server-side consumption. */
+    public static boolean settleConsumption(ServerPlayer player, ResourceLocation itemId, double portion) {
+        if (!player.server.isSameThread() || player.isSpectator()
+                || (player.isCreative() && !ServerConfig.countCreativeConsumption())) {
+            return false;
+        }
+        var profile = FoodDatabase.find(player.server, itemId);
+        if (profile.isEmpty()) {
+            LOGGER.debug("No growth profile for consumed item {}; use /mlmetabolism audit", itemId);
+            return false;
+        }
         CompoundTag playerTag = player.getPersistentData();
         if (!playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
-            LOGGER.warn("Skipping consumption processing for player {}: {} data is missing or is not a Compound tag.",
-                    player.getUUID(), MODID);
-            return;
+            return false;
         }
-        CompoundTag metabolismTag = playerTag.getCompound(MODID);
-        if (!metabolismTag.contains("lifetime_consumption_counts", Tag.TAG_COMPOUND)) {
-            LOGGER.warn("Skipping consumption processing for player {}: lifetime_consumption_counts is missing or is not a Compound tag.",
-                    player.getUUID());
-            return;
+        CompoundTag current = playerTag.getCompound(MODID);
+        if (!isValidHealthData(current)) {
+            return false;
         }
-        CompoundTag consumptionTag = metabolismTag.getCompound("lifetime_consumption_counts");
-        String itemIdText = itemId.toString();
-        long previousCount = 0L;
-        if (consumptionTag.contains(itemIdText)) {
-            if (!consumptionTag.contains(itemIdText, Tag.TAG_LONG)) {
-                LOGGER.warn("Skipping consumption processing for player {} and item {}: expected a Long tag, found NBT type {}.",
-                        player.getUUID(), itemId, consumptionTag.getTagType(itemIdText));
-                return;
-            }
-            previousCount = consumptionTag.getLong(itemIdText);
-            if (previousCount < 0L) {
-                LOGGER.warn("Skipping consumption processing for player {} and item {}: saved count {} is negative.",
-                        player.getUUID(), itemId, previousCount);
-                return;
-            }
-        }
-        if (previousCount == Long.MAX_VALUE) {
-            LOGGER.warn("Skipping consumption processing for player {} and item {}: the lifetime count cannot be incremented beyond Long.MAX_VALUE.",
-                    player.getUUID(), itemId);
-            return;
-        }
-        long nextCount = previousCount + 1L;
-        if (!isValidLifetimeConsumptionCount(nextCount)) {
-            LOGGER.warn("Skipping consumption processing for player {} and item {}: invalid candidate count {}.",
-                    player.getUUID(), itemId, nextCount);
-            return;
-        }
-
-        double growthMultiplier;
+        ConsumptionSettlement.Pending pending;
         try {
-            growthMultiplier = GrowthCurve.calculateMultiplier(previousCount,
-                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale());
-        } catch (IllegalArgumentException exception) {
-            LOGGER.warn("Skipping consumption processing for player {}: invalid growth decay parameters.",
-                    player.getUUID(), exception);
-            return;
+            pending = ConsumptionSettlement.prepare(current, itemId, profile.get().growthXp(), portion,
+                    ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale(),
+                    ServerConfig.getGrowthA(), ServerConfig.getGrowthK());
+        } catch (IllegalArgumentException | ArithmeticException exception) {
+            LOGGER.warn("Consumption rejected for {} / {}: {}", player.getUUID(), itemId, exception.getMessage());
+            return false;
         }
-
-        // Only prepare and validate the candidate; unified consumption settlement will persist it.
-        LOGGER.info("Player {} has consumed {}. Validated next lifetime count: {}; growth multiplier: {} (not saved yet).",
-                player.getUUID(), itemId, nextCount, growthMultiplier);
+        if (!isValidHealthData(pending.data()) || !applyManagedHealth(player, pending.data())) {
+            return false;
+        }
+        // One replacement commits XP and lifetime counts together. No retained references
+        // to the old consumption table are written after this point.
+        playerTag.put(MODID, pending.data());
+        LOGGER.debug("Consumption settled: player={}, item={}, xp={}, count={}",
+                player.getUUID(), itemId, pending.awardedXp(), pending.lifetimeCount());
+        if (pending.completedHearts() > 0.0) {
+            if (ServerConfig.growthNotifications()) {
+                player.displayClientMessage(Component.translatable("message.mlmetabolism.growth_heart",
+                        String.format(Locale.ROOT, "%.0f", pending.completedHearts()),
+                        String.format(Locale.ROOT, "%.2f", pending.newBonus())), true);
+            }
+            if (ServerConfig.growthSound()) {
+                player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.1F);
+            }
+        }
+        return true;
     }
 
     private void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
@@ -394,6 +416,49 @@ public class MetabolismMod {
                                         .executes(context -> addGrowthXpCommand(context.getSource(),
                                                 EntityArgument.getPlayer(context, "player"),
                                                 DoubleArgumentType.getDouble(context, "amount")))))));
+        root.then(Commands.literal("reload").executes(context -> {
+            var result = FoodDatabase.reload(context.getSource().getServer());
+            logDatabaseResult(result);
+            if (!result.success()) {
+                context.getSource().sendFailure(Component.literal("Food database rebuild failed; previous snapshot retained. "
+                        + String.join("; ", result.issues().stream().limit(3).toList())));
+                return 0;
+            }
+            context.getSource().sendSuccess(() -> Component.literal("Food database rebuilt: "
+                    + result.resolved() + " resolved, " + result.provisional() + " provisional, "
+                    + result.unresolved() + " unresolved. Player growth was preserved."), false);
+            return 1;
+        }));
+        root.then(Commands.literal("inspect")
+                .then(Commands.argument("item", ResourceLocationArgument.id()).executes(context -> {
+                    ResourceLocation id = ResourceLocationArgument.getId(context, "item");
+                    var profile = FoodDatabase.find(context.getSource().getServer(), id);
+                    if (profile.isEmpty()) {
+                        context.getSource().sendFailure(Component.literal("No resolved growth profile for " + id
+                                + ". Use /mlmetabolism audit for missing inputs or unsupported recipes."));
+                        return 0;
+                    }
+                    var food = profile.get();
+                    context.getSource().sendSuccess(() -> Component.literal(id + ": S=" + food.score()
+                            + ", W=" + food.weight() + ", P=" + food.points() + ", base XP=" + food.growthXp()
+                            + "; status=" + food.status() + "; source=" + food.source()
+                            + "; nutrition=" + food.nutritionStatus()), false);
+                    food.issues().stream().limit(5).forEach(issue ->
+                            context.getSource().sendSuccess(() -> Component.literal(issue), false));
+                    return 1;
+                })));
+        root.then(Commands.literal("audit").executes(context -> {
+            var issues = FoodDatabase.audit(context.getSource().getServer());
+            var profiles = FoodDatabase.all(context.getSource().getServer());
+            long unknownNutrition = profiles.values().stream()
+                    .filter(profile -> profile.nutritionStatus().equals("unresolved")).count();
+            context.getSource().sendSuccess(() -> Component.literal("Food database: "
+                    + profiles.size() + " profiles, " + issues.size() + " audit messages, "
+                    + unknownNutrition + " profiles without nutrition data."), false);
+            issues.stream().limit(20).forEach(issue ->
+                    context.getSource().sendSuccess(() -> Component.literal(issue), false));
+            return 1;
+        }));
         event.getDispatcher().register(root);
     }
 

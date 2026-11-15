@@ -23,6 +23,19 @@ public class ServerConfig {
             .comment("Lifetime growth decay scale tau; must be finite and positive. Larger values slow decay.",
                     "Initial test default, not final balance. Changes do not reset XP or consumption counts.")
             .defineInRange("growth_decay.decay_scale", 2.0, Double.MIN_VALUE, Double.MAX_VALUE);
+    private static final ModConfigSpec.DoubleValue XP_PER_SCORE_UNIT = BUILDER
+            .comment("Base growth XP per food score point. Rebuild the food database with /mlmetabolism reload after editing.",
+                    "Only future consumption changes; saved player XP and lifetime counts are preserved.")
+            .defineInRange("growth_scoring.xp_per_score_unit", 10.0, Double.MIN_VALUE, Double.MAX_VALUE);
+    private static final ModConfigSpec.BooleanValue COUNT_CREATIVE_CONSUMPTION = BUILDER
+            .comment("Whether successful consumption in Creative grants growth XP and advances lifetime counts.")
+            .define("consumption.count_creative_consumption", false);
+    private static final ModConfigSpec.BooleanValue GROWTH_NOTIFICATIONS = BUILDER
+            .comment("Show an action-bar notification when consumption completes another 2 HP of growth.")
+            .define("notifications.growth_milestones", true);
+    private static final ModConfigSpec.BooleanValue GROWTH_SOUND = BUILDER
+            .comment("Play the level-up sound to the player when a growth heart is completed.")
+            .define("notifications.growth_sound", true);
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     public static double getInitialMaxHealth() {
@@ -43,6 +56,22 @@ public class ServerConfig {
 
     public static double getGrowthDecayScale() {
         return GROWTH_DECAY_SCALE.get();
+    }
+
+    public static double getXpPerScoreUnit() {
+        return XP_PER_SCORE_UNIT.get();
+    }
+
+    public static boolean countCreativeConsumption() {
+        return COUNT_CREATIVE_CONSUMPTION.get();
+    }
+
+    public static boolean growthNotifications() {
+        return GROWTH_NOTIFICATIONS.get();
+    }
+
+    public static boolean growthSound() {
+        return GROWTH_SOUND.get();
     }
 
 }

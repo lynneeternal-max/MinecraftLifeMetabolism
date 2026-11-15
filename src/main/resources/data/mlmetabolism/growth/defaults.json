@@ -1,0 +1,647 @@
+{
+  "format_version": 1,
+  "description": "Initial balance inputs for Minecraft 1.21.1 and Farmer's Delight 1.3.4. Scores are configurable design choices, not nutrition. Actual registered recipes supply ordinary crafting, cooking and cutting routes. Explicit baselines describe selected scoring routes and verified non-recipe portioning; they do not change gameplay recipes.",
+  "sources": [
+    "https://github.com/vectorwing/FarmersDelight/blob/1.21/src/main/java/vectorwing/farmersdelight/data/recipe/CraftingRecipes.java",
+    "https://github.com/vectorwing/FarmersDelight/blob/1.21/src/main/java/vectorwing/farmersdelight/data/recipe/CookingRecipes.java",
+    "https://github.com/vectorwing/FarmersDelight/blob/1.21/src/main/java/vectorwing/farmersdelight/data/recipe/CuttingRecipes.java",
+    "https://github.com/vectorwing/FarmersDelight/blob/1.21/src/main/java/vectorwing/farmersdelight/common/block/FeastBlock.java"
+  ],
+  "ingredients": {
+    "minecraft:wheat": {
+      "score": 1,
+      "weight": 1
+    },
+    "minecraft:carrot": {
+      "score": 1,
+      "weight": 1
+    },
+    "minecraft:potato": {
+      "score": 1,
+      "weight": 1
+    },
+    "minecraft:pumpkin": {
+      "score": 1,
+      "weight": 1
+    },
+    "minecraft:beetroot": {
+      "score": 1.3,
+      "weight": 1
+    },
+    "minecraft:apple": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "minecraft:sweet_berries": {
+      "score": 0.6,
+      "weight": 1
+    },
+    "minecraft:glow_berries": {
+      "score": 0.6,
+      "weight": 1
+    },
+    "minecraft:melon_slice": {
+      "score": 0.6,
+      "weight": 1
+    },
+    "minecraft:sugar_cane": {
+      "score": 0.6,
+      "weight": 1
+    },
+    "minecraft:honey_bottle": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "minecraft:beef": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "minecraft:porkchop": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "minecraft:chicken": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "minecraft:mutton": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "minecraft:rabbit": {
+      "score": 2,
+      "weight": 1
+    },
+    "minecraft:cod": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "minecraft:salmon": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "minecraft:tropical_fish": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "minecraft:pufferfish": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "minecraft:egg": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "minecraft:milk_bucket": {
+      "score": 1.3,
+      "weight": 1
+    },
+    "minecraft:brown_mushroom": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "minecraft:red_mushroom": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "minecraft:crimson_fungus": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "minecraft:warped_fungus": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "minecraft:cocoa_beans": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "minecraft:kelp": {
+      "score": 0.3,
+      "weight": 1
+    },
+    "minecraft:poisonous_potato": {
+      "score": 1.3,
+      "weight": 1
+    },
+    "minecraft:rotten_flesh": {
+      "score": 0.25,
+      "weight": 1
+    },
+    "minecraft:spider_eye": {
+      "score": 0.8,
+      "weight": 1
+    },
+    "minecraft:chorus_fruit": {
+      "score": 2,
+      "weight": 1
+    },
+    "minecraft:golden_carrot": {
+      "source": "manual_acquisition_cost",
+      "score": 2.5,
+      "weight": 1
+    },
+    "minecraft:golden_apple": {
+      "source": "manual_acquisition_cost",
+      "score": 6,
+      "weight": 1
+    },
+    "minecraft:enchanted_golden_apple": {
+      "source": "manual_acquisition_cost",
+      "score": 15,
+      "weight": 1
+    },
+    "minecraft:ominous_bottle": {
+      "source": "manual_acquisition_cost",
+      "score": 3,
+      "weight": 1
+    },
+    "minecraft:bone": {
+      "score": 0.5,
+      "weight": 1
+    },
+    "minecraft:bone_meal": {
+      "score": 0.1,
+      "weight": 1
+    },
+    "minecraft:hanging_roots": {
+      "score": 0.3,
+      "weight": 1
+    },
+    "minecraft:glow_lichen": {
+      "score": 0.3,
+      "weight": 1
+    },
+    "minecraft:ink_sac": {
+      "score": 1,
+      "weight": 1
+    },
+    "minecraft:dandelion": {
+      "score": 0.2,
+      "weight": 1
+    },
+    "farmersdelight:cabbage": {
+      "score": 1,
+      "weight": 1
+    },
+    "farmersdelight:tomato": {
+      "score": 1,
+      "weight": 1
+    },
+    "farmersdelight:onion": {
+      "score": 1,
+      "weight": 1
+    },
+    "farmersdelight:rice_panicle": {
+      "score": 1,
+      "weight": 1
+    },
+    "farmersdelight:ham": {
+      "score": 2,
+      "weight": 2
+    }
+  },
+  "tag_defaults": {
+    "c:foods/vegetable": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:foods/leafy_green": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:foods/cabbage": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:foods/tomato": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:foods/onion": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/wheat": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/carrot": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/potato": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/cabbage": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/tomato": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/onion": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/rice": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/grain": {
+      "score": 1,
+      "weight": 1
+    },
+    "c:crops/beetroot": {
+      "score": 1.3,
+      "weight": 1
+    },
+    "c:mushrooms": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "c:foods/raw_meat": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "c:foods/raw_beef": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "c:foods/raw_pork": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "c:foods/raw_chicken": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "c:foods/raw_mutton": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "c:foods/raw_bacon": {
+      "score": 1.5,
+      "weight": 1
+    },
+    "c:foods/cooked_meat": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "c:foods/cooked_beef": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "c:foods/cooked_pork": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "c:foods/cooked_chicken": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "c:foods/cooked_mutton": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "c:foods/cooked_bacon": {
+      "score": 1.8,
+      "weight": 1
+    },
+    "c:foods/raw_fish": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "c:foods/safe_raw_fish": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "c:foods/raw_cod": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "c:foods/raw_salmon": {
+      "score": 1.6,
+      "weight": 1
+    },
+    "c:foods/cooked_fish": {
+      "score": 1.92,
+      "weight": 1
+    },
+    "c:foods/cooked_cod": {
+      "score": 1.92,
+      "weight": 1
+    },
+    "c:foods/cooked_salmon": {
+      "score": 1.92,
+      "weight": 1
+    },
+    "c:foods/berry": {
+      "score": 0.6,
+      "weight": 1
+    },
+    "c:drinks/milk": {
+      "score": 1.3,
+      "weight": 1
+    },
+    "c:eggs": {
+      "score": 1.2,
+      "weight": 1
+    },
+    "c:bones": {
+      "score": 0.5,
+      "weight": 1
+    },
+    "c:foods/dough": {
+      "item": "farmersdelight:wheat_dough"
+    },
+    "c:foods/dough/wheat": {
+      "item": "farmersdelight:wheat_dough"
+    },
+    "c:foods/pasta": {
+      "item": "farmersdelight:raw_pasta"
+    },
+    "c:foods/bread": {
+      "item": "minecraft:bread"
+    },
+    "c:foods/cooked_egg": {
+      "item": "farmersdelight:fried_egg"
+    }
+  },
+  "recipe_multipliers": {
+    "minecraft:crafting_shaped": 1,
+    "minecraft:crafting_shapeless": 1,
+    "minecraft:smelting": 1,
+    "minecraft:smoking": 1,
+    "minecraft:blasting": 1,
+    "minecraft:campfire_cooking": 1,
+    "farmersdelight:cooking": 1,
+    "farmersdelight:cutting": 1
+  },
+  "preferred_recipes": {
+    "farmersdelight:wheat_dough": [
+      "mlmetabolism:baseline/egg_dough"
+    ],
+    "minecraft:bread": [
+      "mlmetabolism:baseline/bread_from_egg_dough"
+    ],
+    "farmersdelight:rice": [
+      "mlmetabolism:baseline/rice_from_panicle"
+    ],
+    "minecraft:suspicious_stew": [
+      "mlmetabolism:baseline/suspicious_stew"
+    ]
+  },
+  "overrides": {},
+  "excluded_items": [
+    "minecraft:air",
+    "minecraft:bowl",
+    "minecraft:glass_bottle",
+    "minecraft:bucket",
+    "minecraft:water_bucket",
+    "minecraft:stick",
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:blue_ice",
+    "farmersdelight:straw"
+  ],
+  "excluded_byproducts": [
+    "minecraft:bone",
+    "minecraft:bone_meal",
+    "farmersdelight:straw"
+  ],
+  "required_items": [
+    "minecraft:cake",
+    "minecraft:milk_bucket",
+    "minecraft:honey_bottle",
+    "minecraft:ominous_bottle",
+    "farmersdelight:milk_bottle",
+    "farmersdelight:hot_cocoa",
+    "farmersdelight:melon_juice",
+    "farmersdelight:apple_cider",
+    "farmersdelight:apple_pie",
+    "farmersdelight:sweet_berry_cheesecake",
+    "farmersdelight:chocolate_pie",
+    "farmersdelight:roast_chicken_block",
+    "farmersdelight:stuffed_pumpkin_block",
+    "farmersdelight:honey_glazed_ham_block",
+    "farmersdelight:shepherds_pie_block",
+    "farmersdelight:gleaming_salad_block",
+    "farmersdelight:rice_roll_medley_block"
+  ],
+  "baseline_recipes": [
+    {
+      "id": "mlmetabolism:baseline/egg_dough",
+      "result": {
+        "item": "farmersdelight:wheat_dough",
+        "count": 3
+      },
+      "ingredients": [
+        {
+          "tag": "c:crops/wheat",
+          "count": 3
+        },
+        {
+          "tag": "c:eggs"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Selected scoring baseline A2: 3 wheat + 1 egg -> 3 dough; excludes the water route from scoring."
+    },
+    {
+      "id": "mlmetabolism:baseline/bread_from_egg_dough",
+      "result": {
+        "item": "minecraft:bread",
+        "count": 1
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:wheat_dough"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Selected baseline A3: heat one dough into one bread. This defines the same scoring baseline when FD is absent."
+    },
+    {
+      "id": "mlmetabolism:baseline/rice_from_panicle",
+      "result": {
+        "item": "farmersdelight:rice",
+        "count": 1
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:rice_panicle"
+        }
+      ],
+      "multiplier": 1,
+      "note": "A8: only the edible grain receives budget; straw is excluded."
+    },
+    {
+      "id": "mlmetabolism:baseline/raw_pasta",
+      "result": {
+        "item": "farmersdelight:raw_pasta",
+        "count": 1
+      },
+      "ingredients": [
+        {
+          "tag": "c:foods/dough"
+        }
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "mlmetabolism:baseline/fried_egg",
+      "result": {
+        "item": "farmersdelight:fried_egg",
+        "count": 1
+      },
+      "ingredients": [
+        {
+          "tag": "c:eggs"
+        }
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "mlmetabolism:baseline/suspicious_stew",
+      "result": {
+        "item": "minecraft:suspicious_stew",
+        "count": 1
+      },
+      "ingredients": [
+        {
+          "item": "minecraft:brown_mushroom"
+        },
+        {
+          "item": "minecraft:red_mushroom"
+        },
+        {
+          "item": "minecraft:dandelion"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Explicit fixed ingredient baseline for the dynamic suspicious-stew recipe; effects do not change the item ID or growth profile."
+    },
+    {
+      "id": "mlmetabolism:baseline/serve_roast_chicken",
+      "result": {
+        "item": "farmersdelight:roast_chicken",
+        "count": 4
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:roast_chicken_block"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Verified FeastBlock provides four portions. Empty bowls/trays contribute no edible budget."
+    },
+    {
+      "id": "mlmetabolism:baseline/serve_stuffed_pumpkin",
+      "result": {
+        "item": "farmersdelight:stuffed_pumpkin",
+        "count": 4
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:stuffed_pumpkin_block"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Verified FeastBlock provides four portions. Empty bowls/trays contribute no edible budget."
+    },
+    {
+      "id": "mlmetabolism:baseline/serve_honey_glazed_ham",
+      "result": {
+        "item": "farmersdelight:honey_glazed_ham",
+        "count": 4
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:honey_glazed_ham_block"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Verified FeastBlock provides four portions. Empty bowls/trays contribute no edible budget."
+    },
+    {
+      "id": "mlmetabolism:baseline/serve_shepherds_pie",
+      "result": {
+        "item": "farmersdelight:shepherds_pie",
+        "count": 4
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:shepherds_pie_block"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Verified FeastBlock provides four portions. Empty bowls/trays contribute no edible budget."
+    },
+    {
+      "id": "mlmetabolism:baseline/serve_gleaming_salad",
+      "result": {
+        "item": "farmersdelight:gleaming_salad",
+        "count": 4
+      },
+      "ingredients": [
+        {
+          "item": "farmersdelight:gleaming_salad_block"
+        }
+      ],
+      "multiplier": 1,
+      "note": "Verified FeastBlock provides four portions. Empty bowls/trays contribute no edible budget."
+    }
+  ],
+  "consumption_mappings": {
+    "minecraft:cake": {
+      "item": "minecraft:cake",
+      "fraction": 0.14285714285714285,
+      "per_success_count": 1,
+      "instant": true
+    },
+    "minecraft:candle_cake": {
+      "item": "minecraft:cake",
+      "fraction": 0.14285714285714285,
+      "per_success_count": 1,
+      "instant": true
+    },
+    "farmersdelight:apple_pie": {
+      "item": "farmersdelight:apple_pie_slice",
+      "fraction": 1,
+      "per_success_count": 1,
+      "instant": true
+    },
+    "farmersdelight:sweet_berry_cheesecake": {
+      "item": "farmersdelight:sweet_berry_cheesecake_slice",
+      "fraction": 1,
+      "per_success_count": 1,
+      "instant": true
+    },
+    "farmersdelight:chocolate_pie": {
+      "item": "farmersdelight:chocolate_pie_slice",
+      "fraction": 1,
+      "per_success_count": 1,
+      "instant": true
+    },
+    "farmersdelight:pumpkin_pie": {
+      "item": "farmersdelight:pumpkin_pie_slice",
+      "fraction": 1,
+      "per_success_count": 1,
+      "instant": true
+    }
+  },
+  "notes": [
+    "Ingredient seeds are fixed anchors and are never reduced by recipes that happen to produce them (including packing, harvesting and ham-to-pork cutting).",
+    "Tag defaults are slot-level design values. The slot consumes one default unit even when alternative concrete items have different volumes.",
+    "Processed ingredient tags reference one fixed representative profile so all recipes share the current database snapshot.",
+    "Milk bucket is one whole ingredient unit; four milk bottles share it. The milk Tag still has the approved slot default score=1.3 and weight=1.",
+    "All initial operation multipliers are 1. Device choice alone has no scoring bonus. Future tuning can change recipe multipliers deliberately.",
+    "All feast serving baselines use four portions. Taking a serving does not award XP; eating the resulting item does.",
+    "Rice-roll medley is a tray containing three kelp-roll slices, three salmon rolls and two cod rolls. Its outputs keep their existing food profiles; it does not create eight identical servings.",
+    "Partial-consumption mappings describe identity and fraction only; runtime adapters must verify successful consumption.",
+    "Raw-resource and special-food seed scores are initial balance suggestions; changing them rebuilds future food XP and never rewrites earned player XP."
+  ]
+}

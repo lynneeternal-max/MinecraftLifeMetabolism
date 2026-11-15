@@ -36,6 +36,13 @@ base {
 // Mojang ships Java 21 to end users in 1.21, so mods should target Java 21.
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
 //minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
 //minecraft.accessTransformers.entry public net.minecraft.client.Minecraft textureManager # textureManager
 
@@ -76,6 +83,7 @@ runs {
     // The gametest system is also enabled by default for other run configs under the /test command.
     gameTestServer {
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        modSource sourceSets.gametest
     }
 
     data {
@@ -166,6 +174,26 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+tasks.register('regressionCheck', JavaExec) {
+    group = 'verification'
+    description = 'Checks growth settlement, persisted NBT, and food scoring with the existing game dependencies.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.metabolism.metabolismmod.GrowthRegressionChecks'
+    workingDir = layout.buildDirectory.get().asFile
+    systemProperty 'mlmetabolism.vanillaRecipeJar', layout.buildDirectory.file('jars/extra/client/1.21.1/client-extra.jar').get().asFile.absolutePath
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('regressionCheck')
+}
+
+// These regression sources have an executable entry point instead of a JUnit engine.
+// Gradle 9 otherwise treats their absence from JUnit discovery as a failed test task.
+tasks.named('test', Test) {
+    failOnNoDiscoveredTests = false
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
