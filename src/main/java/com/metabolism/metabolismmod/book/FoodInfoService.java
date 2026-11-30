@@ -213,7 +213,8 @@ public final class FoodInfoService {
             long count = state.discoveryCount(id.toString()), growthCount = state.growthCount(id.toString());
             double multiplier = GrowthCurve.calculateMultiplier(growthCount, ServerConfig.getGrowthFloorRatio(), ServerConfig.getGrowthDecayScale());
             boolean eligible = ConsumptionAdapters.eligible(player, id, d.plainWater());
-            var profile = FoodDatabase.find(player.server, id);
+            ItemStack selected = com.metabolism.metabolismmod.compat.GrillingCompatibility.selected(hovered, player);
+            var profile = com.metabolism.metabolismmod.compat.AddedFoodCompatibility.growth(player.server, id, selected);
             boolean zero = d.plainWater() || FoodDatabase.isGrowthExcluded(player.server, id);
             double base = zero ? 0 : profile.map(FoodProfile::growthXp).orElse(0.0);
             double award = eligible && profile.isPresent() && !zero ? ConsumptionSettlement.preview(state.xp(), growthCount, base,
@@ -222,7 +223,7 @@ public final class FoodInfoService {
             Growth growth = new Growth(zero || profile.isPresent(), base, award, multiplier,
                     zero ? "excluded_zero" : profile.map(FoodProfile::status).orElse("unresolved"));
             Nutrition nutrition = d.plainWater() ? Nutrition.ZERO
-                    : FoodDatabase.findNutrition(player.server, id).map(NutritionResolver.Entry::value).orElse(null);
+                    : com.metabolism.metabolismmod.compat.AddedFoodCompatibility.nutrition(player.server, id, selected).orElse(null);
             if (eligible) {
                 state.checkHealthBonus(GrowthCurve.calculateAppliedBonus(state.xp() + award, ServerConfig.getGrowthA(), ServerConfig.getGrowthK()));
                 state.checkDiscoveryAward(id.toString());

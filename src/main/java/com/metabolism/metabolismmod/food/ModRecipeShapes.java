@@ -48,12 +48,17 @@ final class ModRecipeShapes {
 
     /** The same conversion snapshot is replayed by the independent nutrition resolver. */
     static void addRuntimeConversions(MinecraftServer server, FoodDatabase.Builder builder) throws Exception {
-        addServingConversions(server, builder);
-        addLetsDoServingConversions(builder);
-        addMinersCookingConversions(server, builder);
-        addTeaJugConversions(builder);
-        addTrailConversions(builder);
-        addBakeryConversions(builder);
+        builder.optionalConversion("farmersdelight/serving", () -> addServingConversions(server, builder));
+        builder.optionalConversion("letsdo/serving", () -> addLetsDoServingConversions(builder));
+        builder.optionalConversion("minersdelight/cooking", () -> addMinersCookingConversions(server, builder));
+        builder.optionalConversion("farm_and_charm/tea", () -> addTeaJugConversions(builder));
+        builder.optionalConversion("trailandtales_delight", () -> addTrailConversions(builder));
+        builder.optionalConversion("bakery", () -> addBakeryConversions(builder));
+        builder.optionalConversion("meadow/liquids", () -> addMeadowConversions(server, builder));
+        builder.optionalConversion("vinery", () -> addVineryConversions(builder));
+    }
+
+    private static void addMeadowConversions(MinecraftServer server, FoodDatabase.Builder builder) throws Exception {
         String directory = "meadow/cooking_liquid/";
         for (var entry : server.getResourceManager().listResources("meadow/cooking_liquid",
                 id -> id.getPath().endsWith(".json")).entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
@@ -74,6 +79,9 @@ final class ModRecipeShapes {
                 }
             }
         }
+    }
+
+    private static void addVineryConversions(FoodDatabase.Builder builder) throws Exception {
         Class<?> platform;
         try {
             platform = Class.forName("net.satisfy.vinery.platform.PlatformHelper");
@@ -216,33 +224,43 @@ final class ModRecipeShapes {
         catch (ClassNotFoundException absent) { return null; }
     }
 
+    /** Erase the unknown input type only for enumeration; never match or assemble these recipes. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> recipesOfType(
+            MinecraftServer server, net.minecraft.world.item.crafting.RecipeType<?> type) {
+        return (java.util.List) server.getRecipeManager().getAllRecipesFor((net.minecraft.world.item.crafting.RecipeType) type);
+    }
+
     private static void addMinersCookingConversions(MinecraftServer server, FoodDatabase.Builder builder) throws Exception {
+        var cooking = BuiltInRegistries.RECIPE_TYPE.getOptional(ResourceLocation.parse("farmersdelight:cooking"));
+        if (cooking.isEmpty()) return;
         Class<?> conversions = optionalClass("com.sammy.minersdelight.content.data.CupConversionDataMap");
         if (conversions == null) return;
         var getCup = conversions.getMethod("getCupVariant", ItemStack.class);
         var ops = net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, server.registryAccess());
-        for (var holder : server.getRecipeManager().getRecipes().stream()
+        for (var holder : recipesOfType(server, cooking.get()).stream()
                 .sorted(java.util.Comparator.comparing(value -> value.id().toString())).toList()) {
-            // CopperPotBlockEntity has four ingredient slots. Its processCooking
-            // converts the assembled result through the effective DataMap, then grow(1).
-            if (!BuiltInRegistries.RECIPE_TYPE.getKey(holder.value().getType()).toString().equals("farmersdelight:cooking")
-                    || holder.value().getIngredients().size() > 4) continue;
-            ItemStack original = holder.value().getResultItem(server.registryAccess());
-            var cup = (java.util.Optional<?>) getCup.invoke(null, original);
-            if (cup.isEmpty()) continue;
-            ItemStack output = (ItemStack) cup.get();
-            if (output.isEmpty() || !com.metabolism.metabolismmod.ConsumptionAdapters.isKnownConsumable(output)) continue;
-            JsonObject recipe = net.minecraft.world.item.crafting.Recipe.CODEC.encodeStart(ops, holder.value()).getOrThrow().getAsJsonObject();
-            JsonObject result = new JsonObject();
-            result.addProperty("id", BuiltInRegistries.ITEM.getKey(output.getItem()).toString());
-            result.addProperty("count", Math.addExact(output.getCount(), 1));
-            recipe.add("result", result);
-            JsonObject container = new JsonObject();
-            container.addProperty("id", "minersdelight:copper_cup");
-            recipe.add("container", container);
-            String id = "mlmetabolism:compat/miners_cooking/" + holder.id().getNamespace() + "/" + holder.id().getPath();
-            builder.readRecipe(id, recipe, false);
-            builder.fingerprintInput.append(id).append(recipe);
+            builder.optionalConversion("minersdelight/cooking/" + holder.id(), () -> {
+                // CopperPotBlockEntity has four ingredient slots. Its processCooking
+                // converts the assembled result through the effective DataMap, then grow(1).
+                if (holder.value().getIngredients().size() > 4) return;
+                ItemStack original = holder.value().getResultItem(server.registryAccess());
+                var cup = (java.util.Optional<?>) getCup.invoke(null, original);
+                if (cup.isEmpty()) return;
+                ItemStack output = (ItemStack) cup.get();
+                if (output.isEmpty() || !com.metabolism.metabolismmod.ConsumptionAdapters.isKnownConsumable(output)) return;
+                JsonObject recipe = net.minecraft.world.item.crafting.Recipe.CODEC.encodeStart(ops, holder.value()).getOrThrow().getAsJsonObject();
+                JsonObject result = new JsonObject();
+                result.addProperty("id", BuiltInRegistries.ITEM.getKey(output.getItem()).toString());
+                result.addProperty("count", Math.addExact(output.getCount(), 1));
+                recipe.add("result", result);
+                JsonObject container = new JsonObject();
+                container.addProperty("id", "minersdelight:copper_cup");
+                recipe.add("container", container);
+                String id = "mlmetabolism:compat/miners_cooking/" + holder.id().getNamespace() + "/" + holder.id().getPath();
+                builder.readRecipe(id, recipe, false);
+                builder.fingerprintInput.append(id).append(recipe);
+                });
         }
     }
 

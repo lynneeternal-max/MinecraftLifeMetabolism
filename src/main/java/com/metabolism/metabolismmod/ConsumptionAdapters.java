@@ -20,7 +20,10 @@ public final class ConsumptionAdapters {
     private static final Set<String> VERIFIED_DRINK_TYPES = Set.of(
             "vectorwing.farmersdelight.common.item.DrinkableItem",
             "net.satisfy.foundation.food.PlaceableDrinkItem",
-            "net.satisfy.vinery.core.item.GrapejuiceBottleItem");
+            "net.satisfy.vinery.core.item.GrapejuiceBottleItem",
+            "com.github.ysbbbbbb.kaleidoscopecookery.item.TeacupItem",
+            "com.github.ysbbbbbb.kaleidoscopetavern.item.DrinkBlockItem",
+            "com.github.ysbbbbbb.kaleidoscopetavern.item.CocktailBlockItem");
     private static final Set<ResourceLocation> DRINKS_WITHOUT_FOOD = Set.of(
             ResourceLocation.withDefaultNamespace("milk_bucket"),
             ResourceLocation.withDefaultNamespace("ominous_bottle"),
@@ -57,7 +60,7 @@ public final class ConsumptionAdapters {
         boolean pie = original.getItem() instanceof BlockItem block
                 && (hasType(block.getBlock(), "vectorwing.farmersdelight.common.block.PieBlock")
                     || hasType(block.getBlock(), "net.satisfy.bakery.core.block.PieBlock"));
-        ItemStack content = original;
+        ItemStack content = com.metabolism.metabolismmod.compat.GrillingCompatibility.selected(original, player);
         if (container) content = ThirstCompatibility.consumedContent(original);
         else if (pie) {
             try { content = ((ItemStack)((BlockItem)original.getItem()).getBlock().getClass()
@@ -77,13 +80,17 @@ public final class ConsumptionAdapters {
             type = AdapterType.MULTI_BITE;
         }
         if (servings <= 0) throw new IllegalArgumentException("No remaining servings");
+        int dishServings = com.metabolism.metabolismmod.compat.AddedFoodCompatibility.servings(content);
+        if (dishServings > 0 && !content.has(DataComponents.FOOD)) {
+            portion = 1.0 / dishServings; servings = dishServings; type = AdapterType.INSTANT_BLOCK;
+        }
         boolean water = ThirstCompatibility.isPlainWater(content);
         boolean ignored = FoodDatabase.isIgnoredConsumable(player.server, id);
         ItemStack timed = container ? content : original;
         return new Description(id, container ? "one_bottle_sized_serving" : "one_complete_item", portion, remaining, servings, type, water, ignored,
-                container || content.is(Items.POTION), true, CachePolicy.SHORT_LIVED,
+                container || com.metabolism.metabolismmod.compat.GrillingCompatibility.plate(original) || content.is(Items.POTION) || com.metabolism.metabolismmod.compat.AddedFoodCompatibility.hasFilling(content), true, CachePolicy.SHORT_LIVED,
                 BuiltInRegistries.ITEM.getKey(timed.getItem()),
-                pie || content.is(Items.CAKE) || TimeFatigue.exempt(timed) || !modeAllows(player) || ignored || water);
+                pie || (dishServings > 0 && !content.has(DataComponents.FOOD)) || content.is(Items.CAKE) || TimeFatigue.exempt(timed) || !modeAllows(player) || ignored || water);
     }
 
     public record FinishedConsumption(ResourceLocation itemId, double portion) {}
@@ -92,7 +99,7 @@ public final class ConsumptionAdapters {
     public static boolean isKnownConsumable(ItemStack stack) {
         if (stack.isEmpty()) return false;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return stack.has(DataComponents.FOOD) || DRINKS_WITHOUT_FOOD.contains(id)
+        return stack.has(DataComponents.FOOD) || com.metabolism.metabolismmod.compat.AddedFoodCompatibility.servings(stack) > 0 || DRINKS_WITHOUT_FOOD.contains(id)
                 || ThirstCompatibility.restoresThirst(stack) || ThirstCompatibility.isPlainWater(stack)
                 || VERIFIED_DRINK_TYPES.stream().anyMatch(type -> hasType(stack.getItem(), type));
     }
@@ -102,6 +109,7 @@ public final class ConsumptionAdapters {
     @Nullable
     public static FinishedConsumption resolveFinishedConsumption(ItemStack before, ItemStack result,
                                                                   ServerPlayer player) {
+        if (com.metabolism.metabolismmod.compat.GrillingCompatibility.nativeSettlement(before)) return null;
         if (ThirstCompatibility.isWaterskin(before)) {
             int remaining = ThirstCompatibility.servings(before);
             boolean consumed = remaining > 0
@@ -139,7 +147,10 @@ public final class ConsumptionAdapters {
 
     private static FinishedConsumption confirmedDescription(ItemStack before, ServerPlayer player) {
         Description description = describe(player, before);
-        return new FinishedConsumption(description.itemId(), description.portion());
+        // A whole dish eaten from inventory consumes the entire stack item, unlike placed bites.
+        double portion = com.metabolism.metabolismmod.compat.AddedFoodCompatibility.servings(before) > 0
+                ? 1 : description.portion();
+        return new FinishedConsumption(description.itemId(), portion);
     }
 
     /** Match verified implementation inheritance without making optional mods dependencies. */

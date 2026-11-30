@@ -1,0 +1,2436 @@
+{
+  "format_version": 1,
+  "description": "User-requested Kaleidoscope tier above comparable foods, 2026-11-17. Fixed complete-item gameplay analogies with 10-25% premium, not actual recipe costs. Includes existing profiles. Nutrition and unresolved consumption identities remain independent.",
+  "overrides": {
+    "kaleidoscope_chinesefood:beef_with_scrambled_eggs": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:beef_with_scrambled_eggs_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:big_plate_chicken": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:big_plate_chicken_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:century_egg": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:century_egg_congee": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:chinese_sauerkraut": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:dianhong_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:douzhi": {
+      "score": 0.888,
+      "weight": 1.25,
+      "source": "user_approved_category_balance:2026-11-17; category=milk_tea; reference=farm_and_charm:strawberry_tea_cup*1+farmersdelight:milk_bottle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:dry_pot_chicken": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:dry_pot_potatoes": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=potato; reference=minecraft:potato*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:dry_pot_spare_ribs": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:eggplant": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:four_joy_meatballs": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:hk_milk_tea": {
+      "score": 0.888,
+      "weight": 1.25,
+      "source": "user_approved_category_balance:2026-11-17; category=milk_tea; reference=farm_and_charm:strawberry_tea_cup*1+farmersdelight:milk_bottle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:lamb_pilaf": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:maocai": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:mooncake": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:pork_chili_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:pumpkin_porridge": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:red_rice_roll": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:salted_egg": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:sauerkraut_beef_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:seaweed_egg_drop_soup": {
+      "score": 1.273846,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=egg_soup; reference=farm_and_charm:onion_soup*1+farmersdelight:fried_egg*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:sichuan_boiled_fish": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:sichuan_boiled_pork_slices": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:sichuan_wonton": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:steamed_rice_rolls": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:stir_fried_yellow_beef": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:stir_fried_yellow_beef_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:stuffed_eggplant": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:tomato_egg_drop_soup": {
+      "score": 1.273846,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=egg_soup; reference=farm_and_charm:onion_soup*1+farmersdelight:fried_egg*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:tomato_egg_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:twice_cooked_pork": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:twice_cooked_pork_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:wonton_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:yangrou_paomo": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:yangzhou_fried_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:yellow_croaker": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:yellow_croaker_soup": {
+      "score": 1.442308,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_soup; reference=farm_and_charm:onion_soup*1+minecraft:cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_chinesefood:yellow_croaker_tofu_soup": {
+      "score": 1.442308,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_soup; reference=farm_and_charm:onion_soup*1+minecraft:cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:baozi": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:barley_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:beef_meatball_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:beef_noodle": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:biluochun": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:blaze_lamb_chop": {
+      "score": 1.471154,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb_dish; reference=farm_and_charm:lamb_with_corn*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:borscht": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:braised_beef": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:braised_beef_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:braised_beef_with_potatoes": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:braised_pork_ribs": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:brown_mushroom_pot_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:buddha_jumps_over_the_wall": {
+      "score": 1.442308,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_soup; reference=farm_and_charm:onion_soup*1+minecraft:cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:butter_tea": {
+      "score": 0.888,
+      "weight": 1.25,
+      "source": "user_approved_category_balance:2026-11-17; category=milk_tea; reference=farm_and_charm:strawberry_tea_cup*1+farmersdelight:milk_bottle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:candied_potato": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=potato; reference=minecraft:potato*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:caterpillar": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:chicken_and_mushroom_stew": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:chorus_fried_egg": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cold_roasted_meat": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cold_style_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cooked_cow_offal": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cooked_cut_small_meats": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cooked_lamb_chops": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb; reference=minecraft:mutton*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cooked_meatball": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cooked_pork_belly": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:cooked_rice": {
+      "score": 1.15,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=staple; reference=farmersdelight:cooked_rice*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:crimson_fungus_pot_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:crystal_lamb_chop": {
+      "score": 1.471154,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb_dish; reference=farm_and_charm:lamb_with_corn*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:desert_style_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:dongpo_pork": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:donkey_burger": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:dough_drop_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:dumpling": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:egg_fried_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:end_style_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fearsome_thick_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fish_flavored_shredded_pork": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:flower_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fondant_pie": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fondant_spider_eye": {
+      "score": 0.69,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=candy; reference=farmersdelight:melon_popsicle*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:four_joy_meatball_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fried_caterpillar": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fried_egg": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:fried_spring_roll": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:frost_lamb_chop": {
+      "score": 1.471154,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb_dish; reference=farm_and_charm:lamb_with_corn*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:golden_salad": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:green_chili": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:hot_dry_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:hui_noodle": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:laba_congee": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:lamb_and_radish_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:lettuce": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:mantou": {
+      "score": 1.2075,
+      "weight": 1.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=bread; reference=minecraft:bread*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:meat_pie": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:nether_style_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:numbing_spicy_chicken": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:oil_splashed_fish": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:oolong": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:pan_seared_knight_steak": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:pork_bone_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:pufferfish_soup": {
+      "score": 1.442308,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_soup; reference=farm_and_charm:onion_soup*1+minecraft:cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:qingtuan": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:raw_cow_offal": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:raw_cut_small_meats": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:raw_lamb_chops": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb; reference=minecraft:mutton*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:raw_meatball": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:raw_pork_belly": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:red_chili": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:red_mushroom_pot_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sakura_fubuki": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:samsa": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:scramble_egg_with_tomatoes": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:seafood_miso_soup": {
+      "score": 1.442308,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_soup; reference=farm_and_charm:onion_soup*1+minecraft:cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:shengjian_mantou": {
+      "score": 1.2075,
+      "weight": 1.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=bread; reference=minecraft:bread*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:slime_ball_meal": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:spicy_blood_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:spicy_chicken": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:spicy_rabbit_head": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:stargazy_pie": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sticky_candy": {
+      "score": 0.69,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=candy; reference=farmersdelight:melon_popsicle*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sticky_rice_cake": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:stir_fried_pork_with_peppers": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:stuffed_tiger_skin_pepper": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sweet_and_sour_ender_pearls": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sweet_and_sour_pork": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:sweet_and_sour_pork_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:tea_egg": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:tieguanyin": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:tomato": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tomato; reference=farmersdelight:tomato*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:tundra_style_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:udon_noodle": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:warped_fungus_pot_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:wild_mushroom_rabbit_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_cookery:zongzi": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:abyss": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:abyssal_porter": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:aurora": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:black_bone_lafite": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:blaze_martell": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:blazing_sun": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:blood_moon": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:budweiser_beer": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:chorus_cognac": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:crimson_crescendo": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:crimson_grape": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:deep_freeze": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:divine_embryo_port": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:divine_offering_brew": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:divinity": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:draconic_blood_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:dragons_breath_brandy": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:dreamfruit": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:eclipse": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:end_starlight": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:ethereal_noble": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:forgotten_margarita": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:gingerbread_warmer": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:gravitite_drunk": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:hop": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:lunar_eclipse": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:magma_royal_salute": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:phantom_dream_bubble": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:silent_sherry": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:star_trail": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:swet_fizz": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:unbound_skyborn": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:warped_grape": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:wart_hennessy": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_dim_wine:wind_trace": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:chorus_flower_cake": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:chorus_flower_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:chorus_flower_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:chorus_pasta": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:chorus_seed_cookie": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:cooked_ender_dragon_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dark_dragon_egg_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dark_dragon_steak": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_breath_chorus_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_breath_mixed_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_breath_popping_candy": {
+      "score": 0.69,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=candy; reference=farmersdelight:melon_popsicle*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_egg_custard": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_egg_ice_cream": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_egg_liquid": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_head_with_sauce": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dragon_souffle": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:dream_berry": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:end_caterpillar": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:end_caterpillar_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:end_salad": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:ender_dragon_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:ender_mint_candy": {
+      "score": 0.69,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=candy; reference=farmersdelight:melon_popsicle*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:ender_mint_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:fried_dragon_egg": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=egg; reference=farmersdelight:fried_egg*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:mint_chorus_mousse": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:mint_noodle_soup": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:mint_sauce_shulker_meat": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:mint_sauce_shulker_meat_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:raw_ender_dragon_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:raw_endermite_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:roasted_endermite_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:shulker_ice_cream": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:shulker_shell_meat": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:shulker_shell_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:stir_fried_endermite_meat": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:stir_fried_endermite_meat_rice_bowl": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:stuffed_shulker": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:stuffed_void_conch": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:void_conch_noodle_soup": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:void_mutton_steak": {
+      "score": 1.471154,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb_dish; reference=farm_and_charm:lamb_with_corn*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_end:void_tea": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:braised_chicken_wings": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:chicken_wing": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:cold_houttuynia": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:green_pepper_squid_tentacles": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:houttuynia": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:houttuynia_stir_fried_pork": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:pepper_honey": {
+      "score": 2.07,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=honey; reference=minecraft:honey_bottle*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:potato_beef_stew": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:red_sweet_potato_porridge": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:roasted_chicken_wing": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:roasted_sweet_potato": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:sichuan_pepper": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:sour_spicy_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:sugared_tomato": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tomato; reference=farmersdelight:tomato*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:sweet_potato": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=potato; reference=minecraft:potato*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:wedding_candy": {
+      "score": 0.69,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=candy; reference=farmersdelight:melon_popsicle*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:black_apple_salad": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:blaze_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:blazing_kabob": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:braised_lion_head": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:braised_pork_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:braised_strider": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:caramel_nether_caterpillar": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:caramel_nether_caterpillar_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:chongqing_noodles": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:cooked_piglin_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:cooked_strider_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:corn_carrot_pork_rib_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:couples_lung_slice": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:crimson_fruit": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:crimson_kabob": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:crimson_magma_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:crimson_salad": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:fruit_platter": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:garlic_oysters": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ghast_kabob": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ghast_pasta": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ghast_pudding": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ghast_tentacle": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:gilded_barbaric_roast": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:glowing_kabob": {
+      "score": 1.5,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=chicken_dish; reference=farmersdelight:chicken_sandwich*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:glowing_pudding": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:glowing_salad": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:glowing_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:golden_kabob": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:golden_roast": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ham": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ham_slice": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ham_yogurt": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:hoglin_tusk_braised_meat": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:lava_jelly": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:luosifen": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:magma_cream_pudding": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:magma_cream_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:magma_cream_stir_fry": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:magma_cream_stir_fry_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:mapo_tofu": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:mapo_tofu_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:nether_caterpillar_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:nether_fries_platter": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=potato; reference=minecraft:potato*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:nether_reed_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:pepper_pork_belly_chicken_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:poisonous_ghast_roast": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:poisonous_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:raw_piglin_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:raw_strider_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:roasted_ghast_tentacle": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:roasted_ham": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=pork; reference=minecraft:porkchop*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:roujiamo": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:ruby_steak": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:sauerkraut_fish": {
+      "score": 1.509615,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=fish_dish; reference=farm_and_charm:cooked_cod*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_glazed_roast": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_lamb_chop": {
+      "score": 1.471154,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb_dish; reference=farm_and_charm:lamb_with_corn*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_pepper": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_pepper_stir_fry": {
+      "score": 1.1,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable; reference=farmersdelight:cabbage*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_stir_fry_meat": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_stir_fry_meat_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:soul_strider_kabob": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:spicy_hoglin_ramen": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:spicy_pot": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:spicy_pot_rice": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:star_ghast_pasta": {
+      "score": 1.734375,
+      "weight": 5.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=noodle_meal; reference=minecraft:bread*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:star_stew": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:star_stew_meat": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:strider_nether_wart_stew": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:strider_shell_stir_fry": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:warped_cake": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:warped_fruit": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:warped_hoglin_tenderloin_stew": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:warped_kabob": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:warped_salad": {
+      "score": 1.08,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=vegetable_dish; reference=farm_and_charm:farmer_salad*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_nether:wither_bone_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:apple_slice": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:blueberry": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:blueberry_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:blueberry_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:blueberry_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:cake_base": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:cantaloupe_slice": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:chocolate": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=chocolate; reference=minecraft:cocoa_beans*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:chocolate_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:chocolate_piece": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=chocolate; reference=minecraft:cocoa_beans*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:glow_berry_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:glow_berry_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:glow_honey_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:grape_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:grape_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:kiwi": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:kiwi_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:kiwi_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:kiwi_slice": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:kiwi_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:lemon": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:lemon_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:lemon_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:lemon_slice": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:orange": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:orange_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:orange_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:orange_slice": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:orange_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:strawberry": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:strawberry_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:strawberry_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:strawberry_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:sweet_berry_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:sweet_berry_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:watermelon_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_orchard:watermelon_jam": {
+      "score": 1.15,
+      "weight": 2,
+      "source": "user_approved_category_balance:2026-11-17; category=jam; reference=farmersdelight:tomato_sauce*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:ancient_city_style_sashimi": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:boil_sculk_pinapple": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:cooked_eerie_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:cooked_warden_tendril_bowl": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:deepslate_cake_slice": {
+      "score": 0.998049,
+      "weight": 2.5625,
+      "source": "user_approved_category_balance:2026-11-17; category=cake_slice; reference=farmersdelight:sweet_berry_cheesecake_slice*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:echo_puer": {
+      "score": 0.69,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=tea; reference=farm_and_charm:strawberry_tea_cup*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:eerie_meat": {
+      "score": 1.65,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=beef; reference=minecraft:beef*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:erosion_dumpling_skewer": {
+      "score": 1.75,
+      "weight": 5,
+      "source": "user_approved_category_balance:2026-11-17; category=rice_meal; reference=farmersdelight:cooked_rice*1+farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:honglan_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:huadiao_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:pork_ancient_bone_soup": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_brew": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_caterpillar": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_chicken_stew_block": {
+      "score": 1.413462,
+      "weight": 4.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=meat_soup; reference=farm_and_charm:onion_soup*1+minecraft:beef*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_fungus": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=mushroom; reference=minecraft:brown_mushroom*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_fungus_soup": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_lamb_chop": {
+      "score": 1.471154,
+      "weight": 3.25,
+      "source": "user_approved_category_balance:2026-11-17; category=lamb_dish; reference=farm_and_charm:lamb_with_corn*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_mooncake": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_pinapple": {
+      "score": 1.32,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit; reference=minecraft:apple*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_pinapple_jelly": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_pork_ribs_block": {
+      "score": 1.875,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=pork_dish; reference=farmersdelight:bacon_and_eggs*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:sculk_stew_block": {
+      "score": 1.224,
+      "weight": 3.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=soup; reference=farm_and_charm:onion_soup*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:soul_pancake": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_sculk:warden_tendril": {
+      "score": 1.76,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fish; reference=minecraft:cod*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:allium_garden": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:bloody_mary": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:brandy": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:brass_heart": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:carignan": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:champagne": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:depth_charge": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:emerald": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:glowflower_brew": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:godfather": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:gold_grape": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:grape": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:grasshopper": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:green_grape": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:honey_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:ice_grape": {
+      "score": 0.66,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=berry; reference=minecraft:sweet_berries*1; premium=1.1; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:ice_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:luminous_bride": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:madame_shexiang": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:miners_star": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:mojito": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:mother_snow": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:nether_special": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:plum_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:polaris_sweet_white": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:red_queen": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:riesling_dry_white": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:rum": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:sakura_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:sauvignon_blanc_dry_white": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:screwdriver": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:sculk_special": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:sherry": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:sunset_glow": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:sweet_berry_wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:vinegar": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:vodka": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:watermelon_juice": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit_drink; reference=vinery:apple_juice*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:whiskey": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:white_lady": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_tavern:wine": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_twilight:frozen_bun": {
+      "score": 1.2075,
+      "weight": 1.333333,
+      "source": "user_approved_category_balance:2026-11-17; category=bread; reference=minecraft:bread*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_twilight:kita_stuffed_crisp": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_twilight:liangshan_ice_cone": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_twilight:magic_crispy_corner": {
+      "score": 1.24,
+      "weight": 2.25,
+      "source": "user_approved_category_balance:2026-11-17; category=pastry; reference=farmersdelight:pie_crust*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_twilight:pochi_pudding": {
+      "score": 0.72,
+      "weight": 4,
+      "source": "user_approved_category_balance:2026-11-17; category=dessert; reference=farmersdelight:melon_popsicle*1; premium=1.2; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:absolut_vodka": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:around_the_world": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:bacardi_carta_blanca": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:bamboo_leaf_green_liquor": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:bombay_sapphire_gin": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:cola": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit_drink; reference=vinery:apple_juice*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:cool_tea": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit_drink; reference=vinery:apple_juice*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:dassai": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:gin_tonic": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:highball": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:jack_daniel": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:jerk": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:johnnie_walker": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:kwas_chlebowy": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:lafite_1982": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:long_island_iced_tea": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:maotai": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:pina_colada": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:pine_colada": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:shrimp_cocktail": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:skyy_vodka": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:smirnoff_red_vodka": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:sour_plum": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit_drink; reference=vinery:apple_juice*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:spiryt_vodka": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:strongbow": {
+      "score": 1.5,
+      "weight": 1.6,
+      "source": "user_approved_category_balance:2026-11-17; category=wine; reference=vinery:apple_wine*1; premium=1.25; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_world_liquor:tonic_water": {
+      "score": 1.38,
+      "weight": 1,
+      "source": "user_approved_category_balance:2026-11-17; category=fruit_drink; reference=vinery:apple_juice*1; premium=1.15; fixed_snapshot=81781c5a-e014-4dfb-b186-03d60563d0c3; gameplay_value_not_actual_recipe; no_dimension_bonus"
+    },
+    "kaleidoscope_grilling:dark_grilling": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_beef_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_bun_slice_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_caterpillar_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_chicken_skin_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_ender_pearl_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_fish_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_fried_egg_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_gluten_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_golden_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_lamb_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_meat_and_bone_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_meatball_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_mid_wing_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_mushroom_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_pork_belly_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_potato_slice_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_slime_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_squid_tentacle_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:raw_beef_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_bun_slice_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_caterpillar_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_chicken_skin_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_ender_pearl_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_fish_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_fried_egg_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_gluten_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_golden_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_lamb_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_meat_and_bone_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_meatball_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_mid_wing_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_mushroom_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_pork_belly_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_potato_slice_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_slime_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_squid_tentacle_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:raw_sweet_potato_sheet_skewer": {
+      "score": 1.1,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; raw_premium=1.10"
+    },
+    "kaleidoscope_grilling:secret_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:ordinary_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    },
+    "kaleidoscope_grilling:mysterious_skewer": {
+      "score": 1.875,
+      "weight": 3,
+      "source": "user_approved_category_balance:2026-11-17; grilling_complete_skewer; fixed_gameplay_budget_not_measured_recipe; cooked_premium=1.25"
+    }
+  }
+}

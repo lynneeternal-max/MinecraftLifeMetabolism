@@ -44,7 +44,12 @@ public final class FoodDatabase {
         public ReloadResult { issues = List.copyOf(issues); }
     }
 
-    public static ReloadResult onServerStarted(MinecraftServer server) { return reload(server); }
+    public static ReloadResult onServerStarted(MinecraftServer server) {
+        ReloadResult result = reload(server);
+        KaleidoscopeFoodCatalog.export(server, result.success());
+        AddedFoodCatalog.export(server, result.success());
+        return result;
+    }
 
     public static Optional<FoodProfile> find(MinecraftServer server, ResourceLocation id) {
         return Optional.ofNullable(FoodDatabaseSavedData.get(server).profiles().get(id));
@@ -93,22 +98,28 @@ public final class FoodDatabase {
             }
             for (Item item : BuiltInRegistries.ITEM) {
                 ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-                ItemStack stack = item.getDefaultInstance();
-                boolean consumable = ConsumptionAdapters.isKnownConsumable(stack)
-                        && !ThirstCompatibility.isPlainWater(stack) && !ThirstCompatibility.isWaterskin(stack);
-                nutritionResolver.registerItem(id.toString(), stack.getTags()
-                        .map(tag -> tag.location().toString()).toList(), consumable);
-                if (consumable) builder.targets.add(id.toString());
+                try {
+                    ItemStack stack = item.getDefaultInstance();
+                    boolean consumable = ConsumptionAdapters.isKnownConsumable(stack)
+                            && !ThirstCompatibility.isPlainWater(stack) && !ThirstCompatibility.isWaterskin(stack);
+                    nutritionResolver.registerItem(id.toString(), stack.getTags()
+                            .map(tag -> tag.location().toString()).toList(), consumable);
+                    if (consumable) builder.targets.add(id.toString());
+                    } catch (RuntimeException | LinkageError failure) {
+                    builder.conversionNotes.add("Cannot inspect consumable " + id + ": " + failure);
+                    MetabolismMod.LOGGER.warn("Cannot inspect consumable {}", id, failure);
+                }
             }
             var ops = RegistryOps.create(JsonOps.INSTANCE, server.registryAccess());
             for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes().stream()
                     .sorted(Comparator.comparing(value -> value.id().toString())).toList()) {
                 String id = holder.id().toString();
-                ItemStack output = holder.value().getResultItem(server.registryAccess());
-                String outputId = output.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(output.getItem()).toString();
                 Set<String> outputIds = new TreeSet<>();
-                if (!outputId.isEmpty()) outputIds.add(outputId);
+                boolean inspectedOutput = false;
                 try {
+                    ItemStack output = holder.value().getResultItem(server.registryAccess());
+                    if (!output.isEmpty()) outputIds.add(BuiltInRegistries.ITEM.getKey(output.getItem()).toString());
+                    inspectedOutput = true;
                     JsonObject json = Recipe.CODEC.encodeStart(ops, holder.value()).getOrThrow().getAsJsonObject();
                     collectOutputs(recipeResult(json), outputIds);
                     ModRecipeShapes.collectBlockOutputs(json, outputIds);
@@ -117,9 +128,10 @@ public final class FoodDatabase {
                     // Cooking intermediates such as jam and rennet have no FOOD
                     // component, but must have inspectable independent profiles.
                     if (ModRecipeShapes.isCulinaryProduction(json)) builder.targets.addAll(outputIds);
-                } catch (RuntimeException exception) {
+                } catch (RuntimeException | LinkageError exception) {
                     if (!outputIds.isEmpty()) builder.unsupported.put(id,
                             new MissingRecipe(Set.copyOf(outputIds), id + ": " + exception.getMessage()));
+                    else if (!inspectedOutput) builder.conversionNotes.add("Recipe " + id + ": cannot inspect output: " + exception);
                 }
             }
             ModRecipeShapes.addRuntimeConversions(server, builder);
@@ -220,6 +232,37 @@ public final class FoodDatabase {
         final Map<String, String> excludedRecipes = parser.policy.excludedRecipes;
         final Set<String> conversionNotes = parser.conversionNotes;
         final StringBuilder fingerprintInput = new StringBuilder();
+
+        @FunctionalInterface
+        interface Conversion { void run() throws Exception; }
+
+        /** Optional integrations must not publish half a conversion or abort unrelated foods. */
+        void optionalConversion(String name, Conversion conversion) {
+            var oldRoutes = new TreeMap<>(routes);
+            var oldInputs = new TreeMap<>(recipeInputs);
+            var oldUnsupported = new TreeMap<>(unsupported);
+            var oldTargets = new TreeSet<>(targets);
+            var oldAllocations = new TreeMap<>(allocationNotes);
+            var oldNotes = new TreeSet<>(conversionNotes);
+            var oldFixed = new TreeSet<>(parser.policy.fixedOutputItems);
+            int fingerprintLength = fingerprintInput.length();
+            try {
+                conversion.run();
+            } catch (Exception | LinkageError failure) {
+                routes.clear(); routes.putAll(oldRoutes);
+                recipeInputs.clear(); recipeInputs.putAll(oldInputs);
+                unsupported.clear(); unsupported.putAll(oldUnsupported);
+                targets.clear(); targets.addAll(oldTargets);
+                allocationNotes.clear(); allocationNotes.putAll(oldAllocations);
+                conversionNotes.clear(); conversionNotes.addAll(oldNotes);
+                parser.policy.fixedOutputItems.clear(); parser.policy.fixedOutputItems.addAll(oldFixed);
+                fingerprintInput.setLength(fingerprintLength);
+                String issue = "Optional conversion " + name + " failed; discarded its changes: " + failure;
+                conversionNotes.add(issue);
+                fingerprintInput.append(issue);
+                MetabolismMod.LOGGER.warn(issue, failure);
+            }
+        }
 
         void readConfig(JsonObject root, String source) {
             if (!root.has("format_version") || root.get("format_version").getAsInt() != 1)

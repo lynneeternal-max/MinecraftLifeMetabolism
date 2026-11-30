@@ -288,7 +288,8 @@ public class MetabolismMod {
         }
         if (!ConsumptionAdapters.eligible(player, itemId, consumed != null
                 && com.metabolism.metabolismmod.compat.ThirstCompatibility.isPlainWater(consumed))) return false;
-        var profile = FoodDatabase.find(player.server, itemId);
+        var profile = consumed == null ? FoodDatabase.find(player.server, itemId)
+                : com.metabolism.metabolismmod.compat.AddedFoodCompatibility.growth(player.server, itemId, consumed);
         CompoundTag playerTag = player.getPersistentData();
         if (!playerTag.contains(MODID, Tag.TAG_COMPOUND)) {
             return false;
@@ -305,8 +306,9 @@ public class MetabolismMod {
                 double oldBonus = calculateGrowthBonus(current);
                 pending = new ConsumptionSettlement.Pending(current.copy(), 0, 0, oldBonus, oldBonus);
             }
-            var nutrients = FoodDatabase.findNutrition(player.server, itemId);
-            var consumedNutrition = nutrients.map(entry -> entry.value()).orElse(null);
+            var consumedNutrition = consumed == null
+                    ? FoodDatabase.findNutrition(player.server, itemId).map(entry -> entry.value()).orElse(null)
+                    : com.metabolism.metabolismmod.compat.AddedFoodCompatibility.nutrition(player.server, itemId, consumed).orElse(null);
             pending.data().put("daily_nutrition", DailyNutrition.consume(current.getCompound("daily_nutrition"),
                     consumedNutrition, portion,
                     NutritionRuntime.clock(player), ServerConfig.nutritionRules()));

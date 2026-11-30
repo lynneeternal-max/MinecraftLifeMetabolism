@@ -32,6 +32,8 @@ public final class NutritionResolver {
     private final Set<String> excludedByproducts = new HashSet<>();
     private final Map<String, List<String>> itemTags = new TreeMap<>();
     private final Set<String> foodTargets = new TreeSet<>();
+    private final Set<String> manualOnlyNamespaces = new TreeSet<>();
+    private final Map<String, String> pendingManual = new TreeMap<>();
     private int remainingResolutions;
     private final Map<String, Optional<Entry>> memo = new HashMap<>();
     private Map<String, Integer> safeDepths = Map.of();
@@ -60,6 +62,10 @@ public final class NutritionResolver {
         for (String key : List.of("chance_output_policy", "preserve_fixed_outputs", "brewery_batch_portions", "bakery_normal_output_baseline", "excluded_recipes"))
             if (root.has(key)) policies.add(key, root.get(key));
         parser.policy.read(policies);
+        if (root.has("manual_only_namespaces")) for (JsonElement namespace : root.getAsJsonArray("manual_only_namespaces"))
+            manualOnlyNamespaces.add(ResourceLocation.fromNamespaceAndPath(namespace.getAsString(), "validation").getNamespace());
+        if (root.has("pending_items")) for (var item : root.getAsJsonObject("pending_items").entrySet())
+            pendingManual.put(id(item.getKey()), item.getValue().getAsString());
         if (root.has("recipe_selection")) {
             selection = root.get("recipe_selection").getAsString();
             if (!Set.of("first_resolvable", "require_equal").contains(selection))
@@ -206,6 +212,12 @@ public final class NutritionResolver {
         spendWork();
         if (manual.containsKey(item)) return manual.get(item);
         if (excluded.contains(item)) return new Entry(Nutrition.ZERO, "excluded", "");
+        if (manualOnlyNamespaces.contains(ResourceLocation.parse(item).getNamespace())) {
+            issues.add(item + ": awaiting explicit manual nutrition profile; "
+                    + pendingManual.getOrDefault(item, "new item not yet classified")
+                    + "; automatic recipes and tag defaults disabled");
+            return null;
+        }
         if (path.contains(item)) return null;
         if (path.size() >= 64) throw new SearchLimitExceeded("depth limit reached");
         path.add(item);

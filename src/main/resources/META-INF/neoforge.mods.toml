@@ -120,3 +120,15 @@ requiredMods=["thirstwastaken2"]
 [[mixins]]
 config="mlmetabolism.consumption.undergardendelight.mixins.json"
 requiredMods=["undergardendelight"]
+
+[[mixins]]
+config="mlmetabolism.consumption.flavor.mixins.json"
+requiredMods=["flavor_immersed_daily"]
+
+[[mixins]]
+config="mlmetabolism.consumption.argo.mixins.json"
+requiredMods=["flavor_immersed_daily_argo"]
+
+[[mixins]]
+config="mlmetabolism.consumption.grilling.mixins.json"
+requiredMods=["kaleidoscope_grilling"]
